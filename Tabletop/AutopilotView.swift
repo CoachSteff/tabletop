@@ -196,7 +196,7 @@ struct AutopilotSettingsView: View {
                 Text("Manual").tag(AutopilotMode.manual)
             }
             .pickerStyle(.segmented)
-            field("Runner", bind(\.runner))
+            field("Runner", bind(\.runner)).asTypedInput()
         } header: {
             Text("Mode")
         } footer: {
@@ -216,7 +216,7 @@ struct AutopilotSettingsView: View {
             }
             switch triggerKind.wrappedValue {
             case .daily:
-                field("At (HH:MM)", triggerDetail)
+                field("At (HH:MM)", triggerDetail).asTypedInput()
             case .minReady:
                 Stepper(value: triggerCount, in: 1...99) {
                     LabeledContent("Ready items", value: triggerCount.wrappedValue.formatted(.number.locale(locale)))
@@ -227,7 +227,7 @@ struct AutopilotSettingsView: View {
             Stepper(value: bind(\.budgetSprintsPerDay), in: 0...24) {
                 LabeledContent("Sprints per day", value: draft!.budgetSprintsPerDay.formatted(.number.locale(locale)))
             }
-            field("Hours (HH:MM-HH:MM)", bind(\.budgetHours), above: true)
+            field("Hours (HH:MM-HH:MM)", bind(\.budgetHours), above: true).asTypedInput()
         } header: {
             Text("When")
         } footer: {
@@ -272,7 +272,7 @@ struct AutopilotSettingsView: View {
         }
 
         Section {
-            field("Model", bind(\.model))
+            field("Model", bind(\.model)).asTypedInput()
             Picker("Promotion", selection: bind(\.promote)) {
                 Text("You confirm").tag(AutopilotPromote.steff)
                 Text("Groom may promote").tag(AutopilotPromote.groom)
@@ -286,8 +286,8 @@ struct AutopilotSettingsView: View {
         Section {
             Toggle("Paused", isOn: bind(\.paused))
             field("Reason", bind(\.pausedReason), above: true)
-            field("Paused at", bind(\.pausedAt), above: true)
-            field("Paused by", bind(\.pausedBy))
+            field("Paused at", bind(\.pausedAt), above: true).asTypedInput()
+            field("Paused by", bind(\.pausedBy)).asTypedInput()
         } header: {
             Text("Pause")
         }
@@ -461,6 +461,18 @@ private extension View {
             .autocorrectionDisabled()
         #if os(iOS)
             .textInputAutocapitalization(.never)
+        #endif
+    }
+}
+
+private extension View {
+    /// A field that holds a name or a time, written to the file as typed, so the keyboard changes nothing.
+    /// Only iPhone and iPad: the Mac field stays as it is.
+    func asTypedInput() -> some View {
+        #if os(iOS)
+        autocorrectionDisabled().textInputAutocapitalization(.never)
+        #else
+        self
         #endif
     }
 }
