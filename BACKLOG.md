@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 160
+next_id: 161
 last_groomed: 2026-12-21
 ---
 
@@ -119,6 +119,12 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-160 Keep the THOC label out of the public reference screenshots  `P3`
+- Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-154 worker 261223-prime-salmon (design/references/settings-reference-3.png, an Agentshade capture, shows the memory labels COACHSTEFF, LEFTBRAIN, CS WORKX and "THOC 15")
+- Done when: design/references/ in the public tree holds no capture showing a THOC label or logo.
+- Done: 2026-12-23 · evidence: lead read the capture at full size (labels only, a file count, no THOC content); settings-reference-3.png removed from the tree like settings-reference-1.png before it; it stays in the public root commit 2d647c0 because the kickoff forbids rewriting history, judged harmless; remaining files settings-reference-2.png (Agentshade About) and sidebar-followed-repo-hidden-2026-12-22.png (Tabletop, only its own repo) read by the lead
+- Changelog: none, internal
+
 ### B-155 Make CoachSteff/tabletop public  `P2`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz (history scan for B-154)
 - Done when: the public Tabletop repository's history holds no private repo list, client or partner name and no secret (scan of tree and every commit); `gh repo view --json visibility,licenseInfo` says PUBLIC and MIT; an anonymous clone works; the README renders with its badges and icon.
