@@ -118,7 +118,7 @@ struct BacklogList: View {
     /// `collapsed` is left alone, so clearing it brings back the sections as they were.
     @State private var query = ""
     @FocusState private var searchFocused: Bool
-    /// An iPad board with little room for its toolbar.
+    /// An iPad or Mac board with little room for its toolbar.
     @State private var narrow = false
 
     private var searching: Bool { !BacklogSearch.isEmpty(query) }
@@ -208,9 +208,7 @@ struct BacklogList: View {
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
         .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
-        #if os(iOS)
         .onGeometryChange(for: Bool.self) { $0.size.width < 700 } action: { narrow = $0 }
-        #endif
         // A Mac sheet is its own window and does not inherit the locale, so each sheet gets it here.
         .sheet(isPresented: $adding) { AddItemView(repo: repo).appLanguage() }
         .sheet(item: Binding(get: { editing.map(EditingID.init) }, set: { editing = $0?.id })) { e in
@@ -410,8 +408,15 @@ struct BacklogList: View {
 
     /// On iPhone the words of the save state do not fit beside +, More and the view button in every language,
     /// and iOS then moves them into the "..." menu. On an iPad the same goes for Kanban, whose title is on the bar,
-    /// beside the repo list in an upright window. VoiceOver still says them.
-    private var shortSaveStatus: Bool { sizeClass == .compact || (narrow && layout.wrappedValue == .kanban) }
+    /// beside the repo list in an upright window, and for a small Mac window, where a search takes the room.
+    /// VoiceOver and the help tags still say them.
+    private var shortSaveStatus: Bool {
+        #if os(macOS)
+        narrow
+        #else
+        sizeClass == .compact || (narrow && layout.wrappedValue == .kanban)
+        #endif
+    }
 
     /// Changes save by themselves; this only says how far that got, and offers Retry when it failed.
     @ViewBuilder
@@ -419,7 +424,12 @@ struct BacklogList: View {
         if model.saving.contains(repo) {
             HStack(spacing: 6) {
                 if shortSaveStatus {
-                    ProgressView().accessibilityLabel("Saving…")
+                    ProgressView()
+                        #if os(macOS)
+                        .controlSize(.small)
+                        #endif
+                        .accessibilityLabel("Saving…")
+                        .help("Saving…")
                 } else {
                     ProgressView().controlSize(.small)
                     Text("Saving…").foregroundStyle(.secondary)
@@ -433,11 +443,12 @@ struct BacklogList: View {
                         .foregroundStyle(.red)
                     if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
                 }
-                .help(error(locale))
+                .help(shortSaveStatus ? "\(locale.text("Not saved")): \(error(locale))" : error(locale))
                 Button { Task { await model.save(repo) } } label: {
                     if shortSaveStatus { Label("Retry", systemImage: "arrow.clockwise") } else { Text("Retry") }
                 }
                 .keyboardShortcut("s", modifiers: .command)
+                .help("Retry")
             }
             // Without this the Mac toolbar gives both buttons the name of the first one.
             .accessibilityElement(children: .contain)
@@ -454,11 +465,13 @@ struct BacklogList: View {
                 .foregroundStyle(.secondary)
                 .fixedSize()
                 .toolbarTextInset()
-                .help("Saves to GitHub by itself a few seconds after your last change.")
+                .help(shortSaveStatus
+                      ? "\(locale.text("\(count) unsaved")). \(locale.text("Saves to GitHub by itself a few seconds after your last change."))"
+                      : locale.text("Saves to GitHub by itself a few seconds after your last change."))
         } else {
             Group {
                 let mark = Label("Saved", systemImage: "checkmark")
-                if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
+                if shortSaveStatus { mark.labelStyle(.iconOnly).help("Saved") } else { mark.labelStyle(.titleAndIcon) }
             }
                 .foregroundStyle(.secondary)
                 .fixedSize()
