@@ -4,6 +4,8 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-23
+
 ### Added
 
 - When BACKLOG.md disappears from a repo, the board stays with a note and offers Check again, Put it back and Close this copy, without losing unsaved edits (B-136).
@@ -263,6 +265,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 - A native Mac, iPhone and iPad app that reads and edits the `BACKLOG.md` of followed GitHub repos in the backlog skill's format, with autosave, conflict handling, undo, density settings, keyboard shortcuts and an English, Dutch and French interface. Built under B-001 to B-029, signed with a free personal account.
 
-[Unreleased]: https://github.com/CoachSteff/tabletop/compare/v0.13.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/tabletop/compare/v0.14.0...HEAD
+[0.14.0]: https://github.com/CoachSteff/tabletop/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/CoachSteff/tabletop/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/CoachSteff/tabletop/releases/tag/v0.13.0
