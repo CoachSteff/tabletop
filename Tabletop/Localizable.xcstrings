@@ -1747,6 +1747,38 @@
         }
       }
     },
+    "BACKLOG.md is no longer in this repo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKLOG.md n’est plus dans ce dépôt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKLOG.md staat niet meer in deze repo"
+          }
+        }
+      }
+    },
+    "BACKLOG.md is no longer in this repo, so your edits are not saved. They are still here. The note above the board shows what you can do." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKLOG.md n’est plus dans ce dépôt, donc vos modifications ne sont pas enregistrées. Elles sont toujours ici. La note au-dessus du tableau indique ce que vous pouvez faire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKLOG.md staat niet meer in deze repo, dus je wijzigingen zijn niet bewaard. Ze staan nog hier. De melding boven het bord toont wat je kunt doen."
+          }
+        }
+      }
+    },
     "BACKLOG.md is no longer in this repo. You still see the copy from before." : {
       "localizations" : {
         "fr" : {
@@ -1791,38 +1823,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "BACKLOG.md op %@ is gewijzigd door een nieuwere versie van Tabletop, dus er is niets weggeschreven. Je wijzigingen staan hier nog tot je de app sluit: kopieer wat je nodig hebt en werk Tabletop daarna bij."
-          }
-        }
-      }
-    },
-    "BACKLOG.md was deleted on %@. Reload to start over." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BACKLOG.md a été supprimé sur %@. Rechargez pour recommencer."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BACKLOG.md is verwijderd op %@. Laad opnieuw om te herbeginnen."
-          }
-        }
-      }
-    },
-    "BACKLOG.md was deleted on GitHub. Reload to start over." : {
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BACKLOG.md a été supprimé sur GitHub. Rechargez pour recommencer."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "BACKLOG.md is verwijderd op GitHub. Laad opnieuw om te herbeginnen."
           }
         }
       }
@@ -2089,6 +2089,22 @@
         }
       }
     },
+    "Checked at %@: still not there." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifié à %@ : toujours absent."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gecontroleerd om %@: nog altijd weg."
+          }
+        }
+      }
+    },
     "Checked: %@" : {
       "localizations" : {
         "fr" : {
@@ -2185,6 +2201,22 @@
         }
       }
     },
+    "Close and lose edits" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer et perdre les modifications"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sluiten en wijzigingen verliezen"
+          }
+        }
+      }
+    },
     "Close as done" : {
       "localizations" : {
         "fr" : {
@@ -2197,6 +2229,54 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Afsluiten als klaar"
+          }
+        }
+      }
+    },
+    "Close this copy" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer cette copie"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze kopie sluiten"
+          }
+        }
+      }
+    },
+    "Close this copy?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer cette copie ?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze kopie sluiten?"
+          }
+        }
+      }
+    },
+    "Close this copy…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer cette copie…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deze kopie sluiten…"
           }
         }
       }
@@ -5501,6 +5581,54 @@
         }
       }
     },
+    "Put BACKLOG.md back?" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre BACKLOG.md ?"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BACKLOG.md terugzetten?"
+          }
+        }
+      }
+    },
+    "Put it back" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terugzetten"
+          }
+        }
+      }
+    },
+    "Put it back…" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remettre…"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terugzetten…"
+          }
+        }
+      }
+    },
     "Questions and answers" : {
       "localizations" : {
         "fr" : {
@@ -6455,6 +6583,80 @@
         }
       }
     },
+    "Tabletop will write this board to %@ as a new BACKLOG.md, with your %lld unsaved edits. If the file is there again by then, nothing is written over it." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop will write this board to %1$@ as a new BACKLOG.md, with your %2$lld unsaved edit. If the file is there again by then, nothing is written over it."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop will write this board to %1$@ as a new BACKLOG.md, with your %2$lld unsaved edits. If the file is there again by then, nothing is written over it."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop écrira ce tableau dans %1$@ comme nouveau BACKLOG.md, avec votre %2$lld modification non enregistrée. Si le fichier y est de nouveau à ce moment-là, rien ne sera écrasé."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop écrira ce tableau dans %1$@ comme nouveau BACKLOG.md, avec vos %2$lld modifications non enregistrées. Si le fichier y est de nouveau à ce moment-là, rien ne sera écrasé."
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop schrijft dit bord naar %1$@ als een nieuwe BACKLOG.md, met je %2$lld niet-bewaarde wijziging. Staat het bestand er dan toch weer, dan wordt er niets overschreven."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Tabletop schrijft dit bord naar %1$@ als een nieuwe BACKLOG.md, met je %2$lld niet-bewaarde wijzigingen. Staat het bestand er dan toch weer, dan wordt er niets overschreven."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Tabletop will write this board to %@ as a new BACKLOG.md. If the file is there again by then, nothing is written over it." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop écrira ce tableau dans %@ comme nouveau BACKLOG.md. Si le fichier y est de nouveau à ce moment-là, rien ne sera écrasé."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop schrijft dit bord naar %@ als een nieuwe BACKLOG.md. Staat het bestand er dan toch weer, dan wordt er niets overschreven."
+          }
+        }
+      }
+    },
     "Tasks in the Backlog.md format" : {
       "localizations" : {
         "fr" : {
@@ -6963,6 +7165,80 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit bestand is te groot om op %@ op te slaan. Je wijzigingen staan er nog."
+          }
+        }
+      }
+    },
+    "This is the copy from before, with %lld unsaved edits. They stay here until you close the app." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This is the copy from before, with %lld unsaved edit. It stays here until you close the app."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "This is the copy from before, with %lld unsaved edits. They stay here until you close the app."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ceci est la copie d’avant, avec %lld modification non enregistrée. Elle reste ici jusqu’à la fermeture de l’app."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Ceci est la copie d’avant, avec %lld modifications non enregistrées. Elles restent ici jusqu’à la fermeture de l’app."
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dit is de kopie van daarvoor, met %lld niet-bewaarde wijziging. Die blijft hier tot je de app sluit."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Dit is de kopie van daarvoor, met %lld niet-bewaarde wijzigingen. Die blijven hier tot je de app sluit."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "This is the copy from before." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ceci est la copie d’avant."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit is de kopie van daarvoor."
           }
         }
       }
@@ -7939,6 +8215,64 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Je kunt deze backlog hier lezen, maar niet wijzigen. Werk Tabletop bij om hem te bewerken."
+          }
+        }
+      }
+    },
+    "Your %lld unsaved edits will be lost. This cannot be undone." : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your %lld unsaved edit will be lost. This cannot be undone."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your %lld unsaved edits will be lost. This cannot be undone."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Votre %lld modification non enregistrée sera perdue. Cette action est irréversible."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Vos %lld modifications non enregistrées seront perdues. Cette action est irréversible."
+                }
+              }
+            }
+          }
+        },
+        "nl" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Je %lld niet-bewaarde wijziging gaat verloren. Dit kun je niet ongedaan maken."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Je %lld niet-bewaarde wijzigingen gaan verloren. Dit kun je niet ongedaan maken."
+                }
+              }
+            }
           }
         }
       }

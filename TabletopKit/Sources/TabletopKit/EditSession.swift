@@ -6,6 +6,9 @@ public struct EditSession: Sendable {
     public private(set) var baseSHA: String?
     public private(set) var ops: [BacklogOp] = []
     public private(set) var current: BacklogDocument
+    /// The file these edits are for is known to be gone from the repo (B-136). The copy and its edits stay, but no
+    /// ordinary save goes out until the file is there again or is put back.
+    public private(set) var fileIsGone = false
     /// What these edits may write, also when they are replayed.
     public let format: BacklogFormat
 
@@ -17,6 +20,14 @@ public struct EditSession: Sendable {
     }
 
     public var hasChanges: Bool { !ops.isEmpty }
+
+    /// Edits an ordinary save, by itself or asked for, may send.
+    public var canSave: Bool { hasChanges && !fileIsGone }
+
+    /// A read or a save found no file. A session that never came from a file has none to miss.
+    public mutating func fileWentMissing() { fileIsGone = baseSHA != nil }
+
+    public mutating func fileIsBack() { fileIsGone = false }
 
     /// Apply an edit, or throw the rule it breaks and leave everything as it was.
     public mutating func perform(_ op: BacklogOp) throws {
@@ -52,10 +63,16 @@ public struct EditSession: Sendable {
         return "backlog: " + head + (parts.count > 6 ? ", and \(parts.count - 6) more" : "")
     }
 
+    /// For the write that puts a missing file back, which may have no edits to name.
+    var putBackMessage: String {
+        "backlog: put BACKLOG.md back" + (hasChanges ? ", " + commitMessage.dropFirst("backlog: ".count) : "")
+    }
+
     /// After a successful save the saved file becomes the new base.
     public mutating func saved(sha: String) {
         base = current
         baseSHA = sha
+        fileIsGone = false
         ops = []
     }
 
@@ -68,6 +85,7 @@ public struct EditSession: Sendable {
         let rest = Array(ops.dropFirst(min(upgradeUndone ? count - 1 : count, ops.count)))
         base = document
         baseSHA = sha
+        fileIsGone = false
         let result = replay(rest, on: document)
         ops = result.applied
         current = result.doc
@@ -101,6 +119,7 @@ public struct EditSession: Sendable {
         let result = replay(kept, on: remote)
         base = remote
         baseSHA = sha
+        fileIsGone = false
         ops = result.applied
         current = result.doc
         return result.skipped

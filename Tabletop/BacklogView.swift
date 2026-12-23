@@ -90,8 +90,8 @@ struct BacklogView: View {
                 if let other { FormatBar(directory: other.directory, showingOther: $showingOther) }
             }
             #if os(iOS)
-            // The bar appears just after the list and would cover a large title.
-            .navigationBarTitleDisplayMode(other == nil ? .automatic : .inline)
+            // The bar, or the note that the file is gone, appears just after the list and would cover a large title.
+            .navigationBarTitleDisplayMode(other == nil && model.session(repo)?.fileIsGone != true ? .automatic : .inline)
             #endif
         }
     }
@@ -120,6 +120,8 @@ struct BacklogList: View {
     @FocusState private var searchFocused: Bool
     /// An iPad or Mac board with little room for its toolbar.
     @State private var narrow = false
+    /// The most the notes above a board whose file is gone may take.
+    @State private var notesHeight = 0.0
 
     private var searching: Bool { !BacklogSearch.isEmpty(query) }
 
@@ -168,6 +170,20 @@ struct BacklogList: View {
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
     }
 
+    @ViewBuilder
+    private var pauseNote: some View {
+        if let pause = autopilotPause {
+            Button { showingAutopilot = true } label: {
+                AutopilotPauseNote(pause: pause.record, everywhere: pause.everywhere)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+
     var body: some View {
         // The view chosen in the toolbar. Search, sheets, prompts and toolbar are around it, the same for each.
         Group {
@@ -179,16 +195,10 @@ struct BacklogList: View {
         }
         // Above the List, not a row in it: a row inserted on a pause kept its old height on the Mac and was cut off.
         .safeAreaInset(edge: .top, spacing: 0) {
-            if let pause = autopilotPause {
-                Button { showingAutopilot = true } label: {
-                    AutopilotPauseNote(pause: pause.record, everywhere: pause.everywhere)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(.horizontal, 20)
-                        .padding(.vertical, 10)
-                        .contentShape(Rectangle())
-                }
-                .buttonStyle(.plain)
-                .background(.bar)
+            if session.fileIsGone {
+                MissingFileNote(repo: repo, unsaved: session.ops.count, maxHeight: notesHeight) { pauseNote }
+            } else {
+                pauseNote.background(.bar)
             }
         }
         .overlay {
@@ -212,6 +222,7 @@ struct BacklogList: View {
         .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
         .onGeometryChange(for: Bool.self) { $0.size.width < (threeViews ? 900 : 700) } action: { narrow = $0 }
+        .onGeometryChange(for: Double.self) { [gone = session.fileIsGone] in gone ? $0.size.height * 0.6 : 0 } action: { notesHeight = $0 }
         // A Mac sheet is its own window and does not inherit the locale, so each sheet gets it here.
         .sheet(isPresented: $adding) { AddItemView(repo: repo).appLanguage() }
         .sheet(item: Binding(get: { editing.map(EditingID.init) }, set: { editing = $0?.id })) { e in
@@ -388,7 +399,8 @@ struct BacklogList: View {
             Menu {
                 Button("Undo last change") { model.undo(repo) }.disabled(!session.hasChanges)
                 Button("Discard all changes", role: .destructive) { model.discard(repo) }.disabled(!session.hasChanges)
-                Button("Reload from GitHub") { Task { await model.loadBacklog(repo) } }.disabled(session.hasChanges)
+                Button("Reload from GitHub") { Task { await model.loadBacklog(repo) } }
+                    .disabled(session.hasChanges || session.fileIsGone)
                 Button("How sprints went", systemImage: "chart.bar") { showingStats = true }
                 Button("Autopilot settings", systemImage: "airplane") { showingAutopilot = true }
                 if case .invalid = doc.autopilot(global: model.globalAutopilot) {} else if repoPause != nil {
@@ -446,19 +458,24 @@ struct BacklogList: View {
                 }
             }
             .toolbarTextInset()
-        } else if let error = model.saveErrors[repo], session.hasChanges {
+        } else if let error = model.saveError(repo), session.hasChanges {
             HStack(spacing: 6) {
                 Button { model.message = error } label: {
                     let mark = Label("Not saved", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
                     if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
                 }
+                // Alone, without Retry, the iOS bar gives the button its own colour instead of the label's red.
+                .tint(session.fileIsGone ? .red : nil)
                 .help(shortSaveStatus ? "\(locale.text("Not saved")): \(error(locale))" : error(locale))
-                Button { Task { await model.save(repo) } } label: {
-                    if shortSaveStatus { Label("Retry", systemImage: "arrow.clockwise") } else { Text("Retry") }
+                // Without a file there is nothing to save to: the note above the board has the ways on.
+                if !session.fileIsGone {
+                    Button { Task { await model.save(repo) } } label: {
+                        if shortSaveStatus { Label("Retry", systemImage: "arrow.clockwise") } else { Text("Retry") }
+                    }
+                    .keyboardShortcut("s", modifiers: .command)
+                    .help("Retry")
                 }
-                .keyboardShortcut("s", modifiers: .command)
-                .help("Retry")
             }
             // Without this the Mac toolbar gives both buttons the name of the first one.
             .accessibilityElement(children: .contain)
@@ -478,7 +495,7 @@ struct BacklogList: View {
                 .help(shortSaveStatus
                       ? "\(locale.text("\(count) unsaved")). \(locale.text("Saves to GitHub by itself a few seconds after your last change."))"
                       : locale.text("Saves to GitHub by itself a few seconds after your last change."))
-        } else {
+        } else if !session.fileIsGone {
             Group {
                 let mark = Label("Saved", systemImage: "checkmark")
                 if shortSaveStatus { mark.labelStyle(.iconOnly).help("Saved") } else { mark.labelStyle(.titleAndIcon) }

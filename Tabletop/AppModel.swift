@@ -265,14 +265,19 @@ final class AppModel {
         if ProcessInfo.processInfo.arguments.contains("-demo") {
             demo = true
             let repo = loadDemoBacklogs()
-            // -demoFormat unreadable|newer|upstream|workspace|large|both|inconclusive|neither|changed|outgrown opens a repo that holds that,
+            // -demoFormat unreadable|newer|upstream|workspace|large|both|inconclusive|neither|changed|outgrown|gone|deleted|returned|cutoff opens a repo that holds that,
             // through the real loader, from memory. "large" is a board of 294 tasks; -demoOpen TASK-14 opens a task on such a
             // board. "changed" is readable at first and unreadable by the time an edit is saved; combine it with -demoEdit.
             // "newer" has a format_version this app does not know, "outgrown" gets one by the time an edit is saved.
+            // "gone" loses its BACKLOG.md, and a refresh noticed; "deleted" lost it unnoticed, so a save finds out. "returned"
+            // is "gone" with a changed file back right after, "cutoff" is "gone" without a connection from then on (B-136).
             // -demoConfirm opens the question before the text is kept, -demoOther shows the other format of "both".
             if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-demoFormat"), i + 1 < ProcessInfo.processInfo.arguments.count {
-                demoProvider = DemoProvider(ProcessInfo.processInfo.arguments[i + 1])
+                let kind = ProcessInfo.processInfo.arguments[i + 1]
+                demoProvider = DemoProvider(kind)
                 await loadBacklog(repo)
+                // As a refresh does it, before the edit of -demoEdit.
+                if ["gone", "returned", "cutoff"].contains(kind) { await refreshBacklog(repo) }
             }
             // -demoList starts on the repo list instead of a backlog, which matters on iPhone.
             if !ProcessInfo.processInfo.arguments.contains("-demoList") { selection = repo }
@@ -642,7 +647,8 @@ final class AppModel {
     private var demoRetry: [RepoRef: BacklogState] = [:]
     #endif
 
-    func loadBacklog(_ repo: RepoRef) async {
+    /// A board that is open keeps its copy when the file turns out to be gone, unless the user let that go (B-136).
+    func loadBacklog(_ repo: RepoRef, keepingCopy: Bool = true) async {
         guard !sample else { return }
         #if DEBUG
         if let state = demoRetry.removeValue(forKey: repo) {
@@ -653,6 +659,7 @@ final class AppModel {
         }
         #endif
         if case .loaded(let session) = backlogs[repo], session.hasChanges { return }
+        let copy = keepingCopy ? session(repo).flatMap { $0.baseSHA == nil ? nil : $0 } : nil
         backlogs[repo] = .loading
         rechecks.succeeded(repo) // From here on the state itself says how the load went.
         do {
@@ -667,11 +674,19 @@ final class AppModel {
                 backlogs[repo] = .unreadable(backlog)
                 upstreamBoards[repo] = upstream
             case .upstream(let board):
-                backlogs[repo] = .upstream(board)
+                backlogs[repo] = copy.map(BacklogState.loaded) ?? .upstream(board)
+                upstreamBoards[repo] = copy == nil ? nil : board
+                fileIsGone(repo)
             case .missing:
-                backlogs[repo] = .missing
+                backlogs[repo] = copy.map(BacklogState.loaded) ?? .missing
+                fileIsGone(repo)
             }
         } catch let error as UndeterminedBacklog {
+            if let copy {
+                backlogs[repo] = .loaded(copy)
+                fileIsGone(repo)
+                return
+            }
             let reason = describe(error.reason, on: repo.connection)
             backlogs[repo] = .failed(AppText { $0.text("This repo has no BACKLOG.md, but Tabletop could not check whether it keeps its backlog in another format. \(reason($0))") })
         } catch {
@@ -748,35 +763,92 @@ final class AppModel {
         }
     }
 
-    private func refreshBacklog(_ repo: RepoRef) async {
-        let base = session(repo)?.baseSHA
+    /// No BACKLOG.md any more where a board is open: the board stays, says so and stops saving. "Waiting on me" says it too.
+    private func fileIsGone(_ repo: RepoRef) {
+        guard var s = session(repo) else { return }
+        s.fileWentMissing()
+        backlogs[repo] = .loaded(s)
+        heldBack[repo] = nil
+        rechecks.failed(repo, AppText { $0.text("BACKLOG.md is no longer in this repo. You still see the copy from before.") })
+        guard s.fileIsGone else { return }
+        saveTimers.removeValue(forKey: repo)?.cancel()
+        saveErrors[repo] = nil
+    }
+
+    /// Looks once more for a file that is gone. Back again, its text shows, or an ordinary save merges the edits with it.
+    /// False when it is still not there; nil, with a message, when the repo could not be read.
+    func checkAgain(_ repo: RepoRef) async -> Bool? {
+        guard session(repo)?.fileIsGone == true, !saving.contains(repo) else { return nil }
+        if let error = await refreshBacklog(repo) {
+            message = describe(error, on: repo.connection)
+            return nil
+        }
+        guard session(repo)?.fileIsGone != true else { return false }
+        await save(repo)
+        return true
+    }
+
+    /// After the user confirmed it: writes the board as shown, unsaved edits included, as a new file.
+    func putBack(_ repo: RepoRef) async {
+        guard session(repo)?.fileIsGone == true, !saving.contains(repo) else { return }
+        saving.insert(repo)
+        await write(repo, asNewFile: true)
+        saving.remove(repo)
+        // Edits made while the write was on its way got no timer.
+        if session(repo)?.canSave == true, saveErrors[repo] == nil, conflict?.repo != repo { scheduleSave(repo) }
+    }
+
+    /// Gives up the copy of a file that is gone, and its edits, for what the repo holds now.
+    func letCopyGo(_ repo: RepoRef) async {
+        guard session(repo)?.fileIsGone == true, !saving.contains(repo) else { return }
+        discard(repo)
+        await loadBacklog(repo, keepingCopy: false)
+    }
+
+    /// Why the edits of a repo are not saved. For a file that is gone the board's note has the ways on.
+    func saveError(_ repo: RepoRef) -> AppText? {
+        guard session(repo)?.fileIsGone == true else { return saveErrors[repo] }
+        return AppText { $0.text("BACKLOG.md is no longer in this repo, so your edits are not saved. They are still here. The note above the board shows what you can do.") }
+    }
+
+    /// Returns why the file could not be read, if so.
+    @discardableResult
+    private func refreshBacklog(_ repo: RepoRef) async -> (any Error)? {
+        let base = session(repo)?.baseSHA, wasGone = session(repo)?.fileIsGone
         let read: Result<RemoteFile?, any Error>
         do { read = .success(try await provider(for: repo).readFile(repo, path: "BACKLOG.md")) } catch { read = .failure(error) }
         // Saved or loaded while this was on its way: that is newer than this answer.
-        guard session(repo)?.baseSHA == base else { return }
+        guard session(repo)?.baseSHA == base, session(repo)?.fileIsGone == wasGone else { return nil }
         let file: RemoteFile
         switch read {
         case .success(let found?):
             file = found
         case .success(nil):
-            rechecks.failed(repo, AppText { $0.text("BACKLOG.md is no longer in this repo. You still see the copy from before.") })
-            return
+            fileIsGone(repo)
+            return nil
         case .failure(let error):
             if error is CancellationError || (error as? URLError)?.code == .cancelled { rechecks.cancelled(repo) }
             else { rechecks.failed(repo, describe(error, on: repo.connection)) }
-            return
+            return error
         }
         heldBack[repo] = nil
+        if wasGone == true, var s = session(repo) {
+            // Being put back right now: that write says how the file stands.
+            guard !saving.contains(repo) else { return nil }
+            s.fileIsBack()
+            backlogs[repo] = .loaded(s)
+            if s.hasChanges { scheduleSave(repo) }
+        }
         if let s = session(repo), s.hasChanges, s.baseSHA != file.revision {
             rechecks.failed(repo, AppText { $0.text("BACKLOG.md has newer changes. They come in once your edits are saved.") })
-            return
+            return nil
         }
         rechecks.succeeded(repo)
         // Edits made while the file was on its way win over the refresh.
         switch backlogs[repo] {
         case .loaded(let s) where !s.hasChanges && !saving.contains(repo) && s.baseSHA != file.revision: break
         case .unreadable(let old) where !saving.contains(repo) && old.revision != file.revision: break
-        default: return
+        default: return nil
         }
         switch NativeBacklog(file) {
         case .readable(let document): backlogs[repo] = .loaded(EditSession(base: document, sha: file.revision, format: format))
@@ -788,6 +860,7 @@ final class AppModel {
                 backlogs[repo] = .unreadable(backlog)
             }
         }
+        return nil
     }
 
     /// A view opened a sheet on a repo's board, or closed its last one (nil). With the last sheet gone, what a refresh
@@ -898,6 +971,8 @@ final class AppModel {
     func saveEarlierEdits(_ repo: RepoRef) async -> Bool {
         saveTimers.removeValue(forKey: repo)?.cancel()
         if session(repo)?.hasChanges == true { await save(repo) }
+        // No file to save them to: the answer joins them here.
+        if session(repo)?.fileIsGone == true { return true }
         guard session(repo)?.hasChanges != true, !saving.contains(repo) else {
             message = AppText { $0.text("Your other edits are not saved yet. Try again in a moment.") }
             return false
@@ -923,6 +998,7 @@ final class AppModel {
 
     /// Start, or push back, the quiet-time countdown to this repo's save.
     private func scheduleSave(_ repo: RepoRef) {
+        guard session(repo)?.fileIsGone != true else { return }
         var auto = autoSave[repo] ?? AutoSave()
         auto.edited(at: Date())
         autoSave[repo] = auto
@@ -947,7 +1023,7 @@ final class AppModel {
     }
 
     func save(_ repo: RepoRef) async {
-        guard let s = session(repo), s.hasChanges, conflict?.repo != repo else { return }
+        guard let s = session(repo), s.canSave, conflict?.repo != repo else { return }
         guard !saving.contains(repo) else { saveAgain.insert(repo); return }
         saveTimers.removeValue(forKey: repo)?.cancel()
         autoSave[repo]?.saving()
@@ -961,9 +1037,9 @@ final class AppModel {
     }
 
     /// The write itself, so a save that first merges newer changes from GitHub can retry
-    /// without tripping over its own "already saving" guard.
-    private func write(_ repo: RepoRef) async {
-        guard var s = session(repo), s.hasChanges else { return }
+    /// without tripping over its own "already saving" guard. `asNewFile` puts a missing file back.
+    private func write(_ repo: RepoRef, asNewFile: Bool = false) async {
+        guard var s = session(repo), s.canSave || asNewFile else { return }
         if sample {
             s.saved(sha: "sample", document: s.current, count: s.ops.count)
             backlogs[repo] = .loaded(s)
@@ -971,53 +1047,56 @@ final class AppModel {
         }
         do {
             if refusesWrites { throw RepoError.noToken } // -demo never sends a write, even with a real token in the Keychain.
-            let sha = try await provider(for: repo).writeFile(repo, path: "BACKLOG.md", text: s.current.text,
-                                                              revision: s.baseSHA, message: s.commitMessage)
-            if var latest = session(repo) {
-                // Edits made while the write was on its way stay unsaved; their own timer saves them.
-                latest.saved(sha: sha, document: s.current, count: s.ops.count)
-                backlogs[repo] = .loaded(latest)
-                rechecks.succeeded(repo)
+            let writer = BacklogWriter(try provider(for: repo))
+            switch asNewFile ? try await writer.putBack(s, in: repo) : try await writer.save(s, to: repo) {
+            case .saved(let sha):
+                if var latest = session(repo) {
+                    // Edits made while the write was on its way stay unsaved; their own timer saves them.
+                    latest.saved(sha: sha, document: s.current, count: s.ops.count)
+                    backlogs[repo] = .loaded(latest)
+                    rechecks.succeeded(repo)
+                }
+            case .changed(let file):
+                await merge(file, into: repo)
+            case .gone:
+                fileIsGone(repo)
             }
-        } catch RepoError.conflict {
-            await handleConflict(repo)
         } catch {
-            saveErrors[repo] = describe(error, on: repo.connection)
+            let reason = describe(error, on: repo.connection)
+            if asNewFile { message = reason } else { saveErrors[repo] = reason }
         }
     }
 
-    private func handleConflict(_ repo: RepoRef) async {
-        guard let s = session(repo) else { return }
-        do {
-            guard let file = try await provider(for: repo).readFile(repo, path: "BACKLOG.md") else {
-                let service = repo.connection.service
-                saveErrors[repo] = repo.provider == .github
-                    ? AppText { $0.text("BACKLOG.md was deleted on GitHub. Reload to start over.") }
-                    : AppText { $0.text("BACKLOG.md was deleted on \(service). Reload to start over.") }
-                return
-            }
-            // Merging onto text that is no backlog would write the edits on top of it: refuse, and keep them here.
-            let remote: BacklogDocument
-            switch NativeBacklog(file) {
-            case .readable(let document): remote = document
-            case .unreadable(let backlog) where backlog.reason == .newerFormat:
-                let service = repo.connection.service
-                saveErrors[repo] = AppText { $0.text("BACKLOG.md on \(service) was changed by a newer version of Tabletop, so nothing was written. Your edits are still here until you close the app: copy what you need, then update Tabletop.") }
-                return
-            case .unreadable:
-                let service = repo.connection.service
-                saveErrors[repo] = AppText { $0.text("BACKLOG.md on \(service) can no longer be read as a backlog. Nothing was written, and your edits are still here. Repair the file on \(service), then try again.") }
-                return
-            }
-            let clashes = s.conflicts(with: remote)
-            if clashes.isEmpty {
-                resolve(repo: repo, remote: remote, sha: file.revision, keepTheirs: [])
-                await write(repo)
-            } else {
-                conflict = PendingConflict(repo: repo, remote: remote, remoteSHA: file.revision, items: clashes)
-            }
-        } catch {
-            saveErrors[repo] = describe(error, on: repo.connection)
+    /// The file holds something else than the edits started from: they go on top of it, or the user chooses.
+    private func merge(_ file: RemoteFile, into repo: RepoRef) async {
+        guard var s = session(repo) else { return }
+        if s.fileIsGone {
+            s.fileIsBack()
+            backlogs[repo] = .loaded(s)
+        }
+        // Merging onto text that is no backlog would write the edits on top of it: refuse, and keep them here.
+        let remote: BacklogDocument
+        switch NativeBacklog(file) {
+        case .readable(let document): remote = document
+        case .unreadable(let backlog) where !s.hasChanges:
+            backlogs[repo] = .unreadable(backlog)
+            rechecks.succeeded(repo)
+            return
+        case .unreadable(let backlog) where backlog.reason == .newerFormat:
+            let service = repo.connection.service
+            saveErrors[repo] = AppText { $0.text("BACKLOG.md on \(service) was changed by a newer version of Tabletop, so nothing was written. Your edits are still here until you close the app: copy what you need, then update Tabletop.") }
+            return
+        case .unreadable:
+            let service = repo.connection.service
+            saveErrors[repo] = AppText { $0.text("BACKLOG.md on \(service) can no longer be read as a backlog. Nothing was written, and your edits are still here. Repair the file on \(service), then try again.") }
+            return
+        }
+        let clashes = s.conflicts(with: remote)
+        if clashes.isEmpty {
+            resolve(repo: repo, remote: remote, sha: file.revision, keepTheirs: [])
+            await write(repo)
+        } else {
+            conflict = PendingConflict(repo: repo, remote: remote, remoteSHA: file.revision, items: clashes)
         }
     }
 
