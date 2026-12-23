@@ -1,98 +1,120 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 161
+next_id: 162
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
-- Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
-- Checked: 2026-12-22, French still goes into the menu there.
+### B-157 Add an Open source section to the Tabletop website  `P3`
+- Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec)
+- Done when: (1) website/index.html has an Open source section like Dayshade's and Agentshade's, in the same words as README.md: MIT licence, brand reserved (TRADEMARKS.md), an educational example that takes no issues or pull requests (CONTRIBUTING.md), plain Swift and SwiftUI without dependencies, links to https://github.com/CoachSteff/tabletop and its LICENSE; (2) How it was built says the public repository starts fresh at 0.13.0 with one commit while the earlier history stays private, and every figure on the page is true for the version named beside it; (3) no sentence on the three pages still says or implies the code is closed; (4) vnu on the three pages exits 0 and check_links.py finds no broken local link or anchor; (5) full-page captures at 1440 and 390 px, light and dark, show the section without horizontal overflow; (6) the live site https://tabletop.coachsteff.live shows the section and still serves downloads/Tabletop.zip.
+- Notes: the code is public since v0.13.0 (B-155).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
+- Started: 2026-12-23
+- Sprint: 261223-steady-coyote · worker: 261223-slim-glacier · attempt: 1 · model: claude-sonnet-5-6 · branch b-157
 
-### B-138 Make the app's wording match the checklists  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
-- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
-- Checked: 2026-12-22.
-
-### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
-- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
-- Checked: 2026-12-22, only Tabletop was checked in this sprint.
-
-### B-135 Check repos without a backlog again on refresh  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
-- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
-- Checked: 2026-12-22.
-
-### B-136 Let the board say when its BACKLOG.md is gone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
-- Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
-- Checked: 2026-12-22, only Waiting on me says it today.
-
-### B-137 Give the Autopilot row the same incomplete mark  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
-- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
-- Checked: 2026-12-22.
-
+## Ready
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
 - Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
 - Notes: the app reads the 100 newest files first; on MrLesk/Backlog.md the newest 200 are all Done, so it opened with To Do 0 and In Progress 0 while 53 tasks were unfinished.
 - Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
+- Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
+- Checked: 2026-12-22, French still goes into the menu there.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-138 Make the app's wording match the checklists  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
+- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
+- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
+- Checked: 2026-12-22, only Tabletop was checked in this sprint.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-135 Check repos without a backlog again on refresh  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
+- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-136 Let the board say when its BACKLOG.md is gone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
+- Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
+- Checked: 2026-12-22, only Waiting on me says it today.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-137 Give the Autopilot row the same incomplete mark  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
+- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-133 Find the source of an AppKit list warning on the Mac  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
 - Done when: "reentrant operation in its NSTableView delegate" is reproduced or ruled out in a normal Debug build, and fixed if it is ours; both builds pass.
 - Checked: 2026-12-22, logged by Debug copies of the Mac app (session 261222-ivory-lagoon data/log/after115.log, 261222-airy-panther).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-130 Close small gaps on the read-only Backlog.md board  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-117 review)
 - Done when: the "Can't be read" header is announced as a heading by VoiceOver on Mac and iPhone; Reload can be reached on iPhone while the search field is active, or a written reason says why not; both builds pass.
 - Checked: 2026-12-22, seen in the B-117 accessibility trees and iPhone captures.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
 - Done when: with an answer typed and the item moved out of Blocked by a refresh, the sheet shows the typed text and lets Steff clear it or save the rest; both builds pass.
 - Checked: 2026-12-22, the answer field is hidden then while every save is refused.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-128 Show an unanswered question outside Blocked  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
 - Done when: a question left unanswered when its item moved out of Blocked is readable in the item sheet on Mac and iPhone; both builds pass.
 - Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-129 Insert an answer after the whole question  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
 - Done when: a kit test with a Waiting on that runs over two lines keeps the question whole when an answer is added; both builds pass.
 - Checked: 2026-12-22, the answer line goes right after the first Waiting on line.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-125 Undo a format upgrade together with the edit that needed it  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
 - Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.
 - Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
 - Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
 - Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
 ### B-123 Say plainly when a save fails because the device is offline  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
 - Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
 - Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
-## Ready
+### B-161 Replace the home path in the Dayshade test fixture  `P3`
+- Added: 2026-12-23 · source: lead 261223-sunny-quartz finding, via orchestrator 261222-smooth-carbon
+- Done when: TabletopKit/Tests/TabletopKitTests/Fixtures/dayshade-BACKLOG-bab8c29.md holds no /Users/ path; `swift test` in TabletopKit passes.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
+
 ## Open
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
-- Checked: 2026-12-23.
-
-### B-157 Add an Open source section to the Tabletop website  `P3`
-- Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec); waits until B-155 is done (orchestrator, 23 Dec: the section waits until the code is public)
-- Done when: website/index.html has an Open source section like the Dayshade and Agentshade sites (MIT code, brand reserved, a link to the public repo, an educational example that takes no contributions), How it was built still states true figures with the version named, vnu exit 0, every local link resolves, and the live site shows it.
-- Notes: the code is public since v0.13.0 (B-155), so this can go Ready; How it was built should say the public repository starts at 0.13.0.
 - Checked: 2026-12-23.
 
 
