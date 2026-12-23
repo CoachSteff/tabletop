@@ -6583,6 +6583,22 @@
         }
       }
     },
+    "This device has no internet connection. Connect it, then try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas de connexion Internet. Connectez-le, puis réessayez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit toestel heeft geen internetverbinding. Maak verbinding en probeer het dan opnieuw."
+          }
+        }
+      }
+    },
     "This file is too large to save on %@. Your changes are still here." : {
       "localizations" : {
         "fr" : {
