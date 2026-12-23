@@ -77,6 +77,8 @@ private struct UpstreamTaskList: View {
             }
         }
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
+        // On iPhone the toolbar goes while searching, and Reload with it. Before the sheet, which would inherit it.
+        .refreshable { if !store.isLoading { store.reload() } }
         .searchable(text: $query, prompt: Text("Find in backlog"))
         .searchFocused($searchFocused)
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
@@ -259,8 +261,10 @@ private struct UpstreamTaskList: View {
                         Text("Can't be read (\(files.count))")
                     }
                 } icon: {
-                    Image(systemName: "doc.badge.ellipsis")
+                    Image(systemName: "doc.badge.ellipsis").accessibilityHidden(true)
                 }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
             }
         }
     }
