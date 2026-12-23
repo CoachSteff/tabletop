@@ -7,6 +7,7 @@ extension BoardLayout {
         switch self {
         case .list: l.text("List")
         case .kanban: l.text("Kanban")
+        case .flow: l.text("Flow")
         }
     }
 
@@ -14,6 +15,7 @@ extension BoardLayout {
         switch self {
         case .list: "list.bullet"
         case .kanban: "rectangle.split.3x1"
+        case .flow: "flowchart"
         }
     }
 }
@@ -40,7 +42,7 @@ struct BoardLayoutPicker: View {
 
     private var picker: some View {
         Picker("View as", selection: $layout) {
-            ForEach(BoardLayout.allCases) { layout in
+            ForEach(BoardLayout.offered) { layout in
                 // The Mac names a segment after its symbol ("Column View") unless the image has a label of its own.
                 Label { Text(layout.title(locale)) } icon: { Image(systemName: layout.symbol).accessibilityLabel(layout.title(locale)) }.tag(layout)
             }
@@ -56,7 +58,7 @@ struct BoardLayoutCommands: Commands {
 
     var body: some Commands {
         CommandGroup(before: .sidebar) {
-            ForEach(Array(BoardLayout.allCases.enumerated()), id: \.element) { i, choice in
+            ForEach(Array(BoardLayout.offered.enumerated()), id: \.element) { i, choice in
                 Toggle(choice.title(language.locale), isOn: Binding { layout == choice } set: { _ in layout = choice })
                     .keyboardShortcut(KeyEquivalent(Character("\(i + 1)")), modifiers: .command)
                     .disabled(layout == nil)
@@ -346,11 +348,19 @@ private struct KanbanCard: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(.horizontal, 10)
         .padding(.vertical, 8 + density.rowPadding)
+        .cardSurface()
+    }
+}
+
+extension View {
+    /// The ground and edge of a card, in Kanban and in Flow.
+    func cardSurface() -> some View {
         #if os(macOS)
-        .background(Color(.controlBackgroundColor), in: .rect(cornerRadius: 8))
+        let ground = Color(.controlBackgroundColor)
         #else
-        .background(Color(.secondarySystemGroupedBackground), in: .rect(cornerRadius: 8))
+        let ground = Color(.secondarySystemGroupedBackground)
         #endif
-        .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.quaternary) }
+        return background(ground, in: .rect(cornerRadius: 8))
+            .overlay { RoundedRectangle(cornerRadius: 8).strokeBorder(.quaternary) }
     }
 }
