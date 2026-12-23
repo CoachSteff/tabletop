@@ -6,6 +6,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Added
 
+- An unanswered question stays readable in the item sheet after its item has left Blocked (B-128).
 - Settings on iPhone and iPad show the app version and build under About, as the Mac does (B-159).
 
 ### Changed
@@ -15,6 +16,8 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- A typed answer no longer blocks the item sheet when a refresh moved the item out of Blocked: the sheet keeps the text and offers to clear it or save the rest (B-127).
+- An answer is now written after the whole question when the question runs over several lines (B-129).
 - On read-only Backlog.md boards the Can't be read header is announced as a heading, and on the iPhone the board can be reloaded by pulling the list down, also while searching (B-130).
 - On the iPhone and iPad the autopilot form keeps runner, model, Paused by and times exactly as typed, without autocorrect or capitals (B-124).
 - A followed repo that showed No backlog yet, or a Backlog.md board, picks up a BACKLOG.md added elsewhere on the next refresh, and pull-to-refresh re-reads every followed backlog (B-135).

@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 175
+next_id: 176
 last_groomed: 2026-12-21
 ---
 
@@ -38,30 +38,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
-- Done when: with an answer typed and the item moved out of Blocked by a refresh, the sheet shows the typed text and lets Steff clear it or save the rest; both builds pass.
-- Checked: 2026-12-22, the answer field is hidden then while every save is refused.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
-
-### B-128 Show an unanswered question outside Blocked  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
-- Done when: a question left unanswered when its item moved out of Blocked is readable in the item sheet on Mac and iPhone; both builds pass.
-- Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 2 · model: claude-opus-5-6 · branch s3-b-127
-
-### B-129 Insert an answer after the whole question  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
-- Done when: a kit test with a Waiting on that runs over two lines keeps the question whole when an answer is added; both builds pass.
-- Checked: 2026-12-22, the answer line goes right after the first Waiting on line.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -80,6 +56,11 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-175 Show an answered question as a normal paragraph too  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
+- Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
+- Checked: 2026-12-23.
 
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
@@ -147,6 +128,27 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
+- Done when: with an answer typed and the item moved out of Blocked by a refresh, the sheet shows the typed text and lets Steff clear it or save the rest; both builds pass.
+- Checked: 2026-12-22, the answer field is hidden then while every save is refused.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: b127-en-light-ready-1-unsent.png shows the typed answer kept with 'no longer Blocked' note, Clear answer and Save the rest without the answer; kit tests for clear and save-the-rest write no Answer line; swift test 474/474 and both Debug builds on merged main · commit 65d7c54
+
+### B-128 Show an unanswered question outside Blocked  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
+- Done when: a question left unanswered when its item moved out of Blocked is readable in the item sheet on Mac and iPhone; both builds pass.
+- Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: AnsweredQuestionTests cover whole, Blocked, answered, empty and older-answer cases; attempt-2 captures seen (261223-warm-zinc data/ios-2/b128-en-dark-ready.png, mac-2/b128-en-light-ready-sheet.png): read-only Waiting on section, left-aligned paragraph like Done when; file unchanged on open per worker logs; swift test 474/474 and both Debug builds on merged main · commit 7595e42
+
+### B-129 Insert an answer after the whole question  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
+- Done when: a kit test with a Waiting on that runs over two lines keeps the question whole when an answer is added; both builds pass.
+- Checked: 2026-12-22, the answer line goes right after the first Waiting on line.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: AnswerTests assert the exact file text with the Answer line after a three-line question; answered(in:) returns the whole question; swift test 474/474 and both Debug builds on merged main · commit ac8c9e4
+
 ### B-174 Use one invented name for the other person in the demo data and tests  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lead review of B-127
 - Done when: the demo data, notification samples and kit tests use one invented first name for the person other than Steff, consistently (grep for the old name in Tabletop, TabletopKit, website, README.md, SPEC.md and docs returns nothing); the demo's Waiting on me still shows the same items; swift test and both builds pass.
