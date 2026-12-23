@@ -129,6 +129,7 @@ struct AppText {
                     l.text("The autopilot settings in BACKLOG.md are not valid, so they were left as they are: \(problems.map { $0.text(l) }.joined(separator: "; "))")
                 case .noGlobalSettings: l.text("The shared settings have no autopilot settings, so autopilot is off everywhere.")
                 }
+            case let e where isDeviceOffline(e): l.text("This device has no internet connection. Connect it, then try again.")
             default:
                 error.localizedDescription
             }
