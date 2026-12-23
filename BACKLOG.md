@@ -12,7 +12,7 @@ last_groomed: 2026-12-21
 - Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 1 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
@@ -29,7 +29,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-clever-swan · attempt: 1 · model: claude-opus-5-6 · branch s3-b-132
 
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
@@ -45,7 +45,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-fresh-sand · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-138
 
 ### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
@@ -53,7 +53,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, only Tabletop was checked in this sprint.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-ruby-plain · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-139
 
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
@@ -61,7 +61,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-clear-ripple · attempt: 1 · model: claude-opus-5-6 · branch s3-b-135
 
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
@@ -77,7 +77,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-lucid-bloom · attempt: 1 · model: claude-opus-5-6 · branch s3-b-137
 
 ### B-133 Find the source of an AppKit list warning on the Mac  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
@@ -85,7 +85,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, logged by Debug copies of the Mac app (session 261222-ivory-lagoon data/log/after115.log, 261222-airy-panther).
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-misty-bison · attempt: 1 · model: claude-opus-5-6 · branch s3-b-133
 
 ### B-130 Close small gaps on the read-only Backlog.md board  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-117 review)
@@ -101,7 +101,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the answer field is hidden then while every save is refused.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-128 Show an unanswered question outside Blocked  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -109,7 +109,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-129 Insert an answer after the whole question  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -117,7 +117,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the answer line goes right after the first Waiting on line.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-125 Undo a format upgrade together with the edit that needed it  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
@@ -125,7 +125,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-quiet-clover · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-125
 
 ### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
@@ -133,7 +133,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-still-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-124
 
 ### B-123 Say plainly when a save fails because the device is offline  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
@@ -141,7 +141,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-bold-elm · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-123
 
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
@@ -149,7 +149,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-23.
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-fresh-orbit · attempt: 1 · model: claude-opus-5-6 · branch s3-b-159
 
 ## Ready
 
