@@ -22,15 +22,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
-- Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
-- Notes: the app reads the 100 newest files first; on MrLesk/Backlog.md the newest 200 are all Done, so it opened with To Do 0 and In Progress 0 while 53 tasks were unfinished.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-clever-swan · attempt: 1 · model: claude-opus-5-6 · branch s3-b-132
-
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
 - Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
@@ -170,6 +161,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
+- Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
+- Notes: the app reads the 100 newest files first; on MrLesk/Backlog.md the newest 200 are all Done, so it opened with To Do 0 and In Progress 0 while 53 tasks were unfinished.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: captures seen (261223-clever-swan data/ios-dark-live.png: iPhone 'To Do 0 so far' while reading, settling at To Do 49 on MrLesk/Backlog.md live; mac-rest.png NL/FR 'so far' counts and fully read boards with plain counts); SPEC.md:55 request count 1 + min(files, 500, 100 x k), tested for 11 shapes; live run 296 requests for 295 files; swift test 463/463 and both Debug builds on merged main · commit 0e24ca1
+
 ### B-125 Undo a format upgrade together with the edit that needed it  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
 - Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.

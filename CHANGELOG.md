@@ -15,6 +15,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- A large read-only Backlog.md board no longer opens with bare zero counts: counts say so far while tasks are still unread, and the board reads on by itself until it finds an unfinished task, up to 500 files (B-132).
 - A save that fails because the device has no internet connection now says so in a plain sentence, in English, Dutch and French, instead of an error code (B-123).
 
 ## [0.13.1] - 2026-12-23
