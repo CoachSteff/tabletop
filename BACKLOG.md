@@ -46,14 +46,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-137 Give the Autopilot row the same incomplete mark  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
-- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-lucid-bloom · attempt: 1 · model: claude-opus-5-6 · branch s3-b-137
-
 ### B-133 Find the source of an AppKit list warning on the Mac  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
 - Done when: "reentrant operation in its NSTableView delegate" is reproduced or ruled out in a normal Debug build, and fixed if it is ours; both builds pass.
@@ -161,6 +153,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-137 Give the Autopilot row the same incomplete mark  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
+- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: iPhone capture after-en-incomplete2plus.png shows 2+ on both rows; spoken-after.txt gives identical values for Waiting on me and Autopilot in all four states (EN) and 2+ in NL and FR, before.txt showed Autopilot '2'; Mac spoken.txt same; swift test 463/463 and both Debug builds on merged main · commit 5301362
+
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
 - Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
