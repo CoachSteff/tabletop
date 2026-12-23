@@ -6,6 +6,14 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
+### B-174 Replace the name Hans in the demo data and tests  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lead review of B-127
+- Done when: no partner first name from Steff's work appears in Tabletop/, TabletopKit/ or website/ (grep -rniw hans returns nothing); the demo's Waiting on me still shows the same items; swift test and both builds pass.
+- Notes: the repo is public; Hans is in Tabletop/DemoBacklog.swift:280, NeedsYouNotifications.swift:139-140 and WaitingOnMeTests.swift:22,78. Use a neutral invented name.
+- Checked: 2026-12-23.
+- Started: 2026-12-23
+- Sprint: lead 261223-calm-crystal (hotfix, public repo) · worker: 261223-brisk-glen · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-174
+
 ### B-163 Switch a board between List and Kanban views  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
 - Done when: an open BACKLOG.md board has a three-way segmented control (List, Kanban, Flow; Flow disabled until B-164) on the right of the board's toolbar, per design.coachsteff.live (segmented control, controls right, no second title bar); Kanban shows Doing, Ready, Open, Blocked and Done as columns of item cards in the same order as the list, with priority badge, agent marker and Waiting on line; dragging a card to another column only moves it where Move to in the item sheet allows it, and a refused drop says why; the choice is remembered per board; works with keyboard and VoiceOver; Mac, iPad and iPhone (iPhone in compact width shows one column at a time with a column picker), EN, NL and FR; both builds pass; screenshots of each view in light and dark beside v0.13.1.
@@ -89,12 +97,6 @@ last_groomed: 2026-12-21
 ### B-173 Show and edit questions and answers of more than one line in full  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
 - Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
-- Checked: 2026-12-23.
-
-### B-174 Replace the name Hans in the demo data and tests  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lead review of B-127
-- Done when: no partner first name from Steff's work appears in Tabletop/, TabletopKit/ or website/ (grep -rniw hans returns nothing); the demo's Waiting on me still shows the same items; swift test and both builds pass.
-- Notes: the repo is public; Hans is in Tabletop/DemoBacklog.swift:280, NeedsYouNotifications.swift:139-140 and WaitingOnMeTests.swift:22,78. Use a neutral invented name.
 - Checked: 2026-12-23.
 
 ### B-171 Be ready for the AppKit list warning becoming an assert  `P3`
