@@ -6,14 +6,6 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-157 Add an Open source section to the Tabletop website  `P3`
-- Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec)
-- Done when: (1) website/index.html has an Open source section like Dayshade's and Agentshade's, in the same words as README.md: MIT licence, brand reserved (TRADEMARKS.md), an educational example that takes no issues or pull requests (CONTRIBUTING.md), plain Swift and SwiftUI without dependencies, links to https://github.com/CoachSteff/tabletop and its LICENSE; (2) How it was built says the public repository starts fresh at 0.13.0 with one commit while the earlier history stays private, and every figure on the page is true for the version named beside it; (3) no sentence on the three pages still says or implies the code is closed; (4) vnu on the three pages exits 0 and check_links.py finds no broken local link or anchor; (5) full-page captures at 1440 and 390 px, light and dark, show the section without horizontal overflow; (6) the live site https://tabletop.coachsteff.live shows the section and still serves downloads/Tabletop.zip.
-- Notes: the code is public since v0.13.0 (B-155).
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
-- Started: 2026-12-23
-- Sprint: 261223-steady-coyote · worker: 261223-slim-glacier · attempt: 1 · model: claude-sonnet-5-6 · branch b-157
-
 ## Ready
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
@@ -136,6 +128,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-157 Add an Open source section to the Tabletop website  `P3`
+- Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec)
+- Done when: (1) website/index.html has an Open source section like Dayshade's and Agentshade's, in the same words as README.md: MIT licence, brand reserved (TRADEMARKS.md), an educational example that takes no issues or pull requests (CONTRIBUTING.md), plain Swift and SwiftUI without dependencies, links to https://github.com/CoachSteff/tabletop and its LICENSE; (2) How it was built says the public repository starts fresh at 0.13.0 with one commit while the earlier history stays private, and every figure on the page is true for the version named beside it; (3) no sentence on the three pages still says or implies the code is closed; (4) vnu on the three pages exits 0 and check_links.py finds no broken local link or anchor; (5) full-page captures at 1440 and 390 px, light and dark, show the section without horizontal overflow; (6) the live site https://tabletop.coachsteff.live shows the section and still serves downloads/Tabletop.zip.
+- Notes: the code is public since v0.13.0 (B-155).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
+- Started: 2026-12-23
+- Done: 2026-12-23 · evidence (lead): (1) website/index.html:287-290 Open source section, README wording plus "the Tabletop name and icon" as TRADEMARKS.md reserves, links to the repo, LICENSE, TRADEMARKS.md, CONTRIBUTING.md; (2) index.html:281 fresh public start at 0.13.0, figures named with 0.10.0 (worker rechecked them against tag v0.10.0); (3) no closed-code sentence (grep closed/proprietary/private); (4) vnu exit 0 on three pages, check_links 47 local refs, 0 problems; (5) captures at 1440 and 390 px light and dark, no overflow (worker script), lead viewed the section crops; (6) live after backup public-backup-20261223-pre-v0.13.1: live index.html identical to the repo, downloads/Tabletop.zip unchanged (sha256 397d25c1...6b37). Worker 261223-slim-glacier, claude-sonnet-5-6, attempt 1; merged 9e7b1f4, wording fix 0581dc8
+- Released: v0.13.1
+
 ### B-161 Replace the home path in the Dayshade test fixture  `P3`
 - Added: 2026-12-23 · source: lead 261223-sunny-quartz finding, via orchestrator 261222-smooth-carbon
 - Done when: TabletopKit/Tests/TabletopKitTests/Fixtures/dayshade-BACKLOG-bab8c29.md holds no /Users/ path; `swift test` in TabletopKit passes.
