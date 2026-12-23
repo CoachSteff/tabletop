@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 169
+next_id: 171
 last_groomed: 2026-12-21
 ---
 
@@ -30,14 +30,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-135 Check repos without a backlog again on refresh  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
-- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-clear-ripple · attempt: 1 · model: claude-opus-5-6 · branch s3-b-135
-
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
 - Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
@@ -45,14 +37,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
-
-### B-137 Give the Autopilot row the same incomplete mark  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
-- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-lucid-bloom · attempt: 1 · model: claude-opus-5-6 · branch s3-b-137
 
 ### B-133 Find the source of an AppKit list warning on the Mac  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
@@ -94,14 +78,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
-### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
-- Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
-- Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-still-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-124
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -120,6 +96,16 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
+- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
+- Checked: 2026-12-23.
+
+### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
+- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
+- Checked: 2026-12-23.
 
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
@@ -161,6 +147,27 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
+- Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
+- Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: real-tap XCUITest logs (261223-still-cosmos data/): before, Runner 'adn runner' became 'Devan runner', Model and Paused by were capitalised; after, all six fields keep the typed text byte for byte; Reason still corrects 'teh test' to 'The test'; diff limited to AutopilotView.swift; swift test 468/468 and both Debug builds on merged main · commit 20b0997
+
+### B-135 Check repos without a backlog again on refresh  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
+- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: after-iphone-pull-3-after.png shows a-empty (was No backlog yet) and b-board (was Backlog.md) at Ready 2 after pull-to-refresh against a stub; same UI tests fail on f794b19 per lane C; RecheckTests cover found, still missing, failed; swift test 468/468 and both Debug builds on merged main · commit a5ba399
+
+### B-137 Give the Autopilot row the same incomplete mark  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
+- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: iPhone capture after-en-incomplete2plus.png shows 2+ on both rows; spoken-after.txt gives identical values for Waiting on me and Autopilot in all four states (EN) and 2+ in NL and FR, before.txt showed Autopilot '2'; Mac spoken.txt same; swift test 463/463 and both Debug builds on merged main · commit 5301362
+
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
 - Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.

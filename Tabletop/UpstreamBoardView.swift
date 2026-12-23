@@ -88,6 +88,7 @@ private struct UpstreamTaskList: View {
                     .disabled(store.isLoading)
             }
         }
+        .keepsBoard(of: opened == nil ? nil : repo)
         // A Mac sheet is its own window and does not inherit the locale.
         .sheet(item: $opened) { UpstreamTaskView(repo: repo, row: $0).appLanguage() }
         #if DEBUG

@@ -82,7 +82,7 @@ final class AppModel {
     /// Which board each view with an open sheet keeps, so a refresh never takes the sheet and its typed text away.
     @ObservationIgnored private var boardsKept: [UUID: RepoRef] = [:]
     /// What a refresh found for a board that is kept: shown once its sheets are closed.
-    @ObservationIgnored private var heldBack: [RepoRef: UnreadableBacklog] = [:]
+    @ObservationIgnored private var heldBack: [RepoRef: LoadedBacklog] = [:]
     /// What was read of boards in the other format that were opened, kept while the app is open (B-099).
     @ObservationIgnored private var upstreamTasks: [RepoRef: UpstreamTaskStore] = [:]
     var selection: RepoRef?
@@ -680,8 +680,9 @@ final class AppModel {
 
     /// Called when the app comes to the front: re-read the followed list and every backlog.
     /// Quiet: a backlog keeps showing until its new version arrives, and one with unsaved edits is only checked.
-    func refresh() async {
-        guard startScreen == .repos, !demo, !sample, Date().timeIntervalSince(lastRefresh) > 20 else { return }
+    /// Asked for by hand it always runs, however short ago the last one was.
+    func refresh(byHand: Bool = false) async {
+        guard startScreen == .repos, !demo, !sample, byHand || Date().timeIntervalSince(lastRefresh) > 20 else { return }
         lastRefresh = Date()
         await loadSharedSettings(loadingNew: false)
         await loads.forEach(followed) { @MainActor repo in
@@ -692,9 +693,44 @@ final class AppModel {
                 await self.loadBacklog(repo)
             case .unreadable where !self.saving.contains(repo):
                 await self.refreshBacklog(repo)
+            case .missing, .upstream:
+                await self.recheckBacklog(repo)
             default:
                 break
             }
+        }
+    }
+
+    private func hasNoBacklogFile(_ repo: RepoRef) -> Bool {
+        switch backlogs[repo] {
+        case .missing, .upstream: true
+        default: false
+        }
+    }
+
+    /// Looks whether a repo without a BACKLOG.md has one by now. Until it is found, and when the check fails,
+    /// the repo keeps what it shows (B-135).
+    private func recheckBacklog(_ repo: RepoRef) async {
+        let found: LoadedBacklog?
+        do { found = try await BacklogLoader(provider(for: repo)).recheck(repo) } catch { return }
+        // Created or loaded while this was on its way: that is newer than this answer.
+        guard hasNoBacklogFile(repo) else { return }
+        heldBack[repo] = nil
+        guard let found else { return }
+        if boardsKept.values.contains(repo) { heldBack[repo] = found } else { show(found, in: repo) }
+    }
+
+    /// Shows the BACKLOG.md a refresh found.
+    private func show(_ found: LoadedBacklog, in repo: RepoRef) {
+        switch found {
+        case .native(let document, let revision, let upstream):
+            backlogs[repo] = .loaded(EditSession(base: document, sha: revision, format: format))
+            upstreamBoards[repo] = upstream
+        case .unreadable(let backlog, let upstream):
+            backlogs[repo] = .unreadable(backlog)
+            upstreamBoards[repo] = upstream
+        case .upstream, .missing:
+            break
         }
     }
 
@@ -732,7 +768,7 @@ final class AppModel {
         case .readable(let document): backlogs[repo] = .loaded(EditSession(base: document, sha: file.revision, format: format))
         case .unreadable(let backlog):
             if session(repo) != nil, boardsKept.values.contains(repo) {
-                heldBack[repo] = backlog
+                heldBack[repo] = .unreadable(backlog, upstream: upstreamBoards[repo])
                 rechecks.failed(repo, AppText { $0.text("Tabletop can't read this backlog") })
             } else {
                 backlogs[repo] = .unreadable(backlog)
@@ -746,8 +782,8 @@ final class AppModel {
         let before = boardsKept[view]
         boardsKept[view] = repo
         guard let before, !boardsKept.values.contains(before), let found = heldBack.removeValue(forKey: before),
-              session(before)?.hasChanges == false else { return }
-        backlogs[before] = .unreadable(found)
+              session(before)?.hasChanges == false || hasNoBacklogFile(before) else { return }
+        show(found, in: before)
     }
 
     /// The one way an unreadable BACKLOG.md is written to, after the user confirmed it: its text stays,
