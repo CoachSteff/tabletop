@@ -4,6 +4,10 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Changed
+
+- The README notice names the Tabletop name and icon as reserved, beside the CoachSteff brand (B-162).
+
 ## [0.13.1] - 2026-12-23
 
 ### Added

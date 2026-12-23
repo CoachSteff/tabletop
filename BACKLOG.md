@@ -143,13 +143,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
 
-### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
-- Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
-- Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (orchestrator 261222-smooth-carbon)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -185,6 +178,12 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
+- Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
+- Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (orchestrator 261222-smooth-carbon)
+- Done: 2026-12-23 · evidence: README.md line 11 names the CoachSteff brand and the Tabletop name and icon as reserved, matching TRADEMARKS.md lines 5-8 and website/index.html line 289 (checked by the lead) · commit b19e47f
+
 ### B-157 Add an Open source section to the Tabletop website  `P3`
 - Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec)
 - Done when: (1) website/index.html has an Open source section like Dayshade's and Agentshade's, in the same words as README.md: MIT licence, brand reserved (TRADEMARKS.md), an educational example that takes no issues or pull requests (CONTRIBUTING.md), plain Swift and SwiftUI without dependencies, links to https://github.com/CoachSteff/tabletop and its LICENSE; (2) How it was built says the public repository starts fresh at 0.13.0 with one commit while the earlier history stays private, and every figure on the page is true for the version named beside it; (3) no sentence on the three pages still says or implies the code is closed; (4) vnu on the three pages exits 0 and check_links.py finds no broken local link or anchor; (5) full-page captures at 1440 and 390 px, light and dark, show the section without horizontal overflow; (6) the live site https://tabletop.coachsteff.live shows the section and still serves downloads/Tabletop.zip.
