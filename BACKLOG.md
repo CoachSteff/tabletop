@@ -12,7 +12,7 @@ last_groomed: 2026-12-21
 - Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 1 · model: claude-opus-5-6 · branch s3-b-163
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 2 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
@@ -20,7 +20,7 @@ last_groomed: 2026-12-21
 - Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-ruby-panther · attempt: 1 · model: claude-opus-5-6 · branch s3-b-164
 
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
@@ -28,7 +28,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, French still goes into the menu there.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 1 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
