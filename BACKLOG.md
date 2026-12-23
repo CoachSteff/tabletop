@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 169
+next_id: 171
 last_groomed: 2026-12-21
 ---
 
@@ -29,14 +29,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
-
-### B-135 Check repos without a backlog again on refresh  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
-- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-clear-ripple · attempt: 1 · model: claude-opus-5-6 · branch s3-b-135
 
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
@@ -113,6 +105,16 @@ last_groomed: 2026-12-21
 
 ## Open
 
+### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
+- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
+- Checked: 2026-12-23.
+
+### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
+- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
+- Checked: 2026-12-23.
+
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
 - Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
@@ -153,6 +155,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-135 Check repos without a backlog again on refresh  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
+- Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: after-iphone-pull-3-after.png shows a-empty (was No backlog yet) and b-board (was Backlog.md) at Ready 2 after pull-to-refresh against a stub; same UI tests fail on f794b19 per lane C; RecheckTests cover found, still missing, failed; swift test 468/468 and both Debug builds on merged main · commit a5ba399
+
 ### B-137 Give the Autopilot row the same incomplete mark  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
 - Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.

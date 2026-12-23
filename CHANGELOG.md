@@ -15,6 +15,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- A followed repo that showed No backlog yet, or a Backlog.md board, picks up a BACKLOG.md added elsewhere on the next refresh, and pull-to-refresh re-reads every followed backlog (B-135).
 - The Autopilot row shows the same 2+ or ? mark as Waiting on me while not every repo is checked, also for VoiceOver (B-137).
 - A large read-only Backlog.md board no longer opens with bare zero counts: counts say so far while tasks are still unread, and the board reads on by itself until it finds an unfinished task, up to 500 files (B-132).
 - A save that fails because the device has no internet connection now says so in a plain sentence, in English, Dutch and French, instead of an error code (B-123).
