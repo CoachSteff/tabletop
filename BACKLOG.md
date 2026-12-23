@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 176
+next_id: 177
 last_groomed: 2026-12-21
 ---
 
@@ -12,6 +12,7 @@ last_groomed: 2026-12-21
 - Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
+- Notes: merged 2026-12-23 (f166fa8, attempt 2; lead saw Mac light Kanban EN and NL, iPhone 17 Pro List and Kanban light and dark; 481 tests and both builds on merged main). Open before the release: a real mouse drag of a card on the Mac (the iPad drag passed; the Mac UI test route needs an Automation Mode password and postToPid moved nothing, also on main). Seam: enum BoardLayout { list, kanban } in TabletopKit/Sources/TabletopKit/BoardLayout.swift; UserDefaults "boardLayouts" maps RepoRef.id to the raw value; unknown reads as list.
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 2 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
@@ -21,14 +22,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-ruby-panther · attempt: 1 · model: claude-opus-5-6 · branch s3-b-164
-
-### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
-- Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
-- Checked: 2026-12-22, French still goes into the menu there.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 1 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
@@ -56,6 +49,11 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
+- Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
+- Checked: 2026-12-23.
 
 ### B-175 Show an answered question as a normal paragraph too  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
@@ -128,6 +126,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
+- Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
+- Checked: 2026-12-22, French still goes into the menu there.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: failed-six.png and ui-branch-se-testFailed.log (261223-apt-shore data/ios): iPhone SE (3rd gen) at the largest accessibility size, EN/NL/FR, List and Kanban, failed-save mark and Retry tapped for real on the bar without a menu; came with the B-163 toolbar; swift test 481/481 and both Debug builds on merged main · commit f166fa8
+
 ### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
 - Done when: with an answer typed and the item moved out of Blocked by a refresh, the sheet shows the typed text and lets Steff clear it or save the rest; both builds pass.
