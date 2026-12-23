@@ -211,7 +211,8 @@ struct RepoListView: View {
         }
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
         .searchable(text: $query, placement: .sidebar, prompt: "Search repos")
-        .refreshable { await model.loadSharedSettings() }
+        // In a task of its own: SwiftUI cancels this one when the list goes away, and the loads would fail with it.
+        .refreshable { await Task { await model.refresh(byHand: true) }.value }
         .toolbar {
             // Without a connection there is nothing to add from; the list then offers the ways to connect.
             if !model.offersSetup {
