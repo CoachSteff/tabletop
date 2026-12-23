@@ -296,6 +296,42 @@ extension AppModel {
     """
 
     #if DEBUG
+    /// The backlogs behind `-demoFlow`, for the states of the Flow view the demo backlog does not have.
+    static func demoFlow(_ kind: String) -> String {
+        func item(_ n: Int, _ title: String, _ priority: Int, on: [Int] = [], _ field: String = "") -> String {
+            func id(_ n: Int) -> String { String(format: "B-%03d", n) }
+            return "### \(id(n)) \(title)  `P\(priority)`\n- Done when: it works, seen on a phone.\n- Checked: \(today)\n\(field)"
+                + (on.isEmpty ? "" : "- Depends on: \(on.map(id).joined(separator: ", "))\n") + "\n"
+        }
+        func file(_ sections: [(SectionKind, [String])]) -> String {
+            "---\ntitle: Backlog — tabletop-demo\nproject: tabletop-demo\nnext_id: 200\n---\n\n"
+                + SectionKind.allCases.map { kind in "## \(kind.rawValue)\n\n" + sections.filter { $0.0 == kind }.flatMap(\.1).joined() }.joined()
+        }
+        switch kind {
+        case "cycle":
+            return file([
+                (.doing, [item(1, "Pick the colours of the site", 1)]),
+                (.ready, [item(2, "Draw the menu", 2, on: [1, 4]), item(3, "Write the page names", 2, on: [2])]),
+                (.open, [item(4, "Sort the pages into groups", 2, on: [3]), item(5, "Test the menu with five readers", 3, on: [4]),
+                         item(6, "Move the old pages over", 3, on: [5]), item(9, "Collect the open questions", 3, on: [9])]),
+                (.blocked, [item(7, "Choose the photo style", 2, on: [8], "- Waiting on: Alex, warm or cool?\n"),
+                            item(8, "Ask the photographer for a price", 3, on: [7], "- Waiting on: Alex, how many photos?\n")]),
+            ])
+        case "none":
+            return demoBacklog.replacingOccurrences(of: "- Depends on: B-006, B-004, B-099\n", with: "")
+        default:
+            // Twenty parts of six steps. A part starts when the one before it has pictures, except every fifth.
+            let steps: [(String, [Int])] = [("write the outline", []), ("write the first draft", [1]), ("check the facts", [2]),
+                                            ("draw the pictures", [1]), ("read it aloud", [3, 4]), ("fix what readers stumble over", [2, 5])]
+            let items = (0..<120).map { i in
+                let part = i / 6, step = i % 6
+                let on = step == 0 && part % 5 != 0 ? [i - 2] : steps[step].1.map { part * 6 + $0 }
+                return item(i + 1, "Part \(part + 1): \(steps[step].0)", step == 0 ? 2 : 3, on: on, i % 4 == 3 ? "- Waiting on: Alex, who reads this part?\n" : "")
+            }
+            return file([SectionKind.doing, .ready, .open, .blocked].enumerated().map { i, kind in (kind, items.enumerated().filter { $0.offset % 4 == [0, 1, 3, 2][i] }.map(\.element)) })
+        }
+    }
+
     /// The demo backlog paused the way `-demoPause <kind>` names: `commits` and `deploy` as the
     /// dispatcher on the studio writes them, `hand` as Steff's Work by hand.
     static func demoPaused(_ kind: String) -> String {

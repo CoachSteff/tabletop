@@ -174,6 +174,7 @@ struct BacklogList: View {
             switch layout.wrappedValue {
             case .list: list
             case .kanban: KanbanBoard(repo: repo, doc: doc, query: query, editing: $editing, prompt: $prompt) { place($0, into: $1, at: nil) }
+            case .flow: FlowBoard(doc: doc, query: query, editing: $editing)
             }
         }
         // Above the List, not a row in it: a row inserted on a pause kept its old height on the Mac and was cut off.
@@ -197,6 +198,8 @@ struct BacklogList: View {
                 } description: {
                     if BacklogSearch.results(in: doc, query: query).isEmpty {
                         Text("No item in this backlog has \u{201C}\(query)\u{201D} in its ID or title.")
+                    } else if layout.wrappedValue == .flow {
+                        Text("Only closed items match. The list shows them.")
                     } else {
                         Text("Only dropped items match. The list shows them.")
                     }
@@ -208,7 +211,7 @@ struct BacklogList: View {
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
         .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
-        .onGeometryChange(for: Bool.self) { $0.size.width < 700 } action: { narrow = $0 }
+        .onGeometryChange(for: Bool.self) { $0.size.width < (threeViews ? 900 : 700) } action: { narrow = $0 }
         // A Mac sheet is its own window and does not inherit the locale, so each sheet gets it here.
         .sheet(isPresented: $adding) { AddItemView(repo: repo).appLanguage() }
         .sheet(item: Binding(get: { editing.map(EditingID.init) }, set: { editing = $0?.id })) { e in
@@ -241,6 +244,10 @@ struct BacklogList: View {
     /// Whether the search leaves the shown view empty.
     private var nothingFound: Bool {
         guard searching else { return false }
+        if layout.wrappedValue == .flow {
+            let flow = DependencyFlow(doc)
+            return flow.hasDependencies && flow.matches(query).isEmpty
+        }
         let found = BacklogSearch.results(in: doc, query: query).map(\.kind)
         return layout.wrappedValue == .kanban ? Set(found).isDisjoint(with: BoardLayout.kanbanColumns) : found.isEmpty
     }
@@ -407,16 +414,19 @@ struct BacklogList: View {
     }
 
     /// On iPhone the words of the save state do not fit beside +, More and the view button in every language,
-    /// and iOS then moves them into the "..." menu. On an iPad the same goes for Kanban, whose title is on the bar,
-    /// beside the repo list in an upright window, and for a small Mac window, where a search takes the room.
+    /// and iOS then moves them into the "..." menu. On an iPad the same goes for Kanban and Flow, whose title is on
+    /// the bar, beside the repo list in an upright window, and for a small Mac window, where a search takes the room.
     /// VoiceOver and the help tags still say them.
     private var shortSaveStatus: Bool {
         #if os(macOS)
         narrow
         #else
-        sizeClass == .compact || (narrow && layout.wrappedValue == .kanban)
+        sizeClass == .compact || (narrow && (layout.wrappedValue != .list || threeViews))
         #endif
     }
+
+    /// With Flow the view control takes more room: beside "12 non enregistrés" it was squeezed on an upright iPad.
+    private var threeViews: Bool { BoardLayout.offered.count > 2 }
 
     /// Changes save by themselves; this only says how far that got, and offers Retry when it failed.
     @ViewBuilder

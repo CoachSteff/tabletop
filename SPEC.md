@@ -189,6 +189,20 @@ following the format and rules of the global `backlog` skill
   Blocked and Done; a card dropped on another column goes to its end, and at iPhone width one column shows
   at a time and cards move through their menu. Each board keeps its own choice on the device, by repo id;
   a value this version does not know reads as the list.
+- A third view, Flow (⌘3), is built but hidden (B-164). It exists only with its switch on,
+  `BoardLayout.showsFlow`: a Debug build launched with `-demo`. In every other build nothing offers it, and a
+  stored choice for it reads as the list and stays stored.
+- Flow draws the items in Doing, Ready, Open and Blocked from left to right: an item stands right of
+  everything it depends on, with a line and an arrow from each. Its card has the ID, title, priority and
+  section; tapping it opens the item. An ID in none of the six sections is a dimmed, dashed place that says
+  "archived or missing". A dependency that is Done or Dropped has no place of its own: the card names it in a
+  quiet line. Items without a dependency stand in the first column, below the ones something depends on.
+  Otherwise a column keeps the order of the file, unless another order makes fewer lines cross.
+- Items that depend on each other in a circle, and an item that names itself, still all show: their lines are
+  red and dashed, and a sentence above the flow names them. A backlog where no item still to do depends on
+  anything gets one sentence instead of a flow. A search dims what does not match, scrolls to the first match
+  and moves nothing. TabletopKit decides the places and lines (`DependencyFlow`). Nothing can be changed or
+  dragged in Flow itself.
 - Item detail: title, priority, Done when, both checklists, Notes, Waiting on, Depends on (links), dates,
   read-only sprint badge. Waiting on can be edited in Blocked only; outside Blocked the question is
   read-only, with its answer when it has one. An answer typed while a refresh took the item out of

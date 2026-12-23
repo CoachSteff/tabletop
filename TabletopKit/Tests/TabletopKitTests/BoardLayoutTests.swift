@@ -7,7 +7,23 @@ import Testing
     private let site = RepoRef(owner: "demo", name: "site.example")
 
     @Test func casesHaveStableRawValues() {
-        #expect(BoardLayout.allCases.map(\.rawValue) == ["list", "kanban"])
+        #expect(BoardLayout.allCases.map(\.rawValue) == ["list", "kanban", "flow"])
+    }
+
+    @Test func flowIsOfferedOnlyWithItsSwitchOn() {
+        #expect(BoardLayout.offered() == [.list, .kanban])
+        #expect(BoardLayout.offered(flow: false) == [.list, .kanban])
+        #expect(BoardLayout.offered(flow: true) == [.list, .kanban, .flow])
+        #expect(BoardLayout(stored: "flow") == .list)
+        #expect(BoardLayout(stored: "flow", offered: BoardLayout.offered(flow: true)) == .flow)
+    }
+
+    @Test func aStoredFlowReadsAsListWithTheSwitchOffAndStaysStored() {
+        var layouts = BoardLayouts(stored: ["demo/tabletop-demo": "flow"])
+        #expect(layouts[demo] == .list)
+        layouts[site] = .kanban
+        #expect(layouts.stored == ["demo/tabletop-demo": "flow", "demo/site.example": "kanban"])
+        #expect(BoardLayouts(stored: layouts.stored, offered: BoardLayout.offered(flow: true))[demo] == .flow)
     }
 
     @Test func unknownStoredValueReadsAsList() {
