@@ -23,3 +23,38 @@ struct AnswerSection: View {
         }
     }
 }
+
+/// B-127: the typed answer once its question left Blocked, waits on someone else, closed or went into a sprint.
+/// It stays readable until Steff clears it or saves the rest of the form without it.
+struct UnsentAnswerSection: View {
+    let text: String
+    let reason: UnsentAnswer
+    /// What the item waits on now; the form above can still hold the question from before the refresh.
+    let waitingOn: String?
+    let sending: Bool
+    let clear: () -> Void
+    let saveRest: () -> Void
+
+    var body: some View {
+        Section("Answer") {
+            Text(text).textSelection(.enabled)
+            Label(why, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
+            if reason == .notForYou, let waitingOn, !waitingOn.isEmpty {
+                Text("Waiting on: \(waitingOn)").textSelection(.enabled)
+            }
+            if reason.canSaveTheRest {
+                Button("Clear answer", role: .destructive, action: clear).disabled(sending)
+                Button("Save the rest without the answer", action: saveRest).disabled(sending)
+            }
+        }
+    }
+
+    private var why: LocalizedStringKey {
+        switch reason {
+        case .leftBlocked: "This item is no longer Blocked, so your answer can no longer be sent."
+        case .notForYou: "The question no longer waits on you, so your answer can no longer be sent."
+        case .closed: "This item is closed, so your answer can no longer be sent."
+        case .inSprint: "This item is in a sprint now, so your answer can no longer be sent."
+        }
+    }
+}

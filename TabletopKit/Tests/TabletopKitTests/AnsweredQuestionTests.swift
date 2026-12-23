@@ -97,6 +97,30 @@ import Testing
         #expect(try doc.applying(op).item("B-002")?.body.prefix(3) == ["- Waiting on: Steff, which name?", "- Done when: x", "- Notes: y"])
     }
 
+    // MARK: B-128, a question that left Blocked unanswered stays readable
+
+    @Test(arguments: [SectionKind.ready, .doing, .open, .done, .dropped])
+    func outsideBlockedAnUnansweredQuestionIsGivenWhole(_ kind: SectionKind) {
+        #expect(item("- Waiting on: Steff, which one?\n- Notes: x").unanswered(in: kind) == "Steff, which one?")
+        #expect(item("- Waiting on: Steff, which one?\n  Blue or red.\n- Notes: x").unanswered(in: kind) == "Steff, which one? Blue or red.")
+        let older = item("- Answer: 2026-12-20 Tabletop\n- Waiting on: Steff, and the logo?\n- Notes: x")
+        #expect(older.unanswered(in: kind) == "Steff, and the logo?")
+        #expect(older.answered(in: kind) == nil)
+    }
+
+    @Test func thereIsNoUnansweredQuestionInBlockedOrWhenItIsAnsweredOrEmpty() {
+        #expect(item("- Waiting on: Steff, which one?").unanswered(in: .blocked) == nil)
+        #expect(item(twice).unanswered(in: .ready) == nil)
+        #expect(item("- Waiting on: \n- Notes: x").unanswered(in: .ready) == nil)
+        #expect(item("- Waiting on:\n- Answer: 2026-12-20 Tabletop").unanswered(in: .ready) == nil)
+        #expect(item("- Notes: x").unanswered(in: .ready) == nil)
+    }
+
+    @Test(arguments: waysOut)
+    func movedOutUnansweredTheQuestionIsStillThere(_ op: BacklogOp, _ kind: SectionKind) throws {
+        #expect(try blockedAgain().applying(op).item("B-002")?.unanswered(in: kind) == "Steff, and the logo?")
+    }
+
     @Test func linesThatContinueAQuestionOrAnswerStayWithIt() throws {
         let doc = BacklogDocument(parsing: "## Blocked\n\n### B-002 Pick a name\n- Done when: x\n- Waiting on: Steff, and the logo?\n  Blue or red.\n- Answer: 2026-12-20 Tabletop\n  It is short.\n- Notes: y\n")
         let moved = try doc.applying(.move(id: "B-002", to: .ready, index: nil, date: "2026-12-22"))

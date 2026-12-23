@@ -95,6 +95,12 @@ struct ItemDetailView: View {
                     }
                     if kind == .blocked, !closed, WaitingOnMe.question(in: item.field("Waiting on") ?? "", for: model.waitingName) != nil {
                         AnswerSection(text: $edit.answer, sending: sending, send: sendAnswer)
+                    } else if let reason = edit.unsentAnswer(for: item, in: kind, locked: locked, name: model.waitingName) {
+                        UnsentAnswerSection(text: edit.answer, reason: reason, waitingOn: item.field("Waiting on"), sending: sending) {
+                            edit.answer = ""
+                        } saveRest: {
+                            if apply(edit.withoutAnswer) { dismiss() }
+                        }
                     }
                     if let doc {
                         DependsOnSection(doc: doc, itemID: itemID, ids: newFormat ? $edit.dependsOn : .constant(item.dependsOn),
@@ -108,6 +114,21 @@ struct ItemDetailView: View {
                             LabeledContent("Answer") {
                                 Text(answered.answer).textSelection(.enabled).multilineTextAlignment(.trailing)
                             }
+                        }
+                    } else if let question = item.unanswered(in: kind) {
+                        // VoiceOver reads the question with its label, as it does for the answered pair above.
+                        Section {
+                            Text(question).textSelection(.enabled)
+                                #if os(iOS)
+                                .accessibilityLabel("\(locale.text("Waiting on")), \(question)" as String)
+                                #endif
+                        } header: {
+                            Text("Waiting on")
+                                #if os(iOS)
+                                .accessibilityHidden(true)
+                                #else
+                                .accessibilityRemoveTraits(.isHeader)
+                                #endif
                         }
                     }
                     let other = item.record(in: kind)
@@ -136,6 +157,9 @@ struct ItemDetailView: View {
                     }
                 } else {
                     Text("This item is no longer in the backlog.")
+                    if !edit.answer.isEmpty {
+                        Section("Answer") { Text(edit.answer).textSelection(.enabled) }
+                    }
                 }
             }
             .formStyle(.grouped)
@@ -149,7 +173,7 @@ struct ItemDetailView: View {
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     if !locked {
-                        Button("Apply") { if apply() { dismiss() } }
+                        Button("Apply") { if apply(edit) { dismiss() } }
                             .disabled(sending || kind?.isClosed ?? true)
                     }
                 }
@@ -173,7 +197,7 @@ struct ItemDetailView: View {
         Task {
             if await !model.saveEarlierEdits(repo) {
                 refusal = model.takeMessage()
-            } else if apply() {
+            } else if apply(edit) {
                 dismiss()
                 await model.save(repo)
             }
@@ -183,10 +207,10 @@ struct ItemDetailView: View {
 
     /// Turn the form into edits, a typed answer included. All or nothing, so a refused answer leaves
     /// the sheet open with nothing half applied.
-    private func apply() -> Bool {
+    private func apply(_ edit: ItemEdit) -> Bool {
         guard let item, let kind else { return false }
         do {
-            if model.perform(try edit.ops(for: item, in: kind, date: AppModel.today), in: repo) { return true }
+            if model.perform(try edit.ops(for: item, in: kind, date: AppModel.today, name: model.waitingName), in: repo) { return true }
             refusal = model.takeMessage()
         } catch {
             refusal = .error(error)
@@ -199,7 +223,7 @@ struct ItemDetailView: View {
     private func move(to target: SectionKind) {
         guard let session = model.session(repo) else { return }
         do {
-            if model.perform(try session.current.ops(.move(to: target), on: itemID, draft: edit, date: AppModel.today, format: session.format), in: repo) {
+            if model.perform(try session.current.ops(.move(to: target), on: itemID, draft: edit, date: AppModel.today, name: model.waitingName, format: session.format), in: repo) {
                 if let item { edit = ItemEdit(item) }
             } else {
                 refusal = model.takeMessage()
@@ -394,7 +418,7 @@ struct PromptView: View {
         case .drop(let id): (id, .drop(reason: text))
         }
         do {
-            if model.perform(try session.current.ops(transition, on: id, draft: draft, date: AppModel.today, format: session.format), in: repo) { return true }
+            if model.perform(try session.current.ops(transition, on: id, draft: draft, date: AppModel.today, name: model.waitingName, format: session.format), in: repo) { return true }
             refusal = model.takeMessage()
         } catch {
             refusal = .error(error)

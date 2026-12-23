@@ -31,8 +31,9 @@ public struct ItemEdit: Equatable, Sendable {
     }
 
     /// The edits Apply and Send answer make, in order. A typed answer goes last, because it moves the item to Ready.
-    /// Throws when 'Done when' is emptied on a Ready or Doing item without acceptance criteria.
-    public func ops(for item: BacklogItem, in kind: SectionKind, date: String) throws -> [BacklogOp] {
+    /// Throws when 'Done when' is emptied on a Ready or Doing item without acceptance criteria, and when an answer
+    /// was typed to a question that no longer waits on `name`; without a name that is not checked.
+    public func ops(for item: BacklogItem, in kind: SectionKind, date: String, name: String? = nil) throws -> [BacklogOp] {
         let id = item.id
         var ops: [BacklogOp] = []
         // Compared as they would be stored, so that a pasted or trailing line break is no change by itself.
@@ -70,9 +71,40 @@ public struct ItemEdit: Equatable, Sendable {
         }
         if dependsOn != start.dependsOn, dependsOn != item.dependsOn { ops.append(.setDependencies(id: id, ids: dependsOn)) }
         // Also when the item is no longer Blocked: the rule then refuses it aloud instead of dropping it.
-        if !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        if hasAnswer {
+            if let name, kind == .blocked, !item.asks(name) { throw BacklogRuleError.notWaitingOnYou(id) }
             ops.append(.answer(id: id, text: answer, date: date))
         }
         return ops
     }
+
+    private var hasAnswer: Bool { !answer.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+
+    /// Why the typed answer can no longer be sent, now that a newer version of the item arrived. Nil while it
+    /// can be sent, and when nothing was typed.
+    public func unsentAnswer(for item: BacklogItem, in kind: SectionKind, locked: Bool, name: String) -> UnsentAnswer? {
+        guard hasAnswer else { return nil }
+        if kind.isClosed { return .closed }
+        if locked { return .inSprint }
+        if kind != .blocked { return .leftBlocked }
+        return item.asks(name) ? nil : .notForYou
+    }
+
+    /// The other changes in the form, to save when the answer can no longer be sent.
+    public var withoutAnswer: ItemEdit {
+        var rest = self
+        rest.answer = ""
+        return rest
+    }
+}
+
+public enum UnsentAnswer: Equatable, Sendable {
+    case leftBlocked, notForYou, closed, inSprint
+
+    /// A closed item or one in a sprint takes no other changes either.
+    public var canSaveTheRest: Bool { self == .leftBlocked || self == .notForYou }
+}
+
+private extension BacklogItem {
+    func asks(_ name: String) -> Bool { WaitingOnMe.question(in: field("Waiting on") ?? "", for: name) != nil }
 }
