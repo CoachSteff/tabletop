@@ -78,14 +78,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
-### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
-- Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
-- Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-still-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-124
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -155,6 +147,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
+- Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
+- Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: real-tap XCUITest logs (261223-still-cosmos data/): before, Runner 'adn runner' became 'Devan runner', Model and Paused by were capitalised; after, all six fields keep the typed text byte for byte; Reason still corrects 'teh test' to 'The test'; diff limited to AutopilotView.swift; swift test 468/468 and both Debug builds on merged main · commit 20b0997
+
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
 - Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
