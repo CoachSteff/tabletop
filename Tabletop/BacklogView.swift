@@ -211,7 +211,7 @@ struct BacklogList: View {
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
         .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
-        .onGeometryChange(for: Bool.self) { $0.size.width < 700 } action: { narrow = $0 }
+        .onGeometryChange(for: Bool.self) { $0.size.width < (threeViews ? 900 : 700) } action: { narrow = $0 }
         // A Mac sheet is its own window and does not inherit the locale, so each sheet gets it here.
         .sheet(isPresented: $adding) { AddItemView(repo: repo).appLanguage() }
         .sheet(item: Binding(get: { editing.map(EditingID.init) }, set: { editing = $0?.id })) { e in
@@ -421,9 +421,12 @@ struct BacklogList: View {
         #if os(macOS)
         narrow
         #else
-        sizeClass == .compact || (narrow && layout.wrappedValue != .list)
+        sizeClass == .compact || (narrow && (layout.wrappedValue != .list || threeViews))
         #endif
     }
+
+    /// With Flow the view control takes more room: beside "12 non enregistrés" it was squeezed on an upright iPad.
+    private var threeViews: Bool { BoardLayout.offered.count > 2 }
 
     /// Changes save by themselves; this only says how far that got, and offers Retry when it failed.
     @ViewBuilder
