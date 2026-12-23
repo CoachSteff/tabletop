@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 162
+next_id: 163
 last_groomed: 2026-12-21
 ---
 
@@ -97,6 +97,11 @@ last_groomed: 2026-12-21
 - Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
 - Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+
+### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
+- Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
+- Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (orchestrator 261222-smooth-carbon)
 
 ## Open
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
