@@ -11,8 +11,8 @@ import Testing
     }
 
     @Test func theMacTakesTheFirstWordOfTheAccountNameAlsoOnAnExistingInstall() {
-        #expect(mac(existing: true, accountName: "Hans Peeters") == "Hans")
-        #expect(mac(accountName: "  Hans  ") == "Hans")
+        #expect(mac(existing: true, accountName: "Ines Peeters") == "Ines")
+        #expect(mac(accountName: "  Ines  ") == "Ines")
     }
 
     @Test func anEmptyMacAccountNameGivesEmpty() {
@@ -30,15 +30,15 @@ import Testing
     }
 
     @Test func aSavedNameAlwaysWins() {
-        #expect(mac(saved: "Ada", existing: true, accountName: "Hans Peeters") == "Ada")
+        #expect(mac(saved: "Ada", existing: true, accountName: "Ines Peeters") == "Ada")
         #expect(phone(saved: "Ada", hasRepos: true, hasToken: true) == "Ada")
         // Emptied, or saved empty by a fresh install that has connected since.
         #expect(phone(saved: "", hasRepos: true, hasToken: true) == "")
-        #expect(mac(saved: "", accountName: "Hans Peeters") == "")
+        #expect(mac(saved: "", accountName: "Ines Peeters") == "")
     }
 
     @Test func theSourceNamesTheUser() {
-        #expect(OwnerName.source(" Hans ") == "Hans (Tabletop)")
+        #expect(OwnerName.source(" Ines ") == "Ines (Tabletop)")
         #expect(OwnerName.source("  ") == "Tabletop")
     }
 }

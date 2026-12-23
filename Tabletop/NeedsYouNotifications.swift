@@ -136,8 +136,8 @@ final class NeedsYouNotifications: NSObject, UNUserNotificationCenterDelegate, N
             try? await Task.sleep(for: .seconds(3))
             let site = RepoRef(owner: "demo", name: "website")
             let text = AppModel.demoSiteBacklog.replacingOccurrences(
-                of: "Waiting on: Hans, the signed approvals from the clients.",
-                with: "Waiting on: Steff, may the logos go up before Hans has every approval?")
+                of: "Waiting on: Ines, the signed approvals from the clients.",
+                with: "Waiting on: Steff, may the logos go up before Ines has every approval?")
             model.backlogs[site] = .loaded(EditSession(base: BacklogDocument(parsing: text), sha: nil))
             await check()
         }

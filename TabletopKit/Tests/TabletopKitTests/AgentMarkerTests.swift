@@ -55,11 +55,11 @@ import Testing
     }
 
     @Test func anotherName() {
-        #expect(marker(source: "Hans, session x", name: "Hans") == nil)
-        #expect(marker(source: "hans (sprint 1)", name: "Hans") == nil)
-        #expect(marker(source: "steff, session x", name: "Hans") == .byAgent)
-        #expect(marker(source: "Hansel, session x", name: "Hans") == .byAgent)
-        #expect(item("- Source: Hans, session x").agentMarker(name: "Hans") == nil)
+        #expect(marker(source: "Ines, session x", name: "Ines") == nil)
+        #expect(marker(source: "ines (sprint 1)", name: "Ines") == nil)
+        #expect(marker(source: "steff, session x", name: "Ines") == .byAgent)
+        #expect(marker(source: "Inesa, session x", name: "Ines") == .byAgent)
+        #expect(item("- Source: Ines, session x").agentMarker(name: "Ines") == nil)
     }
 
     @Test(arguments: ["", "  "])

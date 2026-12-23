@@ -22,7 +22,7 @@ import Testing
 
     ### B-004 Add the client logos  `P3`
     - Done when: the home page shows the six client logos.
-    - Waiting on: Hans, the signed approvals from the clients.
+    - Waiting on: Ines, the signed approvals from the clients.
 
     ## Done
 
@@ -30,7 +30,7 @@ import Testing
 
     /// B-004 now waits on Steff.
     static var asked: String {
-        backlog.replacingOccurrences(of: "Waiting on: Hans, the signed approvals from the clients.",
+        backlog.replacingOccurrences(of: "Waiting on: Ines, the signed approvals from the clients.",
                                      with: "Waiting on: Steff, show the logos before the approvals?")
     }
 
@@ -147,17 +147,17 @@ import Testing
 
     // MARK: A change of name (B-151)
 
-    /// B-003 and B-004 wait on Hans, B-009 of another repo on Steff.
-    static var hans: String {
-        asked.replacingOccurrences(of: "Waiting on: Steff,", with: "Waiting on: Hans,")
+    /// B-003 and B-004 wait on Ines, B-009 of another repo on Steff.
+    static var ines: String {
+        asked.replacingOccurrences(of: "Waiting on: Steff,", with: "Waiting on: Ines,")
     }
 
-    /// And then B-005 starts waiting on Hans.
-    static var hansAskedAgain: String {
-        hans.replacingOccurrences(of: "## Done", with: """
+    /// And then B-005 starts waiting on Ines.
+    static var inesAskedAgain: String {
+        ines.replacingOccurrences(of: "## Done", with: """
         ### B-005 Pick a font  `P2`
         - Done when: the font is set.
-        - Waiting on: Hans, serif or sans?
+        - Waiting on: Ines, serif or sans?
 
         ## Done
         """)
@@ -175,12 +175,12 @@ import Testing
         s.switchOn([], checked: [site], at: start)
 
         // Typed letter by letter, with a check landing halfway.
-        s.nameChanged(from: "Steff", to: "Han")
-        s.check(needs(Self.hans, name: "Han"), checked: [site], at: at(minutes: 1))
-        s.nameChanged(from: "Han", to: "Hans")
-        #expect(needs(Self.hans, name: "Hans").count == 2)
-        #expect(s.check(needs(Self.hans, name: "Hans"), checked: [site], at: at(minutes: 5)).isEmpty)
-        #expect(s.check(needs(Self.hansAskedAgain, name: "Hans"), checked: [site], at: at(minutes: 10)).map(\.itemID) == ["B-005"])
+        s.nameChanged(from: "Steff", to: "Ine")
+        s.check(needs(Self.ines, name: "Ine"), checked: [site], at: at(minutes: 1))
+        s.nameChanged(from: "Ine", to: "Ines")
+        #expect(needs(Self.ines, name: "Ines").count == 2)
+        #expect(s.check(needs(Self.ines, name: "Ines"), checked: [site], at: at(minutes: 5)).isEmpty)
+        #expect(s.check(needs(Self.inesAskedAgain, name: "Ines"), checked: [site], at: at(minutes: 10)).map(\.itemID) == ["B-005"])
         #expect(poster.posted == ["needs-you:demo/website#B-005"])
     }
 
@@ -189,11 +189,11 @@ import Testing
         defer { try? FileManager.default.removeItem(at: plist) }
         let poster = Recorder()
         let s = NeedsYouSwitch(defaults: defaults, poster: poster)
-        s.switchOn(needs(Self.hans, name: "Steff"), checked: [site], at: start)
-        s.nameChanged(from: "Steff", to: "Hans")
+        s.switchOn(needs(Self.ines, name: "Steff"), checked: [site], at: start)
+        s.nameChanged(from: "Steff", to: "Ines")
 
         let relaunched = NeedsYouSwitch(defaults: defaults, poster: poster)
-        #expect(relaunched.check(needs(Self.hans, name: "Hans"), checked: [site], at: at(minutes: 5)).isEmpty)
+        #expect(relaunched.check(needs(Self.ines, name: "Ines"), checked: [site], at: at(minutes: 5)).isEmpty)
         #expect(poster.posted.isEmpty)
     }
 
@@ -223,7 +223,7 @@ import Testing
         let (defaults, plist) = try tempSuite()
         defer { try? FileManager.default.removeItem(at: plist) }
         let s = NeedsYouSwitch(defaults: defaults, poster: Recorder())
-        s.nameChanged(from: "Steff", to: "Hans")
+        s.nameChanged(from: "Steff", to: "Ines")
         #expect(!s.isOn)
         #expect(defaults.object(forKey: NeedsYouNotifier.seenKey) == nil)
     }

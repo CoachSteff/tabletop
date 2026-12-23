@@ -277,7 +277,7 @@ extension AppModel {
     ### B-004 Add the client logos  `P3`
     - Added: 2026-11-25 · source: Steff
     - Done when: the home page shows the six client logos, approved by each client.
-    - Waiting on: Hans, the signed approvals from the clients.
+    - Waiting on: Ines, the signed approvals from the clients.
     - Checked: 2026-12-01
 
     ## Done
