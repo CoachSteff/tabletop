@@ -5,7 +5,7 @@ extension ChecklistKind {
     var title: LocalizedStringKey {
         switch self {
         case .acceptance: "Acceptance criteria"
-        case .done: "Definition of done"
+        case .done: "Definition of Done"
         }
     }
 }

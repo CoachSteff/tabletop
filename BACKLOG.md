@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 165
+next_id: 169
 last_groomed: 2026-12-21
 ---
 
@@ -12,7 +12,7 @@ last_groomed: 2026-12-21
 - Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 1 · model: claude-opus-5-6 · branch s3-b-163
 
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
@@ -22,15 +22,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
-- Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
-- Notes: the app reads the 100 newest files first; on MrLesk/Backlog.md the newest 200 are all Done, so it opened with To Do 0 and In Progress 0 while 53 tasks were unfinished.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
-
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
 - Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
@@ -39,29 +30,13 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-138 Make the app's wording match the checklists  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
-- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
-
-### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
-- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
-- Checked: 2026-12-22, only Tabletop was checked in this sprint.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
-
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
 - Done when: a BACKLOG.md added elsewhere to a followed repo shown as "no backlog" (or as a Backlog.md board) shows after the next refresh; both builds pass.
 - Checked: 2026-12-22.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-clear-ripple · attempt: 1 · model: claude-opus-5-6 · branch s3-b-135
 
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
@@ -71,21 +46,13 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
 
-### B-137 Give the Autopilot row the same incomplete mark  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
-- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
-
 ### B-133 Find the source of an AppKit list warning on the Mac  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
 - Done when: "reentrant operation in its NSTableView delegate" is reproduced or ruled out in a normal Debug build, and fixed if it is ours; both builds pass.
 - Checked: 2026-12-22, logged by Debug copies of the Mac app (session 261222-ivory-lagoon data/log/after115.log, 261222-airy-panther).
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-misty-bison · attempt: 1 · model: claude-opus-5-6 · branch s3-b-133
 
 ### B-130 Close small gaps on the read-only Backlog.md board  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-117 review)
@@ -93,7 +60,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, seen in the B-117 accessibility trees and iPhone captures.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-clever-eagle · attempt: 1 · model: claude-opus-5-6 · branch s3-b-130
 
 ### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -101,7 +68,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the answer field is hidden then while every save is refused.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-128 Show an unanswered question outside Blocked  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -109,7 +76,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-129 Insert an answer after the whole question  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -117,15 +84,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the answer line goes right after the first Waiting on line.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
-
-### B-125 Undo a format upgrade together with the edit that needed it  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
-- Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.
-- Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
@@ -133,22 +92,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, those fields have no keyboard settings in AutopilotView.swift.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
-
-### B-123 Say plainly when a save fails because the device is offline  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
-- Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
-- Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
-
-### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
-- Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
-- Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (orchestrator 261222-smooth-carbon)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-still-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-124
 
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
@@ -156,11 +100,35 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-23.
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: pending · attempt: 1
+- Notes: Settings half merged 2026-12-23 (a7ec692; lead saw iPhone NL, iPhone EN at AX-XXXL, iPad FR screenshots in session 261223-fresh-orbit data/shots; 456 tests and both builds on merged main). The bug-form half is a draft (261223-fresh-orbit data/bug-report-tabletop.yml), waiting on Steff via the orchestrator before anything is written to CoachSteff/feedback.
+- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-fresh-orbit · attempt: 1 · model: claude-opus-5-6 · branch s3-b-159
 
 ## Ready
 
+### B-167 Keep edits right when Steff undoes during a save  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
+- Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
+- Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
+- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
+
 ## Open
+
+### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
+- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
+- Checked: 2026-12-23, only reachable with -demo.
+
+### B-166 Make sure every device runs Tabletop 0.10.0 or later before the new-format switch  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-139 report, docs/backlog-format-readers.md)
+- Done when: before BacklogFormat.writesNewFormat is turned on in a real build, Settings on Steff's Mac, iPhone and iPad each shows 0.10.0 or later, written down with the date; an older Tabletop cannot move an item that has only checklists to Ready or Doing.
+- Notes: the other changes the report lists before the switch live in other repos (skills, public skills, workspace census script) and went to the orchestrator.
+- Checked: 2026-12-23.
+
+### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
+- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
+- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
+- Checked: 2026-12-23.
 
 ## Blocked
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
@@ -185,6 +153,57 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-137 Give the Autopilot row the same incomplete mark  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), seen in g1.png
+- Done when: the Autopilot and Waiting on me rows agree ("2+" or "?") on Mac and iPhone, also for VoiceOver; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: iPhone capture after-en-incomplete2plus.png shows 2+ on both rows; spoken-after.txt gives identical values for Waiting on me and Autopilot in all four states (EN) and 2+ in NL and FR, before.txt showed Autopilot '2'; Mac spoken.txt same; swift test 463/463 and both Debug builds on merged main · commit 5301362
+
+### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
+- Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
+- Notes: the app reads the 100 newest files first; on MrLesk/Backlog.md the newest 200 are all Done, so it opened with To Do 0 and In Progress 0 while 53 tasks were unfinished.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: captures seen (261223-clever-swan data/ios-dark-live.png: iPhone 'To Do 0 so far' while reading, settling at To Do 49 on MrLesk/Backlog.md live; mac-rest.png NL/FR 'so far' counts and fully read boards with plain counts); SPEC.md:55 request count 1 + min(files, 500, 100 x k), tested for 11 shapes; live run 296 requests for 295 files; swift test 463/463 and both Debug builds on merged main · commit 0e24ca1
+
+### B-125 Undo a format upgrade together with the edit that needed it  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
+- Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.
+- Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: FormatVersionTests cover undo, keepTheirs, sprint-lock skip and the last-of-two case (lane re-ran with main's EditSession.swift: new tests fail); swift test 456/456 and both Debug builds on merged main; writesNewFormat unchanged · commit 59c3851
+- Changelog: none, internal
+
+### B-138 Make the app's wording match the checklists  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
+- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: merged main has the refusal naming a Done when or an acceptance criterion in EN/NL/FR (Localizable.xcstrings:426-437, kit test refusalNamesBothKindsOfCriteria), English heading 'Definition of Done' in ChecklistSection.swift:8 and UpstreamBoardView.swift:283; swift test 456/456 and both Debug builds on merged main · commit 1d8207b
+
+### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
+- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
+- Checked: 2026-12-22, only Tabletop was checked in this sprint.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: docs/backlog-format-readers.md names each reader with its source path and search commands, the dispatcher as not built; per reader command, exit code and result; spot-checked the sprint-sharpen diff (both ticks dropped, lines replaced) and project-census.ts:183 (requires a Done when); verdict: do not turn writesNewFormat on yet; no skill or script changed · commit 44a8832
+- Changelog: none, internal
+
+### B-123 Say plainly when a save fails because the device is offline  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
+- Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
+- Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: offline lines in the stub log carry no error domain or code, 9 of 9 in EN/NL/FR (261223-bold-elm data/logs/after.log); other errors byte-identical before and after (cmp); swift test 450/450 and both Debug builds on merged main · commit cc61146
+
+### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
+- Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
+- Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (orchestrator 261222-smooth-carbon)
+- Done: 2026-12-23 · evidence: README.md line 11 names the CoachSteff brand and the Tabletop name and icon as reserved, matching TRADEMARKS.md lines 5-8 and website/index.html line 289 (checked by the lead) · commit b19e47f
+
 ### B-157 Add an Open source section to the Tabletop website  `P3`
 - Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec)
 - Done when: (1) website/index.html has an Open source section like Dayshade's and Agentshade's, in the same words as README.md: MIT licence, brand reserved (TRADEMARKS.md), an educational example that takes no issues or pull requests (CONTRIBUTING.md), plain Swift and SwiftUI without dependencies, links to https://github.com/CoachSteff/tabletop and its LICENSE; (2) How it was built says the public repository starts fresh at 0.13.0 with one commit while the earlier history stays private, and every figure on the page is true for the version named beside it; (3) no sentence on the three pages still says or implies the code is closed; (4) vnu on the three pages exits 0 and check_links.py finds no broken local link or anchor; (5) full-page captures at 1440 and 390 px, light and dark, show the section without horizontal overflow; (6) the live site https://tabletop.coachsteff.live shows the section and still serves downloads/Tabletop.zip.

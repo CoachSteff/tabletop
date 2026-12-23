@@ -47,6 +47,17 @@ following the format and rules of the global `backlog` skill
 - A repo that keeps its tasks in MrLesk's Backlog.md format opens as a read-only board. It can
   be searched by ID and title among the tasks already loaded; it says how many of how many that
   is, and searching never loads anything.
+- Such a board reads the newest 100 task files first, one request each, because the status is only
+  inside each file. While everything read so far has the last status of the config (finished), it
+  reads on by itself, 100 at a time, until an unfinished task turns up or every file is read, up to
+  500 files; after that Show more reads 100 more (B-132). While files are unread, every count in a
+  heading says "so far".
+  - Requests per opening: 1 for the task folder + min(files, 500, 100 × k), where k is the step that
+    holds the first unfinished task. So 501 at most. Opening the board again asks only for what is
+    still missing; a reload asks 1 more, for the config, and reads again what was on the board (at
+    least that; it reads on by the same rule). A file over 1 MB takes GitHub one request more.
+  - Why 500: it is a tenth of the 5000 requests an hour GitHub allows a token, which all of Steff's
+    devices share, and it stays under GitHub's 900 a minute.
 
 ## Format version
 
@@ -69,7 +80,8 @@ following the format and rules of the global `backlog` skill
   backlog skill, which edits the same files, does not describe the key yet either.
 - A file without the key gets it in one way only: an explicit upgrade edit (`upgradeFormat`), which
   adds `format_version: 1` and changes nothing else. It comes before the first edit that needs
-  version 1, in the same save. On a file that already has version 1 it does nothing. With the
+  version 1, in the same save. On a file that already has version 1 it does nothing. While unsaved,
+  it goes again when no edit that needs version 1 is left (undone, or left out in a merge). With the
   switch on, a newly created file gets the key straight away.
 
 ## Dependencies

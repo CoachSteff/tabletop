@@ -406,9 +406,6 @@ private struct LanguageCard: View {
 
 private struct AboutCards: View {
     private static let site = URL(string: "https://tabletop.coachsteff.live/")!
-    private static let info = Bundle.main.infoDictionary ?? [:]
-    private static let version = info["CFBundleShortVersionString"] as? String ?? ""
-    private static let build = info["CFBundleVersion"] as? String ?? ""
 
     var body: some View {
         VStack(spacing: 6) {
@@ -417,7 +414,7 @@ private struct AboutCards: View {
                 .frame(width: 96, height: 96)
                 .accessibilityHidden(true)
             Text(verbatim: "Tabletop").font(.title.bold())
-            Text("Version \(Self.version) (\(Self.build))").foregroundStyle(.secondary)
+            VersionText().foregroundStyle(.secondary)
         }
         .padding(.vertical, 8)
 
