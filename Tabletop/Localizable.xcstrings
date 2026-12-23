@@ -113,6 +113,22 @@
         }
       }
     },
+    "%lld so far" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pour l’instant"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tot nu toe"
+          }
+        }
+      }
+    },
     "%lld so far, not all repos are checked" : {
       "localizations" : {
         "fr" : {
@@ -125,6 +141,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld tot nu toe, nog niet alle repo’s zijn nagekeken"
+          }
+        }
+      }
+    },
+    "%lld so far, not all tasks are loaded" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pour l’instant, toutes les tâches ne sont pas encore chargées"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tot nu toe, nog niet alle taken zijn geladen"
           }
         }
       }
@@ -1861,6 +1893,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Niet leesbaar (%lld)"
+          }
+        }
+      }
+    },
+    "Can't be read (%lld so far)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illisibles (%lld pour l’instant)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet leesbaar (%lld tot nu toe)"
+          }
+        }
+      }
+    },
+    "Can't be read: %lld so far, not all tasks are loaded" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illisibles : %lld pour l’instant, toutes les tâches ne sont pas encore chargées"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet leesbaar: %lld tot nu toe, nog niet alle taken zijn geladen"
           }
         }
       }
