@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 165
+next_id: 166
 last_groomed: 2026-12-21
 ---
 
@@ -135,14 +135,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-still-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-124
 
-### B-123 Say plainly when a save fails because the device is offline  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
-- Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
-- Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-bold-elm · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-123
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -154,6 +146,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
+- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
+- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
+- Checked: 2026-12-23.
 
 ## Blocked
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
@@ -178,6 +176,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-123 Say plainly when a save fails because the device is offline  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
+- Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
+- Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: offline lines in the stub log carry no error domain or code, 9 of 9 in EN/NL/FR (261223-bold-elm data/logs/after.log); other errors byte-identical before and after (cmp); swift test 450/450 and both Debug builds on merged main · commit cc61146
+
 ### B-162 Name the Tabletop name and icon as reserved in the README notice  `P3`
 - Added: 2026-12-23 · source: lead 261223-steady-coyote (B-157 review), approved by orchestrator 261222-smooth-carbon
 - Done when: README.md's notice (line 11) says the CoachSteff brand and the Tabletop name and icon are reserved, matching TRADEMARKS.md and the website's Open source section; ships in the next release.
