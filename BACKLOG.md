@@ -1,12 +1,24 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 163
+next_id: 165
 last_groomed: 2026-12-21
 ---
 
 ## Doing
 ## Ready
+### B-163 Switch a board between List and Kanban views  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: an open BACKLOG.md board has a three-way segmented control (List, Kanban, Flow; Flow disabled until B-164) on the right of the board's toolbar, per design.coachsteff.live (segmented control, controls right, no second title bar); Kanban shows Doing, Ready, Open, Blocked and Done as columns of item cards in the same order as the list, with priority badge, agent marker and Waiting on line; dragging a card to another column only moves it where Move to in the item sheet allows it, and a refused drop says why; the choice is remembered per board; works with keyboard and VoiceOver; Mac, iPad and iPhone (iPhone in compact width shows one column at a time with a column picker), EN, NL and FR; both builds pass; screenshots of each view in light and dark beside v0.13.1.
+- Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+
+### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
+- Notes: depends on B-163. "Flow" read as the dependency flow, since no other app of Steff's has a Flow view to copy; correct this item if Flow meant something else.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting)
 - Done when: on a board whose first 100 tasks are all finished, no section shows a bare 0 while files are still unread (or the unfinished tasks load without extra presses); the request count stays bounded and is written down; Mac and iPhone, EN, NL and FR; both builds pass.
