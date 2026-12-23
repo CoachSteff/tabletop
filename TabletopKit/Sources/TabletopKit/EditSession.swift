@@ -32,7 +32,9 @@ public struct EditSession: Sendable {
     public mutating func undo() {
         guard !ops.isEmpty else { return }
         ops.removeLast()
-        current = replay(ops, on: base).doc
+        let result = replay(ops, on: base)
+        ops = result.applied
+        current = result.doc
     }
 
     public mutating func discard() {
@@ -60,7 +62,10 @@ public struct EditSession: Sendable {
     /// After a save that wrote `document`, built from the first `count` edits. Edits made while
     /// the write was on its way stay unsaved, on top of the new base.
     public mutating func saved(sha: String, document: BacklogDocument, count: Int) {
-        let rest = Array(ops.dropFirst(min(count, ops.count)))
+        // `count` may include an upgrade that an undo has since taken out: it must not count against a later edit.
+        let upgradeUndone = !base.sections.isEmpty && base.formatVersion == .none && document.formatVersion == .known
+            && !ops.prefix(count).contains(.upgradeFormat)
+        let rest = Array(ops.dropFirst(min(upgradeUndone ? count - 1 : count, ops.count)))
         base = document
         baseSHA = sha
         let result = replay(rest, on: document)
@@ -121,6 +126,11 @@ public struct EditSession: Sendable {
             } catch {
                 skipped.append((op, error))
             }
+        }
+        // The upgrade is only ever there for another edit: it goes when none is left that needs it.
+        if applied.contains(.upgradeFormat), !applied.contains(where: \.needsFormatVersion) {
+            let without = replay(applied.filter { $0 != .upgradeFormat }, on: start)
+            return (without.doc, without.applied, skipped)
         }
         return (doc, applied, skipped)
     }
