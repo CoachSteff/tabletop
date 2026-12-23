@@ -46,7 +46,8 @@ following the format and rules of the global `backlog` skill
   continue on lines indented two spaces under `- Notes:`.
 - A repo that keeps its tasks in MrLesk's Backlog.md format opens as a read-only board. It can
   be searched by ID and title among the tasks already loaded; it says how many of how many that
-  is, and searching never loads anything.
+  is, and searching never loads anything. On the iPhone the toolbar, with Reload in it, makes way for
+  the search field; pulling the list down reloads the board, also while searching (B-130).
 - Such a board reads the newest 100 task files first, one request each, because the status is only
   inside each file. While everything read so far has the last status of the config (finished), it
   reads on by itself, 100 at a time, until an unfinished task turns up or every file is read, up to
