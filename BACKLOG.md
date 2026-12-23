@@ -142,6 +142,7 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
 - Done: 2026-12-23 · evidence: lead replaced the home path on lines 38 and 42 with ~/Developer/homebrew-tap; `grep -c /Users/` on the fixture prints 0; `swift test` in TabletopKit: 447 tests in 38 suites passed
 - Changelog: none, internal
+- Released: v0.13.1
 
 ### B-160 Keep the THOC label out of the public reference screenshots  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-154 worker 261223-prime-salmon (design/references/settings-reference-3.png, an Agentshade capture, shows the memory labels COACHSTEFF, LEFTBRAIN, CS WORKX and "THOC 15")
