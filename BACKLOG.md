@@ -117,6 +117,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-23.
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
 - Started: 2026-12-23
+- Notes: Settings half merged 2026-12-23 (a7ec692; lead saw iPhone NL, iPhone EN at AX-XXXL, iPad FR screenshots in session 261223-fresh-orbit data/shots; 456 tests and both builds on merged main). The bug-form half is a draft (261223-fresh-orbit data/bug-report-tabletop.yml), waiting on Steff via the orchestrator before anything is written to CoachSteff/feedback.
 - Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-fresh-orbit · attempt: 1 · model: claude-opus-5-6 · branch s3-b-159
 
 ## Ready

@@ -4,6 +4,10 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Added
+
+- Settings on iPhone and iPad show the app version and build under About, as the Mac does (B-159).
+
 ### Changed
 
 - The refusal to move an item to Ready or Doing names both ways to give it criteria, a Done when or an acceptance criterion, and the English checklist heading reads Definition of Done (B-138).
