@@ -53,7 +53,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, only Tabletop was checked in this sprint.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-ruby-plain · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-139
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-ruby-plain · attempt: 2 · model: claude-sonnet-5-6 · branch s3-b-139
 
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
