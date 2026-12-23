@@ -16,7 +16,7 @@ last_groomed: 2026-12-21
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
 - Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
-- Notes: depends on B-163. "Flow" read as the dependency flow, since no other app of Steff's has a Flow view to copy; correct this item if Flow meant something else.
+- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
 - Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
 
 ### B-132 Show unfinished tasks first on a large Backlog.md board  `P2`
