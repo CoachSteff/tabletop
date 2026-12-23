@@ -213,7 +213,7 @@ final class AppModel {
     }
 
     private static func savedLayouts() -> BoardLayouts {
-        BoardLayouts(stored: UserDefaults.app.dictionary(forKey: BoardLayouts.storageKey))
+        BoardLayouts(stored: UserDefaults.app.dictionary(forKey: BoardLayouts.storageKey), offered: BoardLayout.offered)
     }
 
     static var today: String {
@@ -377,6 +377,11 @@ final class AppModel {
             } else {
                 backlogs[repo] = .loaded(EditSession(base: BacklogDocument(parsing: Self.demoPaused(kind)), sha: nil, format: format))
             }
+        }
+        // -demoFlow cycle|none|large opens a backlog whose items depend on each other in a circle, not at all, or 120
+        // of them at length. Add -boardLayouts '{"demo/tabletop-demo"=flow;}' to start in Flow.
+        if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-demoFlow"), i + 1 < ProcessInfo.processInfo.arguments.count {
+            backlogs[repo] = .loaded(EditSession(base: BacklogDocument(parsing: Self.demoFlow(ProcessInfo.processInfo.arguments[i + 1])), sha: nil, format: format))
         }
         #endif
         return repo

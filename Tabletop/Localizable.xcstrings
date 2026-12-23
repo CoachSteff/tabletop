@@ -17,6 +17,38 @@
         }
       }
     },
+    "%@ depend on each other in a circle, so none of them can go first." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dépendent les uns des autres en boucle : aucun ne peut passer en premier."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hangen in een kring van elkaar af, dus geen ervan kan als eerste."
+          }
+        }
+      }
+    },
+    "%@ depends on itself." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dépend de lui-même."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hangt van zichzelf af."
+          }
+        }
+      }
+    },
     "%@ has a BACKLOG.md, but its text doesn't have the layout of a backlog. Tabletop has left it as it is." : {
       "localizations" : {
         "fr" : {
@@ -1523,6 +1555,22 @@
         }
       }
     },
+    "archived or missing" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "archivé ou introuvable"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gearchiveerd of niet gevonden"
+          }
+        }
+      }
+    },
     "Autopilot is off everywhere: the autopilot settings in the shared settings are not valid." : {
       "localizations" : {
         "fr" : {
@@ -2803,6 +2851,22 @@
         }
       }
     },
+    "Depends on %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dépend de %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hangt af van %@"
+          }
+        }
+      }
+    },
     "Deploy check failed, rolled back" : {
       "localizations" : {
         "fr" : {
@@ -3071,6 +3135,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Eerste pogingen verschijnen zodra items in Done hun pogingen bijhouden."
+          }
+        }
+      }
+    },
+    "Flow" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flux"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flow"
           }
         }
       }
@@ -4493,6 +4573,22 @@
         }
       }
     },
+    "No item that is still to do depends on another item, so there is no flow to show." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun élément encore à faire ne dépend d’un autre : il n’y a donc pas de flux à afficher."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen enkel item dat nog te doen is, hangt af van een ander item. Er is dus geen flow om te tonen."
+          }
+        }
+      }
+    },
     "No items" : {
       "localizations" : {
         "fr" : {
@@ -5123,6 +5219,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluit het pas af als elk criterium geslaagd is."
+          }
+        }
+      }
+    },
+    "Only closed items match. The list shows them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls des éléments clôturés correspondent. La liste les affiche."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen afgesloten items komen overeen. De lijst toont ze."
           }
         }
       }

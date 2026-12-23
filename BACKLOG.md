@@ -1,35 +1,18 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 177
+next_id: 180
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-163 Switch a board between List and Kanban views  `P2`
-- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
-- Done when: an open BACKLOG.md board has a three-way segmented control (List, Kanban, Flow; Flow disabled until B-164) on the right of the board's toolbar, per design.coachsteff.live (segmented control, controls right, no second title bar); Kanban shows Doing, Ready, Open, Blocked and Done as columns of item cards in the same order as the list, with priority badge, agent marker and Waiting on line; dragging a card to another column only moves it where Move to in the item sheet allows it, and a refused drop says why; the choice is remembered per board; works with keyboard and VoiceOver; Mac, iPad and iPhone (iPhone in compact width shows one column at a time with a column picker), EN, NL and FR; both builds pass; screenshots of each view in light and dark beside v0.13.1.
-- Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
-- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
-- Started: 2026-12-23
-- Notes: merged 2026-12-23 (f166fa8, attempt 2; lead saw Mac light Kanban EN and NL, iPhone 17 Pro List and Kanban light and dark; 481 tests and both builds on merged main). Open before the release: a real mouse drag of a card on the Mac (the iPad drag passed; the Mac UI test route needs an Automation Mode password and postToPid moved nothing, also on main). Seam: enum BoardLayout { list, kanban } in TabletopKit/Sources/TabletopKit/BoardLayout.swift; UserDefaults "boardLayouts" maps RepoRef.id to the raw value; unknown reads as list.
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-apt-shore · attempt: 2 · model: claude-opus-5-6 · branch s3-b-163
-
-### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
-- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
-- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
-- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
-- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-ruby-panther · attempt: 1 · model: claude-opus-5-6 · branch s3-b-164
-
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
 - Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
 - Checked: 2026-12-22, only Waiting on me says it today.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-witty-gecko · attempt: 1 · model: claude-opus-5-6 · branch s3-b-136
 
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
@@ -38,6 +21,7 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
 - Started: 2026-12-23
 - Notes: Settings half merged 2026-12-23 (a7ec692; lead saw iPhone NL, iPhone EN at AX-XXXL, iPad FR screenshots in session 261223-fresh-orbit data/shots; 456 tests and both builds on merged main). The bug-form half is a draft (261223-fresh-orbit data/bug-report-tabletop.yml), waiting on Steff via the orchestrator before anything is written to CoachSteff/feedback.
+- Decision: Steff, 23 Dec 2026 15:53 (via orchestrator 261223-agile-sequoia): "2. a", publish the one help sentence on the Tabletop bug form in CoachSteff/feedback together with the release; that one form change only.
 - Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-fresh-orbit · attempt: 1 · model: claude-opus-5-6 · branch s3-b-159
 
 ## Ready
@@ -49,6 +33,23 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-179 Show Flow in released builds  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
+- Depends on: B-164
+- Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
+- Notes: choices to confirm with Steff from the screenshots: the Flow symbol points down while the flow runs left to right (system flowchart symbol); a search dims other cards instead of hiding them; unconnected items stand at the bottom of the first column.
+- Checked: 2026-12-23.
+
+### B-177 Let Return close a message on the Mac  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
+- Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
+- Checked: 2026-12-23.
+
+### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
+- Done when: the keyboard focus ring is complete on the first and last card of a Kanban column, on Mac and iPad; both builds pass.
+- Checked: 2026-12-23.
 
 ### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
@@ -104,6 +105,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-23.
 
 ## Blocked
+### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
+- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+- Built: 2026-12-23 · merged on local main (550d7e0, attempt 1, worker 261223-ruby-panther, lane A 261223-sunny-topaz) behind BoardLayout.showsFlow (Tabletop/FlowView.swift: true only in a Debug build launched with -demo, false in Release). Lead saw mac/light-default.png, mac/dark-cycle.png, ios/final-pro-light-default.png and the Release iPhone capture without Flow (session 261223-ruby-panther data/); DependencyFlow has 17 tests; swift test 500/500, both Debug builds and a Mac Release build pass.
+- Waiting on: Steff, do the Flow screenshots in light and dark look right, so Flow may be shown in released builds (B-179)? Best first look: session 261223-ruby-panther data/mac/light-default.png, then mac/dark-cycle.png.
+- Checked: 2026-12-23.
+
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
 - Added: 2026-12-21 · source: Steff, release readiness (session 261215-rapid-gold)
 - Done when: the app declares `ITSAppUsesNonExemptEncryption = NO` and ships a PrivacyInfo.xcprivacy (no tracking, UserDefaults reason CA92.1); one script archives iOS and macOS and exports both with method app-store-connect, signed "Apple Distribution: CS Workx (BE)"; build number rises per upload; the same script uploads with `--upload` once the App Store Connect record exists.
@@ -126,6 +136,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-163 Switch a board between List and Kanban views  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: an open BACKLOG.md board has a three-way segmented control (List, Kanban, Flow; Flow disabled until B-164) on the right of the board's toolbar, per design.coachsteff.live (segmented control, controls right, no second title bar); Kanban shows Doing, Ready, Open, Blocked and Done as columns of item cards in the same order as the list, with priority badge, agent marker and Waiting on line; dragging a card to another column only moves it where Move to in the item sheet allows it, and a refused drop says why; the choice is remembered per board; works with keyboard and VoiceOver; Mac, iPad and iPhone (iPhone in compact width shows one column at a time with a column picker), EN, NL and FR; both builds pass; screenshots of each view in light and dark beside v0.13.1.
+- Notes: pattern to follow is the List and Kanban segment in marisou-app web/js/views/inbox.js (one control, same data, explicit status moves). Read-only Backlog.md boards (UpstreamBoardView) are out of scope.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+- Done: 2026-12-23 · evidence: lead: Mac light Kanban EN/NL and iPhone 17 Pro List/Kanban light and dark seen; real mouse drag on the Mac (session 261223-apt-shore data/mac/drag1.png, t9.log): B-012 Ready to Doing moves, B-007 (no Done when), B-005 (in a sprint) and B-010 (closed) refused with their reason and cards unmoved, Blocked and Done ask first; real drag on iPad passed; choice per board kept across relaunch (7 BoardLayout tests); Flow not shown in Release; swift test 481/481 and both Debug builds on merged main. Seam: enum BoardLayout { list, kanban } in TabletopKit BoardLayout.swift, UserDefaults boardLayouts by RepoRef.id · commit f166fa8
+- Changelog: none, internal
+
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
 - Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
