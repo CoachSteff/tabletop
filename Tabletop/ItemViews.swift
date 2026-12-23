@@ -116,10 +116,19 @@ struct ItemDetailView: View {
                             }
                         }
                     } else if let question = item.unanswered(in: kind) {
+                        // VoiceOver reads the question with its label, as it does for the answered pair above.
                         Section {
-                            LabeledContent("Waiting on") {
-                                Text(question).textSelection(.enabled).multilineTextAlignment(.trailing)
-                            }
+                            Text(question).textSelection(.enabled)
+                                #if os(iOS)
+                                .accessibilityLabel("\(locale.text("Waiting on")), \(question)" as String)
+                                #endif
+                        } header: {
+                            Text("Waiting on")
+                                #if os(iOS)
+                                .accessibilityHidden(true)
+                                #else
+                                .accessibilityRemoveTraits(.isHeader)
+                                #endif
                         }
                     }
                     let other = item.record(in: kind)
