@@ -68,7 +68,7 @@ struct AppText {
             case let e as BacklogRuleError:
                 switch e {
                 case .noSuchItem(let id): l.text("\(id) is not in the backlog.")
-                case .needsDoneWhen(let id): l.text("\(id) needs a 'Done when' before it can be Ready or Doing.")
+                case .needsDoneWhen(let id): l.text("\(id) needs a 'Done when' or an acceptance criterion before it can be Ready or Doing.")
                 case .needsWaitingOn(let id): l.text("\(id) needs a 'Waiting on' question before it can be Blocked.")
                 case .needsEvidence(let id): l.text("\(id) can only be closed with evidence.")
                 case .needsReason(let id): l.text("Dropping \(id) needs a reason.")

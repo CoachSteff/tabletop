@@ -280,7 +280,7 @@ private struct UpstreamTaskView: View {
                     }
                 }
                 checklist("Acceptance criteria", task.acceptanceCriteria)
-                checklist("Definition of done", task.definitionOfDone)
+                checklist("Definition of Done", task.definitionOfDone)
                 Section {
                     OpenOnServiceLink(repo: repo, path: row.file.path)
                 } footer: {
