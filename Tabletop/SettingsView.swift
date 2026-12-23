@@ -123,6 +123,12 @@ struct SettingsView: View {
             } footer: {
                 Text("Which commands fill your backlog, and where you type them.")
             }
+
+            Section {
+                VersionText()
+            } header: {
+                Text("About")
+            }
         }
         .formStyle(.grouped)
         .sheet(isPresented: $managing) { AddReposView().appLanguage() }
