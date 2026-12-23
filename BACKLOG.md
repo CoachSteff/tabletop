@@ -1,19 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 179
+next_id: 180
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
-- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
-- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
-- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
-- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-ruby-panther · attempt: 1 · model: claude-opus-5-6 · branch s3-b-164
-
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
 - Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
@@ -41,6 +33,13 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-179 Show Flow in released builds  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
+- Depends on: B-164
+- Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
+- Notes: choices to confirm with Steff from the screenshots: the Flow symbol points down while the flow runs left to right (system flowchart symbol); a search dims other cards instead of hiding them; unconnected items stand at the bottom of the first column.
+- Checked: 2026-12-23.
 
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
@@ -106,6 +105,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-23.
 
 ## Blocked
+### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
+- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+- Built: 2026-12-23 · merged on local main (550d7e0, attempt 1, worker 261223-ruby-panther, lane A 261223-sunny-topaz) behind BoardLayout.showsFlow (Tabletop/FlowView.swift: true only in a Debug build launched with -demo, false in Release). Lead saw mac/light-default.png, mac/dark-cycle.png, ios/final-pro-light-default.png and the Release iPhone capture without Flow (session 261223-ruby-panther data/); DependencyFlow has 17 tests; swift test 500/500, both Debug builds and a Mac Release build pass.
+- Waiting on: Steff, do the Flow screenshots in light and dark look right, so Flow may be shown in released builds (B-179)? Best first look: session 261223-ruby-panther data/mac/light-default.png, then mac/dark-cycle.png.
+- Checked: 2026-12-23.
+
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
 - Added: 2026-12-21 · source: Steff, release readiness (session 261215-rapid-gold)
 - Done when: the app declares `ITSAppUsesNonExemptEncryption = NO` and ships a PrivacyInfo.xcprivacy (no tracking, UserDefaults reason CA92.1); one script archives iOS and macOS and exports both with method app-store-connect, signed "Apple Distribution: CS Workx (BE)"; build number rises per upload; the same script uploads with `--upload` once the App Store Connect record exists.
