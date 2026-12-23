@@ -51,7 +51,7 @@ import Testing
     }
 
     /// B-150: `paused_by` is the user's own name. For Steff these are the bytes written before.
-    @Test(arguments: [("Steff", "  paused_by: steff", "steff"), ("Hans", "  paused_by: hans", "hans"),
+    @Test(arguments: [("Steff", "  paused_by: steff", "steff"), ("Ines", "  paused_by: ines", "ines"),
                       ("  Anne Marie ", #"  paused_by: "anne marie""#, "anne marie"), ("  ", #"  paused_by: """#, "")])
     func aPauseRecordsTheUsersName(name: String, line: String, by: String) throws {
         var doc = BacklogDocument(parsing: AutopilotTests.complete)
@@ -68,8 +68,8 @@ import Testing
 
     @Test func aPauseIsOneselfWhateverTheCase() {
         func record(_ by: String) -> AutopilotPauseRecord { AutopilotPauseRecord(reason: "", at: "", by: by) }
-        #expect(record("steff").isBy("Steff") && record("Hans").isBy(" hans "))
-        #expect(!record("steff").isBy("Hans") && !record("studio").isBy("Steff"))
+        #expect(record("steff").isBy("Steff") && record("Ines").isBy(" ines "))
+        #expect(!record("steff").isBy("Ines") && !record("studio").isBy("Steff"))
         #expect(!record("").isBy("") && !record("").isBy("  ") && !record("steff").isBy(""))
     }
 

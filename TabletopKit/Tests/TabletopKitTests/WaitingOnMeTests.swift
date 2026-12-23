@@ -19,7 +19,7 @@ import Testing
     ### B-003 Switch the export to CSV  `P2`
     - Waiting on: Steff, which delimiter does the accountant expect?
     ### B-004 Needs the designer  `P3`
-    - Waiting on: Hans, the logo files.
+    - Waiting on: Ines, the logo files.
     ### B-005 Shouting name  `P2`
     - Waiting on:    STEFF, pick a colour.
     ### B-006 Someone else  `P3`
@@ -75,11 +75,11 @@ import Testing
     }
 
     @Test func matchesTheNameItIsGiven() {
-        #expect(WaitingOnMe.gather([(app, appDoc)], name: "Hans").map(\.itemID) == ["B-004"])
-        #expect(WaitingOnMe.question(in: "hans: the logo files.", for: "Hans") == "the logo files.")
-        #expect(WaitingOnMe.question(in: "Steff, a colour?", for: "Hans") == nil)
-        #expect(WaitingOnMe.question(in: "Hansel, a colour?", for: "Hans") == nil)
-        #expect(WaitingOnMe.question(in: "Hans, a colour?", for: "  Hans \n") == "a colour?")
+        #expect(WaitingOnMe.gather([(app, appDoc)], name: "Ines").map(\.itemID) == ["B-004"])
+        #expect(WaitingOnMe.question(in: "ines: the logo files.", for: "Ines") == "the logo files.")
+        #expect(WaitingOnMe.question(in: "Steff, a colour?", for: "Ines") == nil)
+        #expect(WaitingOnMe.question(in: "Inesa, a colour?", for: "Ines") == nil)
+        #expect(WaitingOnMe.question(in: "Ines, a colour?", for: "  Ines \n") == "a colour?")
     }
 
     @Test func aBlankNameMatchesNothing() {
