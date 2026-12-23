@@ -1,0 +1,47 @@
+{
+  "rules": [
+    "id: normalizeTaskId, src/utils/task-id.ts:22 and src/utils/prefix-config.ts:93",
+    "title: `>-` joins its lines with a space, no line break at the end (YAML, read through src/markdown/parser.ts:137)",
+    "checklists: marked form, the #n is not part of the text (src/markdown/structured-sections.ts:729-731)"
+  ],
+  "task": {
+    "id": "BACK-629",
+    "title": "Close transient staleness windows in web statistics and cold store initialization",
+    "status": "To Do",
+    "dependencies": [],
+    "acceptanceCriteria": [
+      {
+        "index": 1,
+        "text": "Statistics responses derive statuses and priorities from the same config generation as the tasks they count",
+        "checked": false
+      },
+      {
+        "index": 2,
+        "text": "The first read after cold store initialization reconciles the local corpus before responding",
+        "checked": false
+      },
+      {
+        "index": 3,
+        "text": "Regression tests cover both windows",
+        "checked": false
+      }
+    ],
+    "definitionOfDone": [
+      {
+        "index": 1,
+        "text": "bunx tsc --noEmit passes when TypeScript touched",
+        "checked": false
+      },
+      {
+        "index": 2,
+        "text": "bun run check . passes when formatting/linting touched",
+        "checked": false
+      },
+      {
+        "index": 3,
+        "text": "bun test (or scoped test) passes",
+        "checked": false
+      }
+    ]
+  }
+}

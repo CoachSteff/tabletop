@@ -1,0 +1,15 @@
+diff --git a/backlog/SKILL.md b/backlog/SKILL.md
+index eb2560a..049cf92 100644
+--- a/backlog/SKILL.md
++++ b/backlog/SKILL.md
+@@ -122,6 +122,10 @@ Rules of the format:
+   a whole number; the one described here is 1, and a file without the key is fine. Accept the key
+   and leave its line as it is, but do not add it yet. If it holds anything other than 1, a newer
+   tool wrote the file: read it, do not edit it, and say so.
++- **`Depends on` with IDs is reserved.** `- Depends on: B-005, B-012` names the items an item depends
++  on: one line, only IDs, separated by commas. Accept the line and leave it as it is, but do not add
++  it yet. With anything else in it, it is ordinary text. An ID that is not in the file may have been
++  archived. It does not replace `Waiting on`, which stays the question that blocks an item.
+ - **A section is the status.** Moving an item means moving its block. Order inside `Doing`,
+   `Ready` and `Open` is priority order, top first.
+ - **Priority** is `P1` (now), `P2` (next), `P3` (when there is room).

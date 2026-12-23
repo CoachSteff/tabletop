@@ -1,0 +1,29 @@
+# Secrets — never commit
+.env
+.env.local
+*.secret
+*.credentials
+
+# Graft context graph — local cache, rebuild with `graft build`
+graft/
+
+# Xcode and SwiftPM
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.build/
+.swiftpm/
+TabletopKit/Package.resolved
+
+# Session hand-offs are machine-local
+HANDOVER.md
+handover/
+
+# macOS
+.DS_Store
+
+# Illustrator temp files
+design/~ai-*.tmp
+
+# Build output of scripts/install-iphone.sh
+build/

@@ -1,0 +1,6 @@
+{
+  "rules": [
+    "a mapping or nested list in dependencies throws TaskDependenciesParseError (src/markdown/parser.ts:122-128)"
+  ],
+  "unreadable": true
+}

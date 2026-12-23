@@ -1,0 +1,15 @@
+{
+  "rules": [
+    "title: '' inside single quotes is one ' (YAML)",
+    "status: outside the config, passed through (src/markdown/parser.ts:138)",
+    "acceptanceCriteria: markers inside another section are masked (src/markdown/structured-sections.ts:416-449)"
+  ],
+  "task": {
+    "id": "BACK-40",
+    "title": "It's quoted: with a colon",
+    "status": "Parked",
+    "dependencies": [],
+    "acceptanceCriteria": [],
+    "definitionOfDone": []
+  }
+}

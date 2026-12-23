@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabletop: every backlog on your table</title>
+  <meta name="description" content="Tabletop is a native Mac app for the BACKLOG.md files in your repositories. See what is ready, what is blocked and what your AI agents did, and edit it all in one place. Free. iPhone and iPad are coming.">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- What the link looks like when it is shared on social media and in chat apps -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tabletop: every backlog on your table">
+  <meta property="og:description" content="A native Mac app for the BACKLOG.md files in your repositories. Free. iPhone and iPad are coming.">
+  <meta property="og:image" content="https://tabletop.coachsteff.live/img/icon.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="The Tabletop icon: white cards on a table, on a teal to lime background.">
+  <meta property="og:url" content="https://tabletop.coachsteff.live/">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- CoachSteff.live brand bar: same logo as the main site -->
+  <div class="brandbar">
+    <div class="wrap brandbar-inner">
+      <a class="brand" href="https://coachsteff.live/en/" aria-label="CoachSteff.live">
+        <picture>
+          <source srcset="img/coachsteff.svg" media="(prefers-color-scheme: dark)">
+          <img src="img/coachsteff-ink.svg" width="1601" height="762" alt="CoachSteff.live">
+        </picture>
+      </a>
+      <nav class="feedback-nav" aria-label="Feedback">
+        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-tabletop.yml">Report a bug</a>
+        <a class="button" href="https://github.com/CoachSteff/feedback/issues/new?template=idea-tabletop.yml">Suggest an idea</a>
+      </nav>
+    </div>
+  </div>
+
+  <header class="hero">
+    <div class="wrap hero-inner">
+      <img class="app-icon" src="img/icon.png" width="128" height="128" alt="">
+      <h1>Tabletop</h1>
+      <p class="tagline">Every backlog on your table.</p>
+      <p class="lead">You keep a BACKLOG.md in each repository, so you and your AI agents know what comes next. Tabletop puts all of them in one native app. Read what is ready, move an item along, add a new one, and it lands in the repository as one commit.</p>
+      <p class="buttons hero-buttons">
+        <a class="button primary" href="downloads/Tabletop.zip">Download for Mac</a>
+        <a class="button" href="#screens">See the app</a>
+      </p>
+      <p class="soon-note hero-soon">iPhone and iPad are coming</p>
+      <ul class="pills" aria-label="Facts about Tabletop">
+        <li><span class="pill"><span class="pill-label">price</span><span class="pill-value">free</span></span></li>
+        <li><span class="pill"><span class="pill-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>macOS</span><span class="pill-value">15+</span></span></li>
+        <li><span class="pill"><span class="pill-label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.508 0c-.287 0-.573 0-.86.002-.241.002-.483.003-.724.01-.132.003-.263.009-.395.015A9.154 9.154 0 0 0 4.348.15 5.492 5.492 0 0 0 2.85.645 5.04 5.04 0 0 0 .645 2.848c-.245.48-.4.972-.495 1.5-.093.52-.122 1.05-.136 1.576a35.2 35.2 0 0 0-.012.724C0 6.935 0 7.221 0 7.508v8.984c0 .287 0 .575.002.862.002.24.005.481.012.722.014.526.043 1.057.136 1.576.095.528.25 1.02.495 1.5a5.03 5.03 0 0 0 2.205 2.203c.48.244.97.4 1.498.495.52.093 1.05.124 1.576.138.241.007.483.009.724.01.287.002.573.002.86.002h8.984c.287 0 .573 0 .86-.002.241-.001.483-.003.724-.01a10.523 10.523 0 0 0 1.578-.138 5.322 5.322 0 0 0 1.498-.495 5.035 5.035 0 0 0 2.203-2.203c.245-.48.4-.972.495-1.5.093-.52.124-1.05.138-1.576.007-.241.009-.481.01-.722.002-.287.002-.575.002-.862V7.508c0-.287 0-.573-.002-.86a33.662 33.662 0 0 0-.01-.724 10.5 10.5 0 0 0-.138-1.576 5.328 5.328 0 0 0-.495-1.5A5.039 5.039 0 0 0 21.152.645 5.32 5.32 0 0 0 19.654.15a10.493 10.493 0 0 0-1.578-.138 34.98 34.98 0 0 0-.722-.01C17.067 0 16.779 0 16.492 0H7.508zm6.035 3.41c4.114 2.47 6.545 7.162 5.549 11.131-.024.093-.05.181-.076.272l.002.001c2.062 2.538 1.5 5.258 1.236 4.745-1.072-2.086-3.066-1.568-4.088-1.043a6.803 6.803 0 0 1-.281.158l-.02.012-.002.002c-2.115 1.123-4.957 1.205-7.812-.022a12.568 12.568 0 0 1-5.64-4.838c.649.48 1.35.902 2.097 1.252 3.019 1.414 6.051 1.311 8.197-.002C9.651 12.73 7.101 9.67 5.146 7.191a10.628 10.628 0 0 1-1.005-1.384c2.34 2.142 6.038 4.83 7.365 5.576C8.69 8.408 6.208 4.743 6.324 4.86c4.436 4.47 8.528 6.996 8.528 6.996.154.085.27.154.36.213.085-.215.16-.437.224-.668.708-2.588-.09-5.548-1.893-7.992z"/></svg>Swift</span><span class="pill-value">SwiftUI</span></span></li>
+        <li><span class="pill"><span class="pill-label">languages</span><span class="pill-value">English, Dutch, French</span></span></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="wrap screens" id="screens" aria-labelledby="screens-title">
+      <h2 id="screens-title">See it on your table</h2>
+      <p class="section-lead">Your repositories on the left, the backlog of the one you picked beside them. The pictures use made-up sample backlogs; the iPhone and iPad versions are still coming.</p>
+      <figure class="shot">
+        <picture>
+          <source srcset="img/screens/mac-board-dark.webp" media="(prefers-color-scheme: dark)">
+          <img src="img/screens/mac-board.webp" width="2880" height="1800" alt="Tabletop on the Mac: a sidebar with four repositories beside the backlog of tabletop-demo, its items grouped under Doing, Ready, Open and Blocked, each with a priority from P1 to P3.">
+        </picture>
+        <figcaption><strong>The board.</strong> One section per status, in the order the work should happen.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="img/screens/mac-item.webp" width="2880" height="1800" loading="lazy" alt="An open item in Tabletop on the Mac, &quot;Write a short user guide&quot;, with its status, priority, one of two acceptance criteria checked, and a definition of done.">
+        <figcaption><strong>An item.</strong> What it is, how urgent it is, and what must be true before it counts as done.</figcaption>
+      </figure>
+      <div class="devices">
+        <figure class="phone" style="--w: 46">
+          <img src="img/screens/iphone-board.webp" width="1206" height="2622" loading="lazy" alt="Tabletop on the iPhone: one repository's backlog as a list, with two items in Doing, two in Ready, and Open below them.">
+          <figcaption><strong>iPhone.</strong> The same board.</figcaption>
+        </figure>
+        <figure class="phone" style="--w: 46">
+          <img src="img/screens/iphone-item.webp" width="1206" height="2622" loading="lazy" alt="An open item in Tabletop on the iPhone, &quot;Write a short user guide&quot;, with its priority set to P3 and one of two acceptance criteria checked.">
+          <figcaption><strong>iPhone.</strong> An open item.</figcaption>
+        </figure>
+        <figure class="wide" style="--w: 133.3">
+          <img src="img/screens/ipad-board.webp" width="2752" height="2064" loading="lazy" alt="Tabletop on the iPad in landscape: the list of repositories on the left, and on the right the chosen backlog with its sections from Doing to Dropped.">
+          <figcaption><strong>iPad.</strong> Repositories and backlog side by side.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap narrow" aria-labelledby="why-title">
+      <h2 id="why-title">A backlog in every repository</h2>
+      <p>One project, one BACKLOG.md. That works nicely. You write down what has to happen, your AI agent reads the same file, and both of you know what comes next.</p>
+      <p>Then you have five projects, and then twelve. One agent closed three items last night. Another stopped halfway, because it needs an answer from you. It wrote the question down very neatly, in a file you have not opened since Tuesday.</p>
+      <p>Tabletop is the table where all those files lie side by side. You open it, you see what is in progress, what is ready and what is stuck on whom, and you put the next thing in the right place. The files stay where they were, in your repositories, in plain Markdown.</p>
+      <p class="tip"><strong>Look around first.</strong> Choose <em>Try with sample backlogs</em> on the first screen. You need no account and no token, and nothing you change there leaves your Mac.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="features-title">
+      <h2 id="features-title">What it does</h2>
+      <ul class="features">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M12.5 9h5M12.5 13h5"/></svg>
+          <h3>All your backlogs together</h3>
+          <p>Follow the repositories you choose. Each one opens in six sections: Doing, Ready, Open, Blocked, Done and Dropped. Search finds an item by its ID or its title.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20 3.5v4.2h-4.2"/></svg>
+          <h3>Edit, and it saves itself</h3>
+          <p>Drag an item to another section, change its priority or add a new one. Ten seconds after your last change, or as soon as you leave the app, it all goes out as one commit that names the items.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v5a5 5 0 0 0 5 5h7M6 20v-5"/><path d="M15 11l3 3-3 3"/><circle cx="6" cy="4" r="1.4" class="fill"/><circle cx="6" cy="20" r="1.4" class="fill"/></svg>
+          <h3>Two hands in one file</h3>
+          <p>Did an agent change the same backlog in the meantime? Tabletop fetches the new version and puts your changes back item by item. It asks you only when you both changed the same one.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M8 12.2l2.8 2.8L16.2 9.5"/></svg>
+          <h3>Done means done</h3>
+          <p>An item is Ready only when it says what must be true at the end. It goes to Done with a date and evidence, and to Dropped with a reason. Nothing is erased.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.5v-3.5H4z"/><path d="M12 8v3.5"/><circle cx="12" cy="13.8" r=".9" class="fill"/></svg>
+          <h3>What is stuck, and on whom</h3>
+          <p>A blocked item shows the question it waits for, right in the list. So you see it when you open the backlog, and not next week.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.3 1.3L7.8 5.3M4 12.5l1.3 1.3 2.5-2.5M4 18.5l1.3 1.3 2.5-2.5M11.5 6.5H20M11.5 12.5H20M11.5 18.5H20"/></svg>
+          <h3>Checklists and dependencies</h3>
+          <p>Acceptance criteria, a Definition of Done and the items an item depends on show in the item, and an ID opens the item it names. This version shows them; it does not write them yet.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5L20.5 4l-5 16-4-6.5z"/><path d="M11.5 13.5L20.5 4"/></svg>
+          <h3>An eye on autopilot</h3>
+          <p>If your own setup starts agent sprints from BACKLOG.md, one view shows which sprints run, what closed in the last seven days and which repositories are paused. Tabletop can pause one or all of them. It starts no agents itself.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.4M16.8 8.2l-3.6 7.4"/></svg>
+          <h3>Not only GitHub</h3>
+          <p>Connect Codeberg, GitLab or your own Forgejo server too, each with its own token. Their backlogs sit in the same list.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+          <h3>Reads Backlog.md boards</h3>
+          <p>Does a repository keep its tasks in the <a href="https://github.com/MrLesk/Backlog.md">Backlog.md</a> tool by MrLesk? It opens as a read-only board, with its own statuses. Tabletop never writes to it.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="wrap narrow" aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Between you and your repositories</h2>
+      <p>There is no Tabletop server and no Tabletop account. The app talks directly to the service that hosts your repositories, and your edits go straight there as commits. It has no analytics, no tracking and no ads.</p>
+      <p>Your access token lives in the Keychain of your device, marked to stay on that device. Tabletop sends it only to the service it belongs to, never shows it again and never sends it to us. Display settings, such as the language and the spacing of your lists, stay on your device as well.</p>
+      <p>Want the same list of repositories on every device? Pick one repository to keep it in, and Tabletop saves it there as <code>.tabletop/settings.json</code>. The <a href="privacy.html">privacy policy</a> has the formal version.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="yours-title">
+      <h2 id="yours-title">Make it yours</h2>
+      <p class="section-lead">A few settings, and the keys you already know.</p>
+      <div class="settings">
+        <dl class="choices">
+          <dt>Repositories</dt>
+          <dd>The + above the list shows every repository you can reach, each with a Follow button. You see only what you follow, and you can hide the ones without a backlog.</dd>
+          <dt>Spacing</dt>
+          <dd>Compact, normal or spacious lists. Compact when you want to see everything, spacious when you want some air.</dd>
+          <dt>Language</dt>
+          <dd>English, Dutch or French. Tabletop follows your device, or you pick one yourself.</dd>
+          <dt>Order</dt>
+          <dd>Drag items up or down within a section. The order on screen is the order in the file, so your agents see the same one.</dd>
+        </dl>
+        <div class="keys-card">
+          <h3 id="keys-title">On the keyboard</h3>
+          <table class="keys" aria-labelledby="keys-title">
+            <tbody>
+              <tr><th scope="row">New item</th><td><kbd>⌘N</kbd></td></tr>
+              <tr><th scope="row">Add repositories</th><td><kbd>⇧⌘N</kbd></td></tr>
+              <tr><th scope="row">Find in this backlog</th><td><kbd>⌘F</kbd></td></tr>
+              <tr><th scope="row">Show or hide the repository list</th><td><kbd>⌃⌘S</kbd></td></tr>
+              <tr><th scope="row">Settings</th><td><kbd>⌘,</kbd></td></tr>
+            </tbody>
+          </table>
+          <p class="note">Nothing to press for saving. Tabletop does that by itself.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Install</h2>
+      <p class="section-lead">Free. Tabletop runs on the Mac today; iPhone and iPad are coming.</p>
+
+      <div class="platform" id="get">
+        <h3 class="platform-title">Mac</h3>
+        <p class="platform-req">macOS 15 Sequoia or later. Signed, and notarised by Apple.</p>
+        <div class="install">
+          <div>
+            <h4>Download</h4>
+            <p><a class="button primary" href="downloads/Tabletop.zip">Download for Mac</a></p>
+            <p class="note">Always the latest version, as a zip file. Tabletop does not look for updates by itself: to update, download it again and replace the app.</p>
+            <h4>For your own backlogs</h4>
+            <ul class="checklist">
+              <li>An account on GitHub, or on Codeberg, GitLab or a Forgejo server</li>
+              <li>An access token for it. The setup in the app walks you through the one for GitHub, and <a href="support.html#token">the support page</a> explains it too</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Then</h4>
+            <ol class="steps">
+              <li><strong>Open <code>Tabletop.zip</code></strong> if your browser has not unpacked it yet, and drag Tabletop to your Applications folder.</li>
+              <li><strong>Open Tabletop from Applications.</strong> The first time, macOS says it was downloaded from the internet and that Apple checked it; click <em>Open</em>.</li>
+              <li><strong>Choose how to start.</strong> <em>Try with sample backlogs</em> to look around, or set up GitHub step by step and open your first backlog.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="platform">
+        <h3 class="platform-title">iPhone and iPad</h3>
+        <p class="platform-req">Coming, for iOS and iPadOS 18 or later. You cannot download them yet.</p>
+      </div>
+    </section>
+
+    <section class="wrap narrow" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions and answers</h2>
+
+      <h3>What is a BACKLOG.md?</h3>
+      <p>A text file at the top of a repository that lists the work still to do. A heading is a status, and each item has an ID, a priority and a line that says when it is done. You can read it without any app, and so can an agent. This is a small one:</p>
+      <div class="code"><pre><code>## Ready
+### B-006 Add an empty-state message  `P2`
+- Added: 2026-11-21
+- Done when: the list shows "Nothing here yet" with zero items.
+
+## Blocked
+### B-003 Switch the export to CSV  `P2`
+- Added: 2026-11-10
+- Done when: the export downloads a CSV that opens without loss.
+- Waiting on: Anna, which delimiter does the accountant need?</code></pre></div>
+      <p>No backlog in your repository yet? Tabletop offers to create one with the right sections.</p>
+
+      <h3>Do I need GitHub?</h3>
+      <p>Not to look around: the sample backlogs work without any account. For your own backlogs you need a repository on GitHub, Codeberg, GitLab or a Forgejo server. Tabletop does not open files from a folder on your Mac.</p>
+
+      <h3>Does it work with my AI agents?</h3>
+      <p>Yes, if they read and write the same BACKLOG.md. Tabletop has no link to the agent itself; the file in the repository is where you meet. Under Help you find a short lesson on three commands for Claude Code and Craft Agents that keep such a file. Those commands come from skills you add to your agent app yourself.</p>
+
+      <h3>What is <em>Waiting on me</em>?</h3>
+      <p>A list of the blocked items that wait for one person, across all your repositories, with a field to answer them. That person is you: it looks for the name under <em>Your name</em> in Settings after <em>Waiting on</em>. On the Mac that starts as the first name of your account; on iPhone and iPad you type it yourself. The sample backlogs show how it works. Your own blocked items show their question in the backlog they belong to.</p>
+
+      <h3>Is my token safe?</h3>
+      <p>It is stored in your device’s Keychain and goes only to the service it belongs to. Do know what you hand over: for GitHub, Tabletop asks for a classic token with the <code>repo</code> scope, and that reaches every repository you can reach. You can revoke it at any time in <a href="https://github.com/settings/tokens">your GitHub settings</a>.</p>
+
+      <h3>Can it damage my file?</h3>
+      <p>Lines Tabletop does not understand go back exactly as they were. A file that does not have the layout of a backlog is shown as unreadable and left alone, unless you ask Tabletop to add the sections. And every save is a commit, so the older versions stay in your repository’s history.</p>
+
+      <h3>What does it cost?</h3>
+      <p>Nothing. Tabletop is free, without a trial or a subscription.</p>
+
+      <h3>Which languages does it speak?</h3>
+      <p>English, Dutch and French. You switch in Settings. Your backlog itself stays in the language you wrote it in.</p>
+
+      <h3>When do iPhone and iPad follow?</h3>
+      <p>They run already, as you see in the pictures above, but they are not available to download yet. There is no date to promise.</p>
+
+      <h3>How was it built?</h3>
+      <p>Steff built it with AI coding agents, working from a written backlog. The full story is under <a href="#how-it-was-built">How it was built</a>.</p>
+    </section>
+
+    <section class="wrap narrow" id="how-it-was-built" aria-labelledby="built-title">
+      <h2 id="built-title">How it was built</h2>
+      <p>Tabletop started on 6 December 2026, as an app for the Mac and the iPhone that could edit a BACKLOG.md. Steff made it to keep an eye on the work her AI agents pick up across her repositories. Later that same morning you could already drag items from one section to another.</p>
+
+      <h3>Release by release</h3>
+      <p>The changelog lists 13 versions up to 0.10.0, of 22 December 2026. Version 0.1.0 was for her own devices. Version 0.2.0 brought the sample backlogs and the first Mac download. Then 0.3.0 added the step-by-step setup and search, and 0.5.0 opened the door to Codeberg, GitLab and Forgejo. Since 0.9.0 it also reads Backlog.md boards.</p>
+
+      <h3>AI coding agents, backlog and sprints</h3>
+      <p>Steff designed Tabletop and built it with AI coding agents. At version 0.10.0 the code history held 435 commits, and 412 of those carry a co-author line that names Claude or Craft Agent. The work starts in a written backlog, a BACKLOG.md of course, with 141 items at that version. Each item says what must be true before it is done. Items are grouped into sprints, where agents work on separate branches, and the questions they cannot answer go back to Steff.</p>
+
+      <h3>Checks before it reaches you</h3>
+      <p>The part that reads, merges and writes your backlogs has 423 automated tests at version 0.10.0. The Mac download is signed with a Developer ID and notarised by Apple.</p>
+    </section>
+
+    <section class="wrap" aria-labelledby="maker-title">
+      <div class="maker">
+        <div class="maker-logo">
+          <picture>
+            <source srcset="img/coachsteff.svg" media="(prefers-color-scheme: dark)">
+            <img src="img/coachsteff-ink.svg" width="1601" height="762" loading="lazy" alt="CoachSteff">
+          </picture>
+        </div>
+        <div>
+          <h2 id="maker-title">Designed by CoachSteff</h2>
+          <p>Tabletop is designed and built by Steff Vanhaverbeke, aka CoachSteff, who builds tools with AI and teaches others to do the same. She made it to keep an eye on the work her agents pick up across her repositories.</p>
+          <p><a class="button" href="https://coachsteff.live">Visit coachsteff.live</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="wrap footer">
+    <p>© 2026 Steff Vanhaverbeke, CS Workx (BE) · <a href="index.html">Tabletop</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=bug-report-tabletop.yml">Report a bug</a> · <a href="https://github.com/CoachSteff/feedback/issues/new?template=idea-tabletop.yml">Suggest an idea</a></p>
+    <a class="designed-by" href="https://design.coachsteff.live" target="_blank" rel="noopener">
+      <svg viewBox="0 0 562 562" fill="currentColor" aria-hidden="true"><path d="M336.39,34.08c3.16,0,5.94.5,8.32,1.48,2.38.99,4.2,2.38,5.49,4.16,1.28,1.78,1.88,3.76,1.78,5.94s-1.14,4.46-3.12,6.83c-4.16,5.75-7.82,11.24-10.99,16.48-3.17,5.25-5.94,10.65-8.32,16.19-2.38,5.55-4.41,11.34-6.09,17.37-1.68,6.04-3.12,12.62-4.31,19.75-.99,4.95-1.78,13.71-2.37,26.28-.59,12.58-1.14,27.08-1.63,43.51-.5,16.44-.99,33.81-1.48,52.12-.5,18.32-.94,35.59-1.34,51.83,11.09-3.16,21.78-7.67,32.08-13.51,10.29-5.84,19.8-14.6,28.51-26.28,1.98-2.77,3.86-4.46,5.64-5.05,1.78-.59,3.07-.3,3.86.89.79,1.19.99,3.12.59,5.79s-1.59,5.89-3.56,9.65c-3.76,6.93-8.12,12.87-13.07,17.82-4.95,4.95-10.35,9.21-16.19,12.77s-12.03,6.64-18.56,9.21c-6.53,2.58-13.17,4.85-19.9,6.83-.39,11.49-.74,21.44-1.03,29.85-.3,8.42-.64,14.51-1.03,18.27-2.16,19.8-6.23,36.93-12.21,51.38-5.99,14.45-13.02,26.28-21.11,35.49s-16.69,15.79-25.8,19.75-17.82,5.35-26.14,4.16c-11.09-1.78-20-5.89-26.73-12.33-6.73-6.44-11.63-14.11-14.7-23.02s-4.46-18.66-4.16-29.25c.3-10.59,1.93-21.04,4.9-31.33,4.35-14.45,9.95-26.08,16.78-34.9,6.83-8.81,14.4-15.79,22.72-20.94s17.23-8.96,26.73-11.43,19.2-4.6,29.11-6.39c0-14.06-.1-28.51-.3-43.36-.2-14.85-.25-29.8-.15-44.85s.44-30.04,1.03-45c.59-14.95,1.77-29.55,3.54-43.81,2.16-19.01,5.54-34.55,10.15-46.63,4.61-12.07,9.57-21.48,14.88-28.22,5.31-6.73,10.54-11.33,15.69-13.81,5.15-2.47,9.3-3.71,12.47-3.71l.02.02ZM227.39,445.43c9.9-2.58,18.07-7.48,24.5-14.7,6.43-7.23,11.53-16.24,15.29-27.03s6.48-23.02,8.17-36.68c1.68-13.66,2.82-28.41,3.42-44.25-9.5,2.38-18.66,5.15-27.47,8.32s-16.98,7.28-24.5,12.33c-7.53,5.05-14.16,11.34-19.9,18.86-5.75,7.53-10.1,17.03-13.07,28.51-.79,2.97-1.39,6.68-1.78,11.14-.4,4.46-.4,8.96,0,13.51.39,4.55,1.34,9.01,2.82,13.37,1.48,4.35,3.61,8.02,6.39,10.99,2.77,2.97,6.28,5.1,10.54,6.39s9.45,1.04,15.59-.74v-.02Z"/></svg>
+      <span>Designed by CoachSteff</span>
+    </a>
+  </footer>
+</body>
+</html>

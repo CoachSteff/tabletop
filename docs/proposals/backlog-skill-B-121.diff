@@ -1,0 +1,16 @@
+diff --git a/backlog/SKILL.md b/backlog/SKILL.md
+index 049cf92..94f8afb 100644
+--- a/backlog/SKILL.md
++++ b/backlog/SKILL.md
+@@ -126,6 +126,11 @@ Rules of the format:
+   on: one line, only IDs, separated by commas. Accept the line and leave it as it is, but do not add
+   it yet. With anything else in it, it is ordinary text. An ID that is not in the file may have been
+   archived. It does not replace `Waiting on`, which stays the question that blocks an item.
++- **Two checklists are reserved.** `- Acceptance criteria:` and `- Definition of Done:`, each with
++  nothing after the colon and its lines right below it, indented two spaces: `  - [ ] npm test passes`,
++  or `- [x]` when checked. Accept them and leave them as they are, but do not add them yet. An item
++  with at least one acceptance criterion has criteria and may be `Ready` without a `Done when`; a
++  Definition of Done alone is not enough. When closing such an item, verify those lines too.
+ - **A section is the status.** Moving an item means moving its block. Order inside `Doing`,
+   `Ready` and `Open` is priority order, top first.
+ - **Priority** is `P1` (now), `P2` (next), `P3` (when there is room).

@@ -1,0 +1,6 @@
+{
+  "rules": [
+    "\": \" inside a plain value is refused by js-yaml, and the list skips the file (src/file-system/operations.ts:1382-1389)"
+  ],
+  "unreadable": true
+}

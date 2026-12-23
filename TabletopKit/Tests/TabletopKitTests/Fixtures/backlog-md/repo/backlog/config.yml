@@ -1,0 +1,5 @@
+project_name: "Fixture board"
+statuses: ["To Do", "Needs review", "Building", "Shipped"]
+task_prefix: "back"
+zero_padded_ids: 3
+check_active_branches: false

@@ -1,0 +1,33 @@
+--- a/backlog/SKILL.md
++++ b/backlog/SKILL.md
+@@ -118,6 +118,19 @@
+ 
+ - **IDs are permanent.** `B-` plus three digits, taken from `next_id`, which you increment. An ID
+   is never reused, even for a dropped item, so commits, handovers and sessions can cite it.
++- **`format_version` is reserved.** This optional frontmatter key names the version of the format,
++  a whole number; the one described here is 1, and a file without the key is fine. Accept the key
++  and leave its line as it is, but do not add it yet. If it holds anything other than 1, a newer
++  tool wrote the file: read it, do not edit it, and say so.
++- **`Depends on` with IDs is reserved.** `- Depends on: B-005, B-012` names the items an item depends
++  on: one line, only IDs, separated by commas. Accept the line and leave it as it is, but do not add
++  it yet. With anything else in it, it is ordinary text. An ID that is not in the file may have been
++  archived. It does not replace `Waiting on`, which stays the question that blocks an item.
++- **Two checklists are reserved.** `- Acceptance criteria:` and `- Definition of Done:`, each with
++  nothing after the colon and its lines right below it, indented two spaces: `  - [ ] npm test passes`,
++  or `- [x]` when checked. Accept them and leave them as they are, but do not add them yet. An item
++  with at least one acceptance criterion has criteria and may be `Ready` without a `Done when`; a
++  Definition of Done alone is not enough. When closing such an item, verify those lines too.
+ - **A section is the status.** Moving an item means moving its block. Order inside `Doing`,
+   `Ready` and `Open` is priority order, top first.
+ - **Priority** is `P1` (now), `P2` (next), `P3` (when there is room).
+@@ -129,7 +142,9 @@
+ - **Keep it small.** `Done` and `Dropped` keep the last 30 days. Older entries move to
+   `backlog/archive-YYYY.md`, appended, never deleted.
+ - **Released** is added by the `release` skill when the item ships in a version.
+-- English, terse, one line per field. Titles start with a verb.
++- English, terse, one line per field. Titles start with a verb. A line break inside a value becomes a
++  space; only `Notes` may continue, on further lines indented two spaces right below it, so that no
++  line of a value can start a section, an item or a field.
+ 
+ ## Mode: add
+ 

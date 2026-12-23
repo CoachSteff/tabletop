@@ -1,0 +1,22 @@
+{
+  "rules": [
+    "id: normalizeTaskId, src/utils/task-id.ts:22 and src/utils/prefix-config.ts:93: a number alone gets the default prefix, not the configured one",
+    "title: | keeps line breaks and ends with one (YAML)",
+    "status: \"\" when missing (src/markdown/parser.ts:138)",
+    "acceptanceCriteria: markers that do not pair up give an empty list (src/markdown/structured-sections.ts:416-449, :1196)"
+  ],
+  "task": {
+    "id": "TASK-41",
+    "title": "Two lines,\nkept apart\n",
+    "status": "",
+    "dependencies": [],
+    "acceptanceCriteria": [],
+    "definitionOfDone": [
+      {
+        "index": 1,
+        "text": "Still read",
+        "checked": true
+      }
+    ]
+  }
+}

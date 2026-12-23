@@ -1,0 +1,47 @@
+{
+  "rules": [
+    "id: normalizeTaskId, src/utils/task-id.ts:22 and src/utils/prefix-config.ts:93; zeros stay",
+    "title: a # after a space starts a comment (YAML)",
+    "dependencies: mapped with String, case and zeros as written (src/markdown/parser.ts:150)",
+    "checklists: only [ ] and [x] after \"- \" count (src/markdown/structured-sections.ts:730); index is the position (src/markdown/structured-sections.ts:1494-1497, :1553-1556)"
+  ],
+  "task": {
+    "id": "BACK-001",
+    "title": "Zero-padded",
+    "status": "Building",
+    "dependencies": [
+      "back-002",
+      "BACK-5.1",
+      "BACK-040"
+    ],
+    "acceptanceCriteria": [
+      {
+        "index": 1,
+        "text": "Numbered and checked",
+        "checked": true
+      },
+      {
+        "index": 2,
+        "text": "Without a number",
+        "checked": false
+      },
+      {
+        "index": 3,
+        "text": "A number out of order",
+        "checked": true
+      }
+    ],
+    "definitionOfDone": [
+      {
+        "index": 1,
+        "text": "Tests pass",
+        "checked": true
+      },
+      {
+        "index": 2,
+        "text": "Docs updated",
+        "checked": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "rules": [
+    "id: normalizeTaskId, src/utils/task-id.ts:22 and src/utils/prefix-config.ts:93: upper case",
+    "title: escapes in double quotes (YAML)",
+    "status: as stored, \"building\" is not changed to \"Building\" (src/markdown/parser.ts:138; json-output.ts:205)",
+    "assignee: @ is quoted before parsing (src/markdown/frontmatter.ts:250-295)",
+    "acceptanceCriteria: older form without markers, heading in any case, up to the next ## heading (src/markdown/structured-sections.ts:729-731, :779-825); there #1 is text",
+    "definitionOfDone: [] without a section"
+  ],
+  "task": {
+    "id": "BACK-5.1",
+    "title": "Say \"hello\": a é and a \\",
+    "status": "building",
+    "dependencies": [
+      "BACK-001",
+      "back-5"
+    ],
+    "acceptanceCriteria": [
+      {
+        "index": 1,
+        "text": "#1 The number stays part of the text",
+        "checked": true
+      },
+      {
+        "index": 2,
+        "text": "Second",
+        "checked": false
+      },
+      {
+        "index": 3,
+        "text": "Third",
+        "checked": false
+      }
+    ],
+    "definitionOfDone": []
+  }
+}

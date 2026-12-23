@@ -1,0 +1,183 @@
+# Tabletop — spec
+
+A native macOS and iOS app that reads and edits the `BACKLOG.md` of Steff's GitHub repositories,
+following the format and rules of the global `backlog` skill
+(`~/.agents/skills/backlog/SKILL.md`). Decided in the interview of
+2026-12-06.
+
+## Platform
+
+- One SwiftUI multiplatform Xcode project, targets macOS and iOS. Xcode 27.2 on this Mac.
+- Distribution: the paid CS Workx (BE) team (since 2026-12-21, B-039). Mac: a notarised
+  Developer ID download and the Mac App Store. iPhone and iPad: TestFlight and the App Store;
+  a cable install with `scripts/install-iphone.sh` lasts a year.
+
+## Connection
+
+- GitHub only, on both platforms. No local folders.
+- Auth: a classic personal access token with the `repo` scope, so one token reaches every repo
+  of CoachSteff and of the organisations Steff belongs to (a fine-grained token is limited to
+  one owner). Pasted once in Settings and stored in the Keychain. Never logged or shown again.
+- Following repos has one place, the sidebar (B-066): its + opens "Add repos", every repo of every connected
+  service with a Follow button, and its search also offers repos not followed yet. Settings only links to that sheet.
+- Settings sync through GitHub, not iCloud (decided while on a free account; still fine). The followed-repos list lives in
+  `.tabletop/settings.json` in one private "settings repo" that Steff picks once per device
+  (default: a repo named `tabletop-settings`). The app reads it at launch and writes it when the list
+  changes, with the same sha check as the backlog. The token stays per device.
+  The settings repo must be private: before each write the app asks the service, and writes nothing
+  when the repo is public (on GitLab also "internal") or the service does not say.
+
+## Reading and writing
+
+- Read `BACKLOG.md` from the repo root via the GitHub Contents API, keeping its blob `sha`.
+- No backlog in a repo: show that plainly with a "Create backlog" button, which writes an empty
+  file in the skill's format (frontmatter `title`, `project`, `next_id: 1`, `last_groomed`, and
+  the six sections).
+- Applied edits save by themselves, 10 seconds after the last one, so a run of quick edits
+  becomes one commit; leaving the app (iOS to the background, Mac app losing focus) saves at
+  once. A save writes one commit with a message that cites the IDs touched, e.g.
+  `backlog: B-007 to Ready, add B-012`.
+- Conflict: the write sends the `sha` it started from. If GitHub has a newer version, the app
+  fetches it and reapplies Steff's changes per item. When both sides changed the same item, it
+  asks which version wins.
+- The parser must round-trip: anything it does not understand (extra lines, unknown fields,
+  `Sprint:` lines) is written back byte for byte.
+- A single-line field keeps one line: line breaks typed or pasted into it become spaces. Notes may
+  continue on lines indented two spaces under `- Notes:`.
+- A repo that keeps its tasks in MrLesk's Backlog.md format opens as a read-only board. It can
+  be searched by ID and title among the tasks already loaded; it says how many of how many that
+  is, and searching never loads anything.
+
+## Format version
+
+- The frontmatter of `BACKLOG.md` may carry `format_version`, a whole number (B-120). The version
+  this app knows is **1**.
+- No key: a file from before versions. It reads and saves exactly as it always did, and no ordinary
+  edit adds the key or changes it.
+- Any other value (2 and up, 0, empty, text, or two keys that contradict each other) is a version
+  the app does not know. The file is then read-only: the app shows its text and says to update
+  Tabletop, and every edit and every write is refused. If a file turns out to have such a version
+  when edits are being saved, nothing is written and the edits stay in the app until it closes.
+- `"1"` in quotes counts as 1. Only a key at the top level of the frontmatter counts.
+- Reading version 1 is always on. Writing it sits behind one switch,
+  `BacklogFormat.writesNewFormat`. Off, a new file gets no key and the upgrade below is refused in
+  TabletopKit itself, not only hidden in the app.
+- The switch is off in every real build. It is on only in a Debug run with the launch argument
+  `-demo` itself, which writes to no real repository. The other demo arguments do not turn it on:
+  `-demoSetup` can reach real repositories with a real token. Why off: for now the new format is
+  designed and tested only, and nothing new may reach a real repository (Steff, 2026-12-22). The
+  backlog skill, which edits the same files, does not describe the key yet either.
+- A file without the key gets it in one way only: an explicit upgrade edit (`upgradeFormat`), which
+  adds `format_version: 1` and changes nothing else. It comes before the first edit that needs
+  version 1, in the same save. On a file that already has version 1 it does nothing. With the
+  switch on, a newly created file gets the key straight away.
+
+## Dependencies
+
+- An item can name the items it depends on, in one line of IDs separated by commas (B-122), part of
+  format version 1:
+
+  ```
+  ### B-012 Keep the search field visible while scrolling  `P2`
+  - Done when: the search field stays at the top of a long list.
+  - Depends on: B-006, B-004
+  ```
+
+- An ID is `B-` with digits, and stands for the item with exactly that ID. Spaces around it do not
+  matter, and an ID written twice counts once. The order is kept.
+- Anything else is ordinary text: `Depends on: the new server`, or `B-005 and the new server`. It is
+  shown under Record like any other field, has no links and is never rewritten. An item's first line
+  that is purely IDs is its list; a second one is text too. `Waiting on` is unrelated and unchanged.
+- The app shows the list in the item sheet, also for closed items and in files without a
+  `format_version`. An ID opens its item on top of the sheet, so nothing typed there is lost. An ID
+  that is in none of the six sections is marked "Not in this backlog" and is no link: it may have
+  been archived, and the app does not read the archive.
+- The list only informs. It does not block an item, change the order or reach into other repos.
+- Writing the line sits behind the switch above, `BacklogFormat.writesNewFormat`, so no real build
+  writes it or shows a control for it. TabletopKit refuses it with the switch off, whichever edit
+  asks for it. One edit writes the line, `setDependencies`; the general `setField` never does.
+- With the switch on: the edit replaces the whole list, and an empty list removes the line. An item
+  cannot depend on itself, nor on an ID that is not in the file, except one that was on its line
+  already. Closed items and items locked by a sprint refuse, as for every edit. A file without
+  `format_version` gets the upgrade in the same save, before the line.
+- When a merge gives an item added in the app a new ID, the lists set in the same session follow it.
+  When an item that was named left the file meanwhile, that edit is left out and reported.
+
+## Checklists
+
+- An item can hold two checklists, each optional, part of format version 1 (B-121):
+
+  ```
+  ### B-005 Fix the delete crash on an empty list  `P1`
+  - Added: 2026-11-20 · source: Steff
+  - Acceptance criteria:
+    - [x] deleting from an empty list shows the empty state
+    - [ ] `npm test` passes
+  - Definition of Done:
+    - [ ] both builds pass
+  ```
+
+- Acceptance criteria answer "is it what was asked", Definition of Done "is it finished properly".
+- The header starts at the beginning of its line and has nothing after the colon. The lines below it are
+  indented, by two spaces when the app writes them. Each is one criterion on one line: `- [ ]` is not
+  checked, `- [x]` or `- [X]` is, and some text has to follow. The list ends at the first line that is not
+  indented; a blank line does not end it.
+- Any other line in a list, such as `- [-]`, an empty box or a wrapped second line, is left where it is and
+  not shown.
+- A header with text after the colon, or without a single line as above, is ordinary text: it shows under
+  Record as before. So is a second header of the same name; the first one with a list counts. A checklist
+  line under another header, or under none, is ordinary text too.
+- `Done when` stays valid, alone or beside the lists. Nothing turns one into the other.
+- An item with at least one acceptance criterion has criteria, ticked or not. It may be Ready or Doing
+  without a `Done when`, also with the switch below off. A Definition of Done alone is not enough. On a
+  Ready or Doing item the last of the two, `Done when` or the last acceptance criterion, cannot be emptied.
+- The app shows both lists in the item sheet, also for closed items and in files without a
+  `format_version`, and next to the evidence when an item is closed. A row without a `Done when` says how
+  many acceptance criteria are checked. Closing an item with lines not ticked is allowed.
+- Writing the lists sits behind the switch above, `BacklogFormat.writesNewFormat`, so no real build writes
+  them or shows a control for them. TabletopKit refuses it with the switch off, whichever edit asks for it.
+  One edit writes them, `editChecklist`; the general `setField` never does.
+- With the switch on: an edit ticks, unticks, adds, changes or removes one line and leaves every other line
+  as it is written. A new line goes at the end of its list; a new list goes below the item's other lines. A
+  line break in the text becomes a space, and a line cannot be empty. The header goes with the last line,
+  unless other text is left below it. Closed items and items locked by a sprint refuse, as for every edit.
+  A file without `format_version` gets the upgrade in the same save, except when a line is only removed.
+- In the item sheet the lists belong to the form: Apply or a status action saves them, Cancel does not.
+- An edit finds its line by its text, so in a merge it goes together with someone else's change to another
+  line. When the line is gone, or there are now more or fewer lines with that text, the edit is left out and
+  reported; the app does not guess.
+
+## Rules the app enforces
+
+- IDs come from `next_id`, which the app increments. An ID is never reused or edited.
+- A section is the status. Moving an item moves its block.
+- An item can enter Ready only with a real `Done when` or an acceptance criterion; without either it
+  stays in Open.
+- An item can enter Done only with a `Done:` date and an evidence line.
+- Delete means Dropped, with date and a required reason. Nothing is ever erased.
+- Priority P1, P2, P3. The app warns when there are more than three P1 items.
+- Open and Blocked items carry a `Checked:` date; the app offers to stamp it.
+- `Sprint:` lines are shown as a badge on the item and never edited.
+- Out of scope for v1: archiving Done and Dropped older than 30 days. That stays the groom's job.
+
+## UI
+
+- Sidebar (Mac) or root list (iPhone): followed repos, with a dot for "has backlog" and the
+  count in Doing and Ready.
+- Backlog view: a list per section. Doing, Ready, Open and Blocked expanded; Done and Dropped
+  collapsed. Drag to reorder within a section (that is the priority order) or onto
+  another section; a drop that a rule needs more for first asks for it (Waiting on, evidence,
+  reason) or is refused with the rule's message. Moving also goes through the item's menu or a
+  swipe. On iOS the item menu lives in the item detail, since a long press starts the drag.
+- Item detail: title, priority, Done when, both checklists, Notes, Waiting on, Depends on (links), dates,
+  read-only sprint badge.
+- Add item: title, priority, optional Done when. Lands in Open, or Ready if Done when is filled.
+  Its `source:` is `<name> (Tabletop)`.
+- Waiting on me: the Blocked items whose `Waiting on:` starts with the name under "Your name" in
+  Settings (whole word, case ignored). The count badge, the answer field, the needs-you notification
+  and Autopilot's "Needs you" follow the same name; an empty name matches nothing, and the list then
+  points to Settings. With no saved name, the Mac starts from the first word of the account's full
+  name. iPhone and iPad give no account name: an install that already follows a repo or holds a token
+  starts from "Steff" (the only user before the setting), a fresh one starts empty (B-146). Demo and
+  sample backlogs always use "Steff".
+- No Save button: a status shows unsaved (with a count), saving, saved, or not saved with Retry.

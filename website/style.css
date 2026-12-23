@@ -1,0 +1,318 @@
+/* Tabletop website. One stylesheet, no framework, mirroring the Dayshade and Agentshade sites.
+   Colours live in variables at the top; the dark mode block only swaps those values. */
+
+:root {
+  --bg: #f4f9f8;
+  --surface: #ffffff;
+  --text: #13211f;
+  --muted: #4d615e;
+  --line: #dbe7e4;
+  --accent: #0fa3a8;        /* the icon's teal */
+  --accent-text: #0a6e8c;   /* the icon's deep teal, readable as text on a light background */
+  --button: #0a6e8c;        /* the primary button, white text on it in light and dark */
+  /* Screenshot cast shadow, the same values as coachsteff.live's `figure img` (--shadow there) */
+  --shot-shadow: 0 10px 30px rgba(3, 3, 20, 0.08), 0 2px 6px rgba(3, 3, 20, 0.05);
+  --radius: 18px;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0c1514;
+    --surface: #15211f;
+    --text: #ebf5f2;
+    --muted: #9db3ae;
+    --line: #263634;
+    --accent-text: #74d3cf;
+    --shot-shadow: 0 14px 34px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--accent-text); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* A clear focus ring for keyboard users */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin: 0 0 0.4em; }
+h3 { font-size: 1.1rem; margin: 0 0 0.3em; }
+
+code { font-family: var(--mono); font-size: 0.9em; }
+
+.wrap { max-width: 1100px; margin-left: auto; margin-right: auto; padding: 0 24px; }
+.narrow > * { max-width: 720px; }
+
+main > section { margin-top: 120px; }
+
+.section-lead { color: var(--muted); max-width: 680px; margin: 0 0 40px; }
+
+.skip-link { position: absolute; left: -999px; top: 12px; background: var(--surface); padding: 8px 16px; z-index: 10; }
+.skip-link:focus { left: 12px; }
+
+/* ---------- Hero ---------- */
+
+/* The slow gradient behind the hero: soft glows in the icon's teal, green and lime. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 0;
+  background:
+    radial-gradient(40% 50% at 15% 20%, rgba(10, 110, 140, 0.24), transparent 70%),
+    radial-gradient(45% 55% at 85% 15%, rgba(15, 163, 168, 0.28), transparent 70%),
+    radial-gradient(50% 50% at 70% 75%, rgba(143, 214, 90, 0.26), transparent 70%),
+    radial-gradient(50% 60% at 25% 85%, rgba(47, 191, 113, 0.22), transparent 70%),
+    var(--bg);
+  background-size: 160% 160%;
+  animation: drift 30s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero { animation: none; }
+}
+
+.hero-inner { text-align: center; }
+
+.app-icon { margin: 0 auto 16px; width: 128px; filter: drop-shadow(0 12px 24px rgba(5, 59, 58, 0.25)); }
+
+h1 { font-size: clamp(2.8rem, 8vw, 4.5rem); margin: 0; letter-spacing: -0.035em; }
+
+.tagline { font-size: clamp(1.3rem, 3vw, 1.7rem); font-weight: 600; margin: 4px 0 16px; }
+
+.lead { color: var(--muted); max-width: 600px; margin: 0 auto 32px; }
+
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 0 0 64px; }
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.button.primary { background: var(--button); border-color: transparent; color: #fff; }
+.button:hover { transform: translateY(-1px); }
+.soon-note { color: var(--muted); font-size: 0.95rem; margin: 0; }
+.hero-buttons { margin-bottom: 10px; }
+.hero-soon { margin-bottom: 28px; }
+
+/* ---------- Screens ---------- */
+
+figure { margin: 0; }
+main > .screens { margin-top: 72px; }
+
+/* The Mac pictures have transparent window corners, so their shadow follows the window */
+.shot img { width: 100%; filter: drop-shadow(0 10px 22px rgba(3, 3, 20, 0.16)) drop-shadow(0 1px 2px rgba(3, 3, 20, 0.12)); }
+.shot + .shot, .devices { margin-top: 48px; }
+
+/* iPhone, iPhone and iPad side by side at one height: each column is as wide as its picture's own
+   proportions ask for (--w over --h, set in the HTML). On a phone the iPad takes a row of its own. */
+.devices { display: flex; flex-wrap: wrap; gap: 32px 24px; }
+.devices figure { flex: var(--w) 1 0; min-width: 0; }
+/* Rounded in proportion to the picture, as the devices are */
+.phone img { border-radius: 15.4% / 7.1%; }
+.wide img { border-radius: 2.2% / 2.93%; }
+.devices img { width: 100%; box-shadow: var(--shot-shadow); border: 1px solid var(--line); }
+@media (max-width: 700px) {
+  .devices { gap: 28px 16px; }
+  .devices .wide { flex-basis: 100%; order: 1; }
+}
+
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 12px; }
+figcaption strong { color: var(--text); }
+
+/* ---------- Features ---------- */
+
+.features {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+.features li {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.features p { margin: 0; color: var(--muted); font-size: 1rem; }
+.features svg {
+  width: 36px; height: 36px; margin-bottom: 14px;
+  fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.features svg .fill { fill: var(--accent); stroke: none; }
+
+/* ---------- Make it yours ---------- */
+
+.settings h3 { margin-top: 0; }
+.choices { margin: 0; }
+.choices dt { font-weight: 600; }
+.choices dd { margin: 0 0 20px; color: var(--muted); }
+.keys { width: 100%; border-collapse: collapse; }
+.keys th { text-align: left; font-weight: 400; padding: 9px 0; }
+.keys td { text-align: right; padding: 9px 0; white-space: nowrap; }
+.keys tr + tr > * { border-top: 1px solid var(--line); }
+.keys-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.keys-card .note { margin: 16px 0 0; }
+.settings { display: grid; gap: 32px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 768px) { .settings { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Install ---------- */
+
+.install { display: grid; gap: 40px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .install { grid-template-columns: 1fr 1.6fr; } }
+.install > div { min-width: 0; }  /* lets the code blocks scroll instead of pushing the page wider */
+
+.checklist { padding-left: 1.2em; margin: 0; }
+.checklist li { margin-bottom: 8px; }
+.install h4 { margin: 0 0 12px; font-size: 1.15rem; }
+.install * + h4 { margin-top: 32px; }
+
+/* The sample BACKLOG.md in the questions */
+.code { background: #13211f; color: #ebf5f2; border-radius: 12px; margin: 16px 0 20px; }
+.code pre { margin: 0; padding: 18px 20px; font-size: 0.9rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.note { color: var(--muted); font-size: 1rem; }
+.steps { padding-left: 1.3em; margin: 0; }
+.steps li { margin-bottom: 14px; }
+.steps li::marker { color: var(--accent-text); font-weight: 700; }
+.part-rule { border: 0; border-top: 1px solid var(--line); margin: 40px 0; }
+.platform { margin-top: 40px; }
+.platform + .platform { margin-top: 56px; padding-top: 40px; border-top: 2px solid var(--line); }
+.platform-title { font-size: 1.5rem; margin: 0 0 4px; }
+.platform-req { color: var(--muted); font-size: 1rem; margin: 0 0 32px; }
+
+/* ---------- FAQ and How it was built ---------- */
+
+#install, #get, #screens, #faq, #how-it-was-built { scroll-margin-top: 96px; }   /* clear the sticky brand bar */
+#faq h3, #how-it-was-built h3 { margin-top: 32px; }
+
+/* ---------- Made by ---------- */
+
+.maker {
+  display: grid; gap: 32px; align-items: center;
+  grid-template-columns: 1fr;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+}
+@media (min-width: 768px) { .maker { grid-template-columns: 280px 1fr; padding: 40px; } }
+.maker h2 { font-size: 1.6rem; }
+.maker p { margin: 0 0 12px; }
+.maker-logo img { width: 100%; max-width: 280px; }
+
+/* ---------- Footer ---------- */
+
+.footer {
+  margin-top: 100px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
+}
+.footer p { margin: 0; }
+.footer a { white-space: nowrap; }
+/* Designed by CoachSteff: the fixed signature, quiet, in ink and never the accent */
+.designed-by {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 0.85rem; color: var(--muted); text-decoration: none;
+  transition: color 0.15s ease;
+}
+.designed-by:hover { color: var(--text); }
+.designed-by svg { width: 16px; height: 16px; flex-shrink: 0; }
+.footer .designed-by { flex-basis: 100%; }
+
+/* ---------- Tip ---------- */
+
+.tip { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; color: var(--muted); font-size: 1rem; }
+.tip strong { color: var(--text); }
+kbd { font-family: var(--mono); font-size: 0.85em; padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--text); }
+
+/* ---------- CoachSteff.live brand bar, matching the main site's header ---------- */
+
+.brandbar {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brandbar-inner { display: flex; align-items: center; gap: 16px; min-height: 72px; }
+.brand { display: block; flex: none; }
+.brand img { height: 50px; width: auto; }
+/* Feedback buttons on the right of the bar */
+.feedback-nav { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.feedback-nav .button { padding: 6px 16px; font-size: 0.85rem; white-space: nowrap; }
+@media (max-width: 420px) {
+  .brand img { height: 40px; }
+  .brandbar-inner { gap: 12px; }
+  .feedback-nav { gap: 6px; }
+  .feedback-nav .button { padding: 5px 11px; font-size: 0.75rem; }
+}
+.hero { padding-top: 64px; }
+
+/* Project facts under the hero buttons: what it runs on, what it is made with, what it costs.
+   Quiet on purpose, a footnote of proof rather than a call to action: outlined, muted, no colour of their own. */
+.pills {
+  list-style: none;
+  max-width: 900px;
+  margin: 0 auto 64px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.pills li { display: flex; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 55%, transparent);
+  font-size: 12.5px;
+  line-height: 1;
+  color: var(--muted);
+  text-decoration: none;
+}
+.pill-label { display: inline-flex; align-items: center; gap: 5px; }
+.pill-value { color: var(--text); font-weight: 500; }
+.pill-label::after { content: "·"; margin-left: 1px; opacity: 0.6; }
+.pill svg { width: 12px; height: 12px; fill: currentColor; }
+
+/* ---------- Text pages (privacy.html, support.html) ---------- */
+
+.page { padding-top: 48px; }
+.home { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; color: var(--text); font-weight: 600; text-decoration: none; }
+.home:hover { text-decoration: underline; }
+.home img { width: 40px; height: 40px; }
+.page h1 { font-size: clamp(2.2rem, 6vw, 3rem); margin: 0 0 8px; letter-spacing: -0.03em; }
+.page h2 { font-size: 1.35rem; margin: 40px 0 8px; scroll-margin-top: 96px; }
+.page p { margin: 0 0 12px; }

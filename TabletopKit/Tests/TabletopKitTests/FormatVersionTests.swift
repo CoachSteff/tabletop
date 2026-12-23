@@ -1,0 +1,205 @@
+import Foundation
+import Testing
+@testable import TabletopKit
+
+/// `format_version` in the frontmatter: read, respected, and written only with the switch on (B-120).
+@Suite struct FormatVersionTests {
+    static let on = BacklogFormat(writesNewFormat: true)
+    static let day = "2026-12-22"
+    static let repo = RepoRef(owner: "steff", name: "demo")
+
+    static func file(_ versionLines: [String]) -> String {
+        (["---", "title: Backlog — demo", "next_id: 4"] + versionLines + ["last_groomed: 2026-12-01", "---", ""]).joined(separator: "\n") + """
+
+        ## Doing
+
+        ## Ready
+
+        ### B-001 First  `P2`
+        - Done when: it works
+
+        ## Open
+
+        ### B-002 Second  `P3`
+        - Checked: 2026-12-01
+
+        ## Blocked
+
+        ### B-003 Third  `P3`
+        - Done when: it is answered
+        - Waiting on: Steff, which one?
+
+        ## Done
+
+        ## Dropped
+
+        """
+    }
+
+    static let known = [["format_version: 1"], ["format_version: \"1\""], ["format_version: '1'  # quoted"], ["\"format_version\": 1"],
+                        ["format_version: 1", "format_version: 1"]]
+    static let unknown = [["format_version: 2"], ["format_version: 10"], ["format_version: 0"], ["format_version:"], ["format_version: \"\""],
+                          ["format_version: next"], ["format_version: 1.1"], ["format_version: -1"], ["format_version: 1", "format_version: 2"],
+                          ["format_version: 2", "format_version: 1"], ["format_version : 2"], ["\"format_version\": 2"],
+                          ["format_version:", "  - 1"], ["format_version: 2 # 1"]]
+
+    /// One of every edit, all of them fine on a file with version 1.
+    static let everyOp: [BacklogOp] = [
+        .add(id: "B-004", title: "New", priority: .p2, doneWhen: nil, notes: nil, source: "app", date: day),
+        .editTitle(id: "B-001", title: "Renamed"), .setPriority(id: "B-001", priority: .p1),
+        .setField(id: "B-001", key: "Notes", value: "x"), .setField(id: "B-001", key: "Sprint", value: "x"),
+        .move(id: "B-001", to: .doing, index: nil, date: day), .reorder(id: "B-001", index: 0),
+        .markDone(id: "B-001", evidence: "seen", commit: nil, date: day), .drop(id: "B-001", reason: "no", date: day),
+        .stampChecked(id: "B-002", date: day), .setDependencies(id: "B-001", ids: ["B-002"]),
+        .editChecklist(id: "B-001", list: .acceptance, change: .add(ChecklistLine("New"))), .answer(id: "B-003", text: "that one", date: day),
+        .createFile(project: "demo", date: day), .setAutopilot([AutopilotChange(field: .mode, value: .string("auto"))]), .upgradeFormat,
+    ]
+
+    // MARK: Reading and ordinary edits
+
+    @Test(arguments: [[]] + known)
+    func aKnownOrMissingVersionReadsAndKeepsItsLines(_ lines: [String]) throws {
+        let text = Self.file(lines)
+        guard case .readable(let doc) = NativeBacklog(RemoteFile(text: text, revision: "r")) else { Issue.record("not readable"); return }
+        #expect(doc.formatVersion == (lines.isEmpty ? .none : .known) && doc.text == text)
+        for format in [BacklogFormat(), Self.on] {
+            for op in Self.everyOp where op != .createFile(project: "demo", date: Self.day) && op != .upgradeFormat && !op.needsFormatVersion {
+                let after = try doc.applying(op, format: format)
+                #expect(after.frontmatter?.filter { $0.contains("format_version") } == lines, "\(op)")
+            }
+            let edited = try doc.applying(.setPriority(id: "B-001", priority: .p1), format: format)
+            #expect(edited.text == text.replacingOccurrences(of: "First  `P2`", with: "First  `P1`"))
+        }
+    }
+
+    @Test func theKeyCountsOnlyAtTheTopOfTheFrontmatter() {
+        #expect(BacklogDocument(parsing: "---\nautopilot:\n  format_version: 2\nmy_format_version: 2\n# format_version: 2\n---\nformat_version: 2\n").formatVersion == .none)
+        #expect(BacklogDocument(parsing: "").formatVersion == .none)
+        #expect(BacklogDocument(parsing: "---\r\nformat_version: 2\r\n---\r\n").formatVersion == .unknown)
+    }
+
+    // MARK: Writing
+
+    @Test func theSwitchIsOffUnlessAsked() {
+        #expect(!BacklogFormat().writesNewFormat)
+        #expect(!EditSession(base: BacklogDocument(parsing: ""), sha: nil).format.writesNewFormat)
+    }
+
+    static func newFile(_ version: String) -> String {
+        "---\ntitle: Backlog — demo\nproject: demo\nnext_id: 1\nlast_groomed: 2026-12-22\n\(version)---\n\n"
+            + "## Doing\n\n## Ready\n\n## Open\n\n## Blocked\n\n## Done\n\n## Dropped\n"
+    }
+
+    static func keptText(_ version: String) -> String {
+        "---\ntitle: Backlog — demo\nproject: demo\nnext_id: 1\nlast_groomed: 2026-12-22\n\(version)---\n\n"
+            + "Notes about B-002.\n\n## Doing\n\n## Ready\n\n## Open\n\n## Blocked\n\n## Done\n\n## Dropped\n"
+    }
+
+    @Test func aNewFileGetsTheVersionOnlyWithTheSwitchOn() throws {
+        for (format, version) in [(BacklogFormat(), ""), (Self.on, "format_version: 1\n")] {
+            var session = EditSession(base: BacklogDocument(parsing: ""), sha: nil, format: format)
+            try session.perform(.createFile(project: "demo", date: Self.day))
+            #expect(session.current.text == Self.newFile(version))
+            let kept = try UnreadableBacklog(text: "Notes about B-002.\n", revision: "r").keepingText(project: "demo", date: Self.day, format: format)
+            #expect(kept.text == Self.keptText(version))
+        }
+        // Without naming a format at all, as every caller did before.
+        #expect(try BacklogDocument(parsing: "").applying(.createFile(project: "demo", date: Self.day)).text == Self.newFile(""))
+        #expect(try UnreadableBacklog(text: "Notes about B-002.\n", revision: "r").keepingText(project: "demo", date: Self.day).text == Self.keptText(""))
+    }
+
+    @Test func upgradingAddsTheKeyOnlyWithTheSwitchOn() throws {
+        let text = Self.file([]), doc = BacklogDocument(parsing: text)
+        #expect(throws: BacklogRuleError.newFormatOff) { try doc.applying(.upgradeFormat) }
+        #expect(throws: BacklogRuleError.newFormatOff) { try BacklogDocument(parsing: Self.file(["format_version: 1"])).applying(.upgradeFormat) }
+        var off = EditSession(base: doc, sha: "a")
+        #expect(throws: BacklogRuleError.newFormatOff) { try off.perform([.setPriority(id: "B-001", priority: .p1), .upgradeFormat]) }
+        #expect(off.current.text == text && !off.hasChanges)
+
+        let upgraded = text.replacingOccurrences(of: "last_groomed: 2026-12-01\n", with: "last_groomed: 2026-12-01\nformat_version: 1\n")
+        #expect(try doc.applying(.upgradeFormat, format: Self.on).text == upgraded)
+        #expect(try BacklogDocument(parsing: upgraded).applying(.upgradeFormat, format: Self.on).text == upgraded)
+        #expect(try BacklogDocument(parsing: "## Ready\n").applying(.upgradeFormat, format: Self.on).text == "---\nformat_version: 1\n---\n## Ready\n")
+    }
+
+    @Test func undoSaveAndRebaseKeepTheSwitch() throws {
+        var session = EditSession(base: BacklogDocument(parsing: Self.file([])), sha: "a", format: Self.on)
+        try session.perform([.upgradeFormat, .setPriority(id: "B-001", priority: .p1)])
+        #expect(session.commitMessage == "backlog: format version 1, B-001 P1")
+        session.undo()
+        #expect(session.current.formatVersion == .known && session.ops == [.upgradeFormat])
+        // Upgraded elsewhere meanwhile: the file keeps the one line it has.
+        #expect(session.rebase(onto: BacklogDocument(parsing: Self.file(["format_version: 1"])), sha: "b", keepTheirs: []).isEmpty)
+        #expect(session.current.text == Self.file(["format_version: 1"]))
+        session.saved(sha: "c", document: BacklogDocument(parsing: Self.file([])), count: 0)
+        #expect(session.current.formatVersion == .known && session.hasChanges)
+    }
+
+    // MARK: A version this app does not know
+
+    @Test(arguments: unknown)
+    func anUnknownVersionIsReadOnly(_ lines: [String]) async throws {
+        let text = Self.file(lines), doc = BacklogDocument(parsing: text)
+        #expect(doc.formatVersion == .unknown && doc.text == text)
+        for format in [BacklogFormat(), Self.on] {
+            for op in Self.everyOp { #expect(throws: BacklogRuleError.newerFormat, "\(op)") { try doc.applying(op, format: format) } }
+        }
+
+        let provider = MemoryProvider(files: ["BACKLOG.md": text])
+        let opened = MemoryProvider.Log()
+        let loaded = try await BacklogLoader(provider).load(Self.repo) { _, _ in opened.add("opened") }
+        guard case .unreadable(let backlog, nil) = loaded else { Issue.record("\(loaded)"); return }
+        #expect(backlog.reason == .newerFormat && backlog.text == text && opened.all.isEmpty)
+        #expect(throws: BacklogRuleError.newerFormat) { try backlog.keepingText(project: "demo", date: Self.day, format: Self.on) }
+        #expect(provider.log.writes.isEmpty)
+    }
+
+    @Test func aFileWithoutStructureKeepsItsOwnReason() {
+        #expect(UnreadableBacklog(text: "Just notes.\nformat_version: 2\n", revision: "r").reason == .noStructure)
+    }
+
+    @Test func everyOpIsListed() throws {
+        let doc = BacklogDocument(parsing: Self.file(["format_version: 1"]))
+        for op in Self.everyOp where op != .createFile(project: "demo", date: Self.day) {
+            #expect(throws: Never.self, "\(op)") { try doc.applying(op, format: Self.on) }
+        }
+        // A new case does not compile here until it is counted, and then has to join `everyOp`.
+        let names = Set(Self.everyOp.map { op in
+            switch op {
+            case .add: 0
+            case .editTitle: 1
+            case .setPriority: 2
+            case .setField: 3
+            case .move: 4
+            case .reorder: 5
+            case .markDone: 6
+            case .drop: 7
+            case .stampChecked: 8
+            case .answer: 9
+            case .createFile: 10
+            case .setAutopilot: 11
+            case .upgradeFormat: 12
+            case .setDependencies: 13
+            case .editChecklist: 14
+            }
+        })
+        #expect(names.count == 15)
+    }
+
+    // MARK: Real files
+
+    @Test func everyFixtureAndOurOwnBacklogRoundTrip() throws {
+        let tests = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+        let fixtures = try FileManager.default.contentsOfDirectory(at: tests.appendingPathComponent("Fixtures"), includingPropertiesForKeys: nil)
+            .filter { $0.pathExtension == "md" }
+        let own = tests.deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("BACKLOG.md")
+        #expect(fixtures.count >= 4)
+        for url in fixtures + [own] {
+            let data = try Data(contentsOf: url)
+            guard case .readable(let doc) = NativeBacklog(RemoteFile(text: String(decoding: data, as: UTF8.self), revision: "r")) else {
+                Issue.record("\(url.lastPathComponent) is not readable"); continue
+            }
+            #expect(doc.formatVersion == .none && Data(doc.text.utf8) == data, "\(url.lastPathComponent)")
+        }
+    }
+}
