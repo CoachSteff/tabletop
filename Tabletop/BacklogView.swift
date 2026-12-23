@@ -465,6 +465,8 @@ struct BacklogList: View {
                         .foregroundStyle(.red)
                     if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
                 }
+                // Alone, without Retry, the iOS bar gives the button its own colour instead of the label's red.
+                .tint(session.fileIsGone ? .red : nil)
                 .help(shortSaveStatus ? "\(locale.text("Not saved")): \(error(locale))" : error(locale))
                 // Without a file there is nothing to save to: the note above the board has the ways on.
                 if !session.fileIsGone {
