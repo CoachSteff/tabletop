@@ -137,7 +137,7 @@ public enum BacklogRuleError: Error, Equatable, LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case .noSuchItem(let id): return "\(id) is not in the backlog."
-        case .needsDoneWhen(let id): return "\(id) needs a 'Done when' before it can be Ready or Doing."
+        case .needsDoneWhen(let id): return "\(id) needs a 'Done when' or an acceptance criterion before it can be Ready or Doing."
         case .needsWaitingOn(let id): return "\(id) needs a 'Waiting on' question before it can be Blocked."
         case .needsEvidence(let id): return "\(id) can only be closed with evidence."
         case .needsReason(let id): return "Dropping \(id) needs a reason."

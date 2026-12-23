@@ -72,6 +72,120 @@ import Testing
         #expect(await files.listings == 1)
     }
 
+    // MARK: Reading on to an unfinished task (B-132)
+
+    /// A board where only the tasks named are unfinished.
+    static func finished(_ count: Int, except open: Set<Int> = []) -> Files {
+        Files(Dictionary(uniqueKeysWithValues: (1...count).map { (path($0), text($0, open.contains($0) ? "To Do" : "Done")) }).merging(["backlog/config.yml": "project_name: X\n"]) { a, _ in a })
+    }
+    var unfinished: [String] { store.sections.filter { !$0.isFinished }.flatMap { $0.rows.map(\.task.id) } }
+
+    @Test func readsOnToTheStepWithAnUnfinishedTask() async {
+        // 300 files, the newest 200 finished: the third step holds the first unfinished task.
+        let files = Self.finished(296, except: [96, 40, 3])
+        await load(files)
+        #expect(unfinished == ["TASK-96", "TASK-40", "TASK-3"] && store.readCount == 296 && !store.hasUnread && !store.isLoading)
+        #expect(await files.most <= 6)
+        // It stops after the step that holds one, though the board goes on.
+        let more = UpstreamTaskStore(UpstreamBoard(directory: "backlog", configPath: "backlog/config.yml"))
+        let long = Self.finished(450, except: [240, 20])
+        await more.load(Self.repo, from: long, through: limit)
+        #expect(more.readCount == 300 && more.hasMore && more.hasUnread)
+        // Show more is one step again.
+        more.showMore()
+        await more.load(Self.repo, from: long, through: limit)
+        #expect(more.readCount == 400)
+    }
+
+    /// The sum in SPEC.md: the folder, and 100 files for every step up to the first unfinished task, at most 500.
+    @Test(arguments: [(40, 1, 40), (100, 0, 100), (294, 294, 100), (294, 195, 100), (294, 194, 200), (294, 1, 294), (294, 0, 294),
+                      (500, 0, 500), (800, 301, 500), (800, 300, 500), (800, 0, 500)])
+    func anOpeningAsksNoMoreThanTheSum(_ count: Int, _ open: Int, _ reads: Int) async {
+        let files = Self.finished(count, except: [open])
+        await load(files)
+        #expect(await files.reads.count == reads)
+        #expect(await files.listings == 1)
+        #expect(store.readCount == reads && store.hasUnread == (reads < count) && store.hasMore == (reads < count))
+        // Opening the board again asks for nothing.
+        await load(files)
+        #expect(await files.reads.count == reads)
+        // A reload reads the config, the folder and the same files.
+        store.reload()
+        await load(files)
+        #expect(await files.reads.count == 2 * reads + 1)
+        #expect(await files.listings == 2)
+    }
+
+    @Test func pastTheCapOnlyShowMoreReads() async {
+        let files = Self.finished(800, except: [5])
+        await load(files)
+        #expect(store.readCount == UpstreamTaskStore.readOnCap && unfinished.isEmpty && store.hasMore)
+        store.showMore()
+        await load(files)
+        #expect(store.readCount == 600)
+    }
+
+    @Test(arguments: [RepoError.rateLimited, .unauthorized, .noToken])
+    func aRefusalStopsReadingOn(_ error: RepoError) async {
+        let files = Self.finished(400, except: [1])
+        await files.refuse(error, (1...300).map(Self.path))
+        await load(files)
+        #expect(store.readCount == 100 && store.failure?.error as? RepoError == error && store.failure?.count == 100)
+        #expect(await files.reads.count <= 100 + 6)
+        // Try again goes on from there, to the end.
+        await files.refuse(nil, (1...300).map(Self.path))
+        store.retry()
+        await load(files)
+        #expect(store.readCount == 400 && unfinished == ["TASK-1"] && store.failure == nil)
+    }
+
+    @Test func aFileThatFailsDoesNotStopReadingOnButAWholeStepDoes() async {
+        let files = Self.finished(400, except: [1])
+        await files.refuse(.http(502, ""), [Self.path(350)] + (1...300).map(Self.path))
+        await load(files)
+        #expect(store.readCount == 99 && store.failure?.count == 101)
+        #expect(await files.reads.count == 200)
+        await files.refuse(nil, (1...300).map(Self.path))
+        store.retry()
+        await load(files)
+        #expect(store.readCount == 399 && unfinished == ["TASK-1"] && store.failure?.count == 1 && store.hasUnread && !store.hasMore)
+    }
+
+    @Test func leavingWhileReadingOnAndComingBack() async {
+        let files = Self.finished(400, except: [120])
+        let visit = Task { await load(files) }
+        while await files.reads.count < 130 { await Task.yield() }
+        await files.hold()
+        visit.cancel()
+        await files.letGo()
+        await visit.value
+        let (read, asked) = (store.readCount, await files.reads.count)
+        #expect(read >= 100 && read < 200 && asked < 200 && unfinished.isEmpty && store.failure == nil && !store.isLoading)
+        await load(files)
+        #expect(store.readCount == 300 && unfinished == ["TASK-120"])
+        // Nothing that was in is read twice.
+        #expect(await files.reads.count == asked + 300 - read)
+        #expect(await files.listings == 1)
+    }
+
+    @Test func aReloadKeepsWhatReadingOnFound() async {
+        let files = Self.finished(400, except: [101])
+        await load(files)
+        #expect(store.readCount == 300 && unfinished == ["TASK-101"])
+        // New files push the found task past the third step; it is read again, not left behind.
+        for n in 401...403 { await files.set(Self.path(n), Self.text(n, "Done")) }
+        await files.set(Self.path(101), Self.text(101, "In Progress"))
+        store.reload()
+        await load(files)
+        #expect(store.readCount == 303 && unfinished == ["TASK-101"])
+        #expect(store.sections.first { $0.status == "In Progress" }?.rows.map(\.task.id) == ["TASK-101"])
+        // Finished meanwhile: the reload reads on to the end.
+        await files.set(Self.path(101), Self.text(101, "Done"))
+        store.reload()
+        await load(files)
+        #expect(store.readCount == 403 && unfinished.isEmpty && !store.hasUnread)
+    }
+
     // MARK: Search (B-117)
 
     func found(_ query: String) -> [String] { BacklogSearch.results(in: store.sections, query: query).flatMap { $0.rows.map(\.task.id) } }

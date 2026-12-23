@@ -77,6 +77,8 @@ private struct UpstreamTaskList: View {
             }
         }
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
+        // On iPhone the toolbar goes while searching, and Reload with it. Before the sheet, which would inherit it.
+        .refreshable { if !store.isLoading { store.reload() } }
         .searchable(text: $query, prompt: Text("Find in backlog"))
         .searchFocused($searchFocused)
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
@@ -86,6 +88,7 @@ private struct UpstreamTaskList: View {
                     .disabled(store.isLoading)
             }
         }
+        .keepsBoard(of: opened == nil ? nil : repo)
         // A Mac sheet is its own window and does not inherit the locale.
         .sheet(item: $opened) { UpstreamTaskView(repo: repo, row: $0).appLanguage() }
         #if DEBUG
@@ -105,7 +108,7 @@ private struct UpstreamTaskList: View {
             : Text("Read-only: the tasks in \u{201C}\(store.board.tasksPath)\u{201D}, in the Backlog.md format by MrLesk. Completed, archived and draft tasks and other branches are not shown.")
     }
 
-    private var isPartial: Bool { store.isLoading || store.readCount < store.files?.count ?? 0 }
+    private var isPartial: Bool { store.isLoading || store.hasUnread }
 
     /// Says that the board has no such task only when every file on it was searched. Small, so the iPhone's keyboard
     /// leaves it in sight.
@@ -184,7 +187,7 @@ private struct UpstreamTaskList: View {
                     .accessibilityHidden(true)
             }
             section.status.isEmpty ? Text("No status") : Text(verbatim: section.status)
-            Text(verbatim: "\(section.rows.count)").foregroundStyle(.secondary)
+            count(section.rows.count).foregroundStyle(.secondary)
             Spacer()
         }
         #if os(macOS)
@@ -194,6 +197,13 @@ private struct UpstreamTaskList: View {
         #endif
         .padding(.vertical, density.paddingBeyondNormal)
         .contentShape(Rectangle())
+    }
+
+    /// While files are unread a count is not the whole answer, and says so.
+    private func count(_ count: Int) -> Text {
+        store.hasUnread
+            ? Text("\(count) so far").accessibilityLabel(Text("\(count) so far, not all tasks are loaded"))
+            : Text(verbatim: "\(count)")
     }
 
     private func row(_ row: UpstreamSection.Row) -> some View {
@@ -243,7 +253,18 @@ private struct UpstreamTaskList: View {
                     .padding(.vertical, density.rowPadding)
                 }
             } header: {
-                Label("Can't be read (\(files.count))", systemImage: "doc.badge.ellipsis")
+                Label {
+                    if store.hasUnread {
+                        Text("Can't be read (\(files.count) so far)")
+                            .accessibilityLabel(Text("Can't be read: \(files.count) so far, not all tasks are loaded"))
+                    } else {
+                        Text("Can't be read (\(files.count))")
+                    }
+                } icon: {
+                    Image(systemName: "doc.badge.ellipsis").accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityAddTraits(.isHeader)
             }
         }
     }
@@ -280,7 +301,7 @@ private struct UpstreamTaskView: View {
                     }
                 }
                 checklist("Acceptance criteria", task.acceptanceCriteria)
-                checklist("Definition of done", task.definitionOfDone)
+                checklist("Definition of Done", task.definitionOfDone)
                 Section {
                     OpenOnServiceLink(repo: repo, path: row.file.path)
                 } footer: {

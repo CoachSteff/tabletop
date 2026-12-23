@@ -4,6 +4,24 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Added
+
+- Settings on iPhone and iPad show the app version and build under About, as the Mac does (B-159).
+
+### Changed
+
+- The refusal to move an item to Ready or Doing names both ways to give it criteria, a Done when or an acceptance criterion, and the English checklist heading reads Definition of Done (B-138).
+- The README notice names the Tabletop name and icon as reserved, beside the CoachSteff brand (B-162).
+
+### Fixed
+
+- On read-only Backlog.md boards the Can't be read header is announced as a heading, and on the iPhone the board can be reloaded by pulling the list down, also while searching (B-130).
+- On the iPhone and iPad the autopilot form keeps runner, model, Paused by and times exactly as typed, without autocorrect or capitals (B-124).
+- A followed repo that showed No backlog yet, or a Backlog.md board, picks up a BACKLOG.md added elsewhere on the next refresh, and pull-to-refresh re-reads every followed backlog (B-135).
+- The Autopilot row shows the same 2+ or ? mark as Waiting on me while not every repo is checked, also for VoiceOver (B-137).
+- A large read-only Backlog.md board no longer opens with bare zero counts: counts say so far while tasks are still unread, and the board reads on by itself until it finds an unfinished task, up to 500 files (B-132).
+- A save that fails because the device has no internet connection now says so in a plain sentence, in English, Dutch and French, instead of an error code (B-123).
+
 ## [0.13.1] - 2026-12-23
 
 ### Added

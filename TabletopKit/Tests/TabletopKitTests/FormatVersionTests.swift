@@ -127,12 +127,97 @@ import Testing
         try session.perform([.upgradeFormat, .setPriority(id: "B-001", priority: .p1)])
         #expect(session.commitMessage == "backlog: format version 1, B-001 P1")
         session.undo()
-        #expect(session.current.formatVersion == .known && session.ops == [.upgradeFormat])
+        #expect(session.current.formatVersion == .none && !session.hasChanges)
+        try session.perform([.upgradeFormat, .setDependencies(id: "B-001", ids: ["B-002"])])
         // Upgraded elsewhere meanwhile: the file keeps the one line it has.
         #expect(session.rebase(onto: BacklogDocument(parsing: Self.file(["format_version: 1"])), sha: "b", keepTheirs: []).isEmpty)
-        #expect(session.current.text == Self.file(["format_version: 1"]))
+        let merged = Self.file(["format_version: 1"]).replacingOccurrences(of: "it works\n", with: "it works\n- Depends on: B-002\n")
+        #expect(session.current.text == merged)
         session.saved(sha: "c", document: BacklogDocument(parsing: Self.file([])), count: 0)
         #expect(session.current.formatVersion == .known && session.hasChanges)
+    }
+
+    // MARK: An upgrade nothing needs any more (B-125)
+
+    static let needing = BacklogOp.setDependencies(id: "B-001", ids: ["B-002"])
+    static let alsoNeeding = BacklogOp.editChecklist(id: "B-002", list: .acceptance, change: .add(ChecklistLine("New")))
+    static let other = BacklogOp.setPriority(id: "B-002", priority: .p1)
+
+    /// A session on `text`, with each edit made the way the app makes it.
+    static func session(_ text: String, _ edits: [BacklogOp]) throws -> EditSession {
+        var session = EditSession(base: BacklogDocument(parsing: text), sha: "a", format: on)
+        for edit in edits { try session.perform(session.current.upgradingIfNeeded([edit])) }
+        return session
+    }
+
+    @Test(arguments: [needing, alsoNeeding])
+    func undoingTheOnlyEditThatNeededTheUpgradeLeavesNothing(_ edit: BacklogOp) throws {
+        let text = Self.file([])
+        var session = try Self.session(text, [edit])
+        #expect(session.ops == [.upgradeFormat, edit])
+        session.undo()
+        #expect(session.ops.isEmpty && !session.hasChanges && session.current.text == text)
+    }
+
+    @Test func losingThatEditToAConflictDropsTheUpgrade() throws {
+        let text = Self.file([])
+        let theirs = text.replacingOccurrences(of: "First", with: "Theirs")
+        let locked = text.replacingOccurrences(of: "## Doing\n", with: "## Doing\n\n### B-001 First  `P2`\n- Done when: it works\n- Sprint: lead\n")
+            .replacingOccurrences(of: "## Ready\n\n### B-001 First  `P2`\n- Done when: it works\n", with: "## Ready\n")
+        for (remote, keepTheirs, skipped) in [(theirs, Set(["B-001"]), [BacklogOp]()), (locked, [], [Self.needing])] {
+            var session = try Self.session(text, [Self.needing])
+            let report = session.rebaseReportingErrors(onto: BacklogDocument(parsing: remote), sha: "b", keepTheirs: keepTheirs)
+            #expect(report.map(\.op) == skipped)
+            #expect(!session.hasChanges && session.current.text == remote)
+        }
+        // An edit that does not need it stays, alone.
+        var session = try Self.session(text, [Self.needing, Self.other])
+        #expect(session.rebase(onto: BacklogDocument(parsing: theirs), sha: "b", keepTheirs: ["B-001"]).isEmpty)
+        #expect(session.ops == [Self.other])
+        #expect(session.current.text == theirs.replacingOccurrences(of: "Second  `P3`", with: "Second  `P1`"))
+    }
+
+    @Test func theUpgradeStaysUntilNothingNeedsIt() throws {
+        let text = Self.file([])
+        var session = try Self.session(text, [Self.other, Self.needing, Self.alsoNeeding])
+        #expect(session.ops == [Self.other, .upgradeFormat, Self.needing, Self.alsoNeeding])
+        session.undo()
+        #expect(session.ops == [Self.other, .upgradeFormat, Self.needing] && session.current.formatVersion == .known)
+        session.undo()
+        #expect(session.ops == [Self.other])
+        #expect(session.current.text == text.replacingOccurrences(of: "Second  `P3`", with: "Second  `P1`"))
+
+        // Of two that need it, losing one to a conflict keeps the upgrade.
+        var two = try Self.session(text, [Self.needing, Self.alsoNeeding])
+        _ = two.rebase(onto: BacklogDocument(parsing: text), sha: "b", keepTheirs: ["B-001"])
+        #expect(two.ops == [.upgradeFormat, Self.alsoNeeding] && two.current.formatVersion == .known)
+    }
+
+    @Test func aKeyTheFileAlreadyHasStays() throws {
+        let text = Self.file(["format_version: 1"])
+        var has = try Self.session(text, [Self.needing])
+        has.undo()
+        #expect(!has.hasChanges && has.current.text == text)
+
+        var saved = try Self.session(Self.file([]), [Self.needing])
+        saved.saved(sha: "b")
+        let written = saved.current.text
+        try saved.perform(saved.current.upgradingIfNeeded([Self.alsoNeeding]))
+        saved.undo()
+        #expect(!saved.hasChanges && saved.current.text == written && saved.current.formatVersion == .known)
+    }
+
+    /// AppModel counts the edits it is writing; an undo meanwhile may take two of them out.
+    @Test func anUndoWhileSavingDoesNotCostALaterEdit() throws {
+        var session = try Self.session(Self.file([]), [Self.needing])
+        let writing = session
+        session.undo()
+        // The first of these is lost to the count with or without an upgrade, as after any undo during a save.
+        for edit in [Self.other, .setPriority(id: "B-001", priority: .p1), Self.alsoNeeding] {
+            try session.perform(session.current.upgradingIfNeeded([edit]))
+        }
+        session.saved(sha: "b", document: writing.current, count: writing.ops.count)
+        #expect(session.ops == [.setPriority(id: "B-001", priority: .p1), .upgradeFormat, Self.alsoNeeding])
     }
 
     // MARK: A version this app does not know

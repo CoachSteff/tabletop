@@ -129,6 +129,22 @@
         }
       }
     },
+    "%lld so far" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pour l’instant"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tot nu toe"
+          }
+        }
+      }
+    },
     "%lld so far, not all repos are checked" : {
       "localizations" : {
         "fr" : {
@@ -141,6 +157,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld tot nu toe, nog niet alle repo’s zijn nagekeken"
+          }
+        }
+      }
+    },
+    "%lld so far, not all tasks are loaded" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld pour l’instant, toutes les tâches ne sont pas encore chargées"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tot nu toe, nog niet alle taken zijn geladen"
           }
         }
       }
@@ -439,18 +471,18 @@
         }
       }
     },
-    "%@ needs a 'Done when' before it can be Ready or Doing." : {
+    "%@ needs a 'Done when' or an acceptance criterion before it can be Ready or Doing." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ doit avoir un « Terminé quand » avant de passer en Ready ou Doing."
+            "value" : "%@ doit avoir un « Terminé quand » ou un critère d’acceptation avant de passer en Ready ou Doing."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ heeft een ‘Klaar als’ nodig voor het naar Ready of Doing kan."
+            "value" : "%@ heeft een ‘Klaar als’ of een acceptatiecriterium nodig voor het naar Ready of Doing kan."
           }
         }
       }
@@ -1881,6 +1913,38 @@
         }
       }
     },
+    "Can't be read (%lld so far)" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illisibles (%lld pour l’instant)"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet leesbaar (%lld tot nu toe)"
+          }
+        }
+      }
+    },
+    "Can't be read: %lld so far, not all tasks are loaded" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Illisibles : %lld pour l’instant, toutes les tâches ne sont pas encore chargées"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niet leesbaar: %lld tot nu toe, nog niet alle taken zijn geladen"
+          }
+        }
+      }
+    },
     "Cancel" : {
       "localizations" : {
         "fr" : {
@@ -2611,7 +2675,7 @@
         }
       }
     },
-    "Definition of done" : {
+    "Definition of Done" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
@@ -6643,6 +6707,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Deze backlog is gemaakt voor een nieuwere versie van Tabletop en kan hier dus niet worden gewijzigd. Werk Tabletop bij."
+          }
+        }
+      }
+    },
+    "This device has no internet connection. Connect it, then try again." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil n’a pas de connexion Internet. Connectez-le, puis réessayez."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit toestel heeft geen internetverbinding. Maak verbinding en probeer het dan opnieuw."
           }
         }
       }

@@ -149,11 +149,12 @@ struct RepoListView: View {
             if !model.followed.isEmpty {
                 Section {
                     NavigationLink(value: SidebarItem.waiting) {
-                        waitingLabel
+                        Label("Waiting on me", systemImage: "person.crop.circle.badge.questionmark")
+                            .badge(waitingBadge)
                     }
                     NavigationLink(value: SidebarItem.autopilot) {
                         Label("Autopilot", systemImage: "airplane")
-                            .badge(model.waitingOnMe.count)
+                            .badge(waitingBadge)
                     }
                 }
             }
@@ -186,11 +187,12 @@ struct RepoListView: View {
             #else
             if !model.followed.isEmpty {
                 NavigationLink(value: SidebarItem.waiting) {
-                    waitingLabel
+                    Label("Waiting on me", systemImage: "person.crop.circle.badge.questionmark")
+                        .badge(waitingBadge)
                 }
                 NavigationLink(value: SidebarItem.autopilot) {
                     Label("Autopilot", systemImage: "airplane")
-                        .badge(model.waitingOnMe.count)
+                        .badge(waitingBadge)
                 }
             }
             if model.sample {
@@ -211,7 +213,8 @@ struct RepoListView: View {
         }
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
         .searchable(text: $query, placement: .sidebar, prompt: "Search repos")
-        .refreshable { await model.loadSharedSettings() }
+        // In a task of its own: SwiftUI cancels this one when the list goes away, and the loads would fail with it.
+        .refreshable { await Task { await model.refresh(byHand: true) }.value }
         .toolbar {
             // Without a connection there is nothing to add from; the list then offers the ways to connect.
             if !model.offersSetup {
@@ -225,15 +228,15 @@ struct RepoListView: View {
         }
     }
 
-    /// The count says when it does not cover every repo yet: in the badge itself, and in words for VoiceOver.
-    private var waitingLabel: some View {
+    /// The count on "Waiting on me" and "Autopilot". It says when it does not cover every repo yet: in the badge
+    /// itself, and in words for VoiceOver.
+    private var waitingBadge: Text? {
         let count = model.waitingOnMe.count
         let status = model.waitingStatus(locale)
-        return Label("Waiting on me", systemImage: "person.crop.circle.badge.questionmark")
-            .badge(status.badge(questions: count).map { badge in
-                status.allChecked ? Text(verbatim: badge)
-                    : Text(verbatim: badge).accessibilityLabel(Text("\(count) so far, not all repos are checked"))
-            })
+        return status.badge(questions: count).map { badge in
+            status.allChecked ? Text(verbatim: badge)
+                : Text(verbatim: badge).accessibilityLabel(Text("\(count) so far, not all repos are checked"))
+        }
     }
 
     /// Why the list has no repos to show, and the way on.

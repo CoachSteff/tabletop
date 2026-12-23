@@ -8,7 +8,7 @@
   Every backlog on your table. By Steff Vanhaverbeke, <a href="https://coachsteff.live">CoachSteff.live</a>.
 </p>
 
-> **An educational example, not a project to contribute to.** Tabletop is published so you can read it, copy it and adapt it under the MIT licence, without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
+> **An educational example, not a project to contribute to.** Tabletop is published so you can read it, copy it and adapt it under the MIT licence, without the CoachSteff brand or the Tabletop name and icon, which are reserved ([TRADEMARKS.md](TRADEMARKS.md)). Please do not open issues or pull requests; they are closed without review. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 <p align="center">
   <a href="https://github.com/CoachSteff/tabletop/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/tabletop?label=release"></a>

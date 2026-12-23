@@ -111,6 +111,18 @@ public struct BacklogLoader: Sendable {
                 throw UndeterminedBacklog(reason: error)
             }
         }
+        return await native(file, in: repo, opened: opened)
+    }
+
+    /// Looks for a BACKLOG.md in a repo that had none. Nil when there still is none, after that one request;
+    /// one that is there now is loaded as `load` does. An error says nothing new about the repo (B-135).
+    public func recheck(_ repo: RepoRef) async throws -> LoadedBacklog? {
+        guard let file = try await provider.readFile(repo, path: Self.path) else { return nil }
+        return await native(file, in: repo)
+    }
+
+    private func native(_ file: RemoteFile, in repo: RepoRef,
+                        opened: @Sendable (BacklogDocument, String) async -> Void = { _, _ in }) async -> LoadedBacklog {
         switch NativeBacklog(file) {
         case .readable(let document):
             await opened(document, file.revision)
