@@ -27,3 +27,6 @@ design/~ai-*.tmp
 
 # Build output of scripts/install-iphone.sh
 build/
+
+# Tabletop settings belong in a private settings repo (B-156, B-158)
+.tabletop/
