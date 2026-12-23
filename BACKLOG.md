@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 172
+next_id: 175
 last_groomed: 2026-12-21
 ---
 
@@ -52,7 +52,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, the question stays in the file but the sheet does not show it.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
+- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 2 · model: claude-opus-5-6 · branch s3-b-127
 
 ### B-129 Insert an answer after the whole question  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -80,6 +80,22 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-172 Do not drop an edited question without a word  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
+- Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
+- Checked: 2026-12-23.
+
+### B-173 Show and edit questions and answers of more than one line in full  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
+- Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
+- Checked: 2026-12-23.
+
+### B-174 Replace the name Hans in the demo data and tests  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lead review of B-127
+- Done when: no partner first name from Steff's work appears in Tabletop/, TabletopKit/ or website/ (grep -rniw hans returns nothing); the demo's Waiting on me still shows the same items; swift test and both builds pass.
+- Notes: the repo is public; Hans is in Tabletop/DemoBacklog.swift:280, NeedsYouNotifications.swift:139-140 and WaitingOnMeTests.swift:22,78. Use a neutral invented name.
+- Checked: 2026-12-23.
 
 ### B-171 Be ready for the AppKit list warning becoming an assert  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-133, docs/appkit-list-warning.md)
