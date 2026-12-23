@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 159
+next_id: 160
 last_groomed: 2026-12-21
 ---
 
@@ -84,6 +84,11 @@ last_groomed: 2026-12-21
 
 ## Ready
 ## Open
+### B-159 Show the app version in Settings on iPhone and iPad  `P3`
+- Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
+- Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
+- Checked: 2026-12-23.
+
 ### B-157 Add an Open source section to the Tabletop website  `P3`
 - Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec); waits until B-155 is done (orchestrator, 23 Dec: the section waits until the code is public)
 - Done when: website/index.html has an Open source section like the Dayshade and Agentshade sites (MIT code, brand reserved, a link to the public repo, an educational example that takes no contributions), How it was built still states true figures with the version named, vnu exit 0, every local link resolves, and the live site shows it.
