@@ -2233,6 +2233,22 @@
         }
       }
     },
+    "Column" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colonne"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kolom"
+          }
+        }
+      }
+    },
     "Commands for your agent" : {
       "localizations" : {
         "fr" : {
@@ -3667,6 +3683,22 @@
         }
       }
     },
+    "Kanban" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanban"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kanban"
+          }
+        }
+      }
+    },
     "Keep" : {
       "localizations" : {
         "fr" : {
@@ -3997,6 +4029,22 @@
         }
       }
     },
+    "List" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lijst"
+          }
+        }
+      }
+    },
     "Lists" : {
       "localizations" : {
         "fr" : {
@@ -4189,6 +4237,22 @@
         }
       }
     },
+    "Move to %@" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Déplacer vers %@"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verplaatsen naar %@"
+          }
+        }
+      }
+    },
     "My version" : {
       "localizations" : {
         "fr" : {
@@ -4345,6 +4409,38 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nog geen ‘Klaar als’"
+          }
+        }
+      }
+    },
+    "No items" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun élément"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geen items"
+          }
+        }
+      }
+    },
+    "No match in this column" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun résultat dans cette colonne"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Niets gevonden in deze kolom"
           }
         }
       }
@@ -4947,6 +5043,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sluit het pas af als elk criterium geslaagd is."
+          }
+        }
+      }
+    },
+    "Only dropped items match. The list shows them." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seuls des éléments abandonnés correspondent. La liste les affiche."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alleen geschrapte items komen overeen. De lijst toont ze."
           }
         }
       }
@@ -7331,6 +7443,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Bekijken"
+          }
+        }
+      }
+    },
+    "View as" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher comme"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weergeven als"
           }
         }
       }
