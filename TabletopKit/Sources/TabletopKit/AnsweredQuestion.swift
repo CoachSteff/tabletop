@@ -15,6 +15,11 @@ extension BacklogItem {
         return AnsweredQuestion(question: question, answer: answer)
     }
 
+    /// The question that left Blocked without an answer of its own. Nil in Blocked, where it has its own field.
+    public func unanswered(in kind: SectionKind) -> String? {
+        kind == .blocked || answerLine(in: kind) != nil ? nil : wholeQuestion
+    }
+
     /// The fields the item sheet lists under Record: those without a place of their own in the sheet.
     public func record(in kind: SectionKind) -> [(key: String, value: String)] {
         let shown = [answerLine(in: kind), dependsOnLine] + ChecklistKind.allCases.map(checklistHeader)

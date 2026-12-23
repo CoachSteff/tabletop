@@ -170,7 +170,8 @@ following the format and rules of the global `backlog` skill
   reason) or is refused with the rule's message. Moving also goes through the item's menu or a
   swipe. On iOS the item menu lives in the item detail, since a long press starts the drag.
 - Item detail: title, priority, Done when, both checklists, Notes, Waiting on, Depends on (links), dates,
-  read-only sprint badge.
+  read-only sprint badge. Waiting on can be edited in Blocked only; outside Blocked the question is
+  read-only, with its answer when it has one.
 - Add item: title, priority, optional Done when. Lands in Open, or Ready if Done when is filled.
   Its `source:` is `<name> (Tabletop)`.
 - Waiting on me: the Blocked items whose `Waiting on:` starts with the name under "Your name" in

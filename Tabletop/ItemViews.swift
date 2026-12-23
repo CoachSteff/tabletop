@@ -109,6 +109,12 @@ struct ItemDetailView: View {
                                 Text(answered.answer).textSelection(.enabled).multilineTextAlignment(.trailing)
                             }
                         }
+                    } else if let question = item.unanswered(in: kind) {
+                        Section {
+                            LabeledContent("Waiting on") {
+                                Text(question).textSelection(.enabled).multilineTextAlignment(.trailing)
+                            }
+                        }
                     }
                     let other = item.record(in: kind)
                     if !other.isEmpty {
