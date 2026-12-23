@@ -91,6 +91,8 @@ struct UpstreamReader: Sendable {
 public final class UpstreamTaskStore {
     /// How many tasks are read at first, and how many more each time.
     nonisolated public static let step = 100
+    /// How many files are read at most without a press, looking for an unfinished task (SPEC.md has the sum).
+    nonisolated public static let readOnCap = 500
 
     /// Why tasks are missing: some of them failed, or without a count the list itself did.
     public struct Failure {
@@ -124,6 +126,8 @@ public final class UpstreamTaskStore {
     public var readCount: Int { entries.count }
     /// How many tasks a search looks through: the files that were read and hold a task.
     public var searchableCount: Int { entries.values.count { $0 != .unreadable } }
+    /// Whether files are still unread, the ones that failed included: every count is then one so far.
+    public var hasUnread: Bool { readCount < files?.count ?? 0 }
     public var hasMore: Bool { files.map { $0.count > wanted } ?? false }
 
     public var sections: [UpstreamSection] {
@@ -148,8 +152,9 @@ public final class UpstreamTaskStore {
         request += 1
     }
 
-    /// Reads what is wanted and not there yet, through a limit shared with the app's other loads. Cancelling it
-    /// keeps what was read; the next call goes on from there.
+    /// Reads what is wanted and not there yet, through a limit shared with the app's other loads. While all of it is
+    /// finished it reads on, a step at a time up to `readOnCap`. Cancelling it keeps what was read; the next call goes
+    /// on from there.
     public func load(_ repo: RepoRef, from provider: @autoclosure () throws -> any RepositoryProvider, through limit: SharedLimit) async {
         run += 1
         let run = run
@@ -168,6 +173,8 @@ public final class UpstreamTaskStore {
                 self.files = files
                 let names = Set(files.map(\.id))
                 entries = entries.filter { names.contains($0.key) }
+                // New files push the older ones down: what was on the board is read again all the same.
+                if let last = files.lastIndex(where: { entries[$0.id] != nil }) { wanted = max(wanted, last + 1) }
                 current = []
                 isListed = true
             }
@@ -176,15 +183,29 @@ public final class UpstreamTaskStore {
             return
         }
 
-        let missing = (files ?? []).prefix(wanted).filter { !current.contains($0.id) }
-        await limit.forEach(missing) { file in
-            guard await self.goesOn(run) else { return }
-            let result: Result<UpstreamEntry, any Error>
-            do { result = .success(try await reader.read(file)) } catch { result = .failure(error) }
-            await self.take(result, of: file, run)
+        var asked: Set<String> = []
+        while true {
+            // What failed in an earlier step waits for a retry.
+            let batch = missing.filter { !asked.contains($0.id) }
+            asked.formUnion(batch.map(\.id))
+            await limit.forEach(batch) { file in
+                guard await self.goesOn(run) else { return }
+                let result: Result<UpstreamEntry, any Error>
+                do { result = .success(try await reader.read(file)) } catch { result = .failure(error) }
+                await self.take(result, of: file, run)
+            }
+            // Nothing unfinished yet: read on by itself, unless none of these came through.
+            guard goesOn(run), hasMore, wanted < Self.readOnCap, !hasUnfinished,
+                  batch.isEmpty || batch.contains(where: { current.contains($0.id) }) else { break }
+            wanted = min(wanted + Self.step, Self.readOnCap)
         }
-        if isActive(run), failure != nil { failure?.count = missing.count { !current.contains($0.id) } }
+        if isActive(run), failure != nil { failure?.count = missing.count }
     }
+
+    /// The wanted files that were not read since the folder was last listed.
+    private var missing: [UpstreamTaskFile] { (files ?? []).prefix(wanted).filter { !current.contains($0.id) } }
+
+    private var hasUnfinished: Bool { sections.contains { !$0.isFinished && !$0.rows.isEmpty } }
 
     private func isActive(_ run: Int) -> Bool { run == self.run && !Task.isCancelled }
 
