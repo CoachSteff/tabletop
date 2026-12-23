@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 180
+next_id: 182
 last_groomed: 2026-12-21
 ---
 
@@ -12,7 +12,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, only Waiting on me says it today.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-witty-gecko · attempt: 1 · model: claude-opus-5-6 · branch s3-b-136
+- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-witty-gecko · attempt: 2 · model: claude-opus-5-6 · branch s3-b-136
 
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
@@ -33,6 +33,18 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
+- Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. It writes to a real repo, so it needs Steff's OK first.
+- Checked: 2026-12-23.
+
+### B-181 Tell a lost repo from a lost file  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
+- Notes: GitHub answers 404 for both cases.
+- Checked: 2026-12-23.
 
 ### B-179 Show Flow in released builds  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
