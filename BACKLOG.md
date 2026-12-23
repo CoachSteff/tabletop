@@ -68,7 +68,7 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, seen in the B-117 accessibility trees and iPhone captures.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: pending · attempt: 1
+- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-clever-eagle · attempt: 1 · model: claude-opus-5-6 · branch s3-b-130
 
 ### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
