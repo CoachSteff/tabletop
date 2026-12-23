@@ -6,6 +6,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Added
 
+- When BACKLOG.md disappears from a repo, the board stays with a note and offers Check again, Put it back and Close this copy, without losing unsaved edits (B-136).
 - A board can switch between List and Kanban, on the Mac, iPad and iPhone: Kanban shows Doing, Ready, Open, Blocked and Done as columns of cards, a card can be dragged to another column where the item sheet would allow that move, and each board remembers its view (B-163).
 - An unanswered question stays readable in the item sheet after its item has left Blocked (B-128).
 - Settings on iPhone and iPad show the app version and build under About, as the Mac does (B-159).

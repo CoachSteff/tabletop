@@ -1,19 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 182
+next_id: 183
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-136 Let the board say when its BACKLOG.md is gone  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
-- Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
-- Checked: 2026-12-22, only Waiting on me says it today.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: 261223-witty-gecko · attempt: 2 · model: claude-opus-5-6 · branch s3-b-136
-
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
@@ -33,6 +25,12 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
+- Depends on: B-164
+- Done when: with Flow on, the three view segments keep their normal width in List, Kanban and Flow on an upright iPad mini while Not saved and Retry show, light and dark; both builds pass. Before B-179 switches Flow on.
+- Checked: 2026-12-23.
 
 ### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
@@ -148,6 +146,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-136 Let the board say when its BACKLOG.md is gone  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
+- Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
+- Checked: 2026-12-22, only Waiting on me says it today.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: pro-dark-a2-gone-kanban.png and mac/refresh-list.png (session 261223-witty-gecko data/) show the board kept with the note 'BACKLOG.md is no longer in this repo', the unsaved-edit count, Check again, Put it back and Close this copy; MissingFileTests cover put back (creates only, merges when the file has returned) and the note clearing; lane A checked NL/FR strings; swift test 514/514 and both Debug builds on merged main · commit 0c42b65
+
 ### B-163 Switch a board between List and Kanban views  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
 - Done when: an open BACKLOG.md board has a three-way segmented control (List, Kanban, Flow; Flow disabled until B-164) on the right of the board's toolbar, per design.coachsteff.live (segmented control, controls right, no second title bar); Kanban shows Doing, Ready, Open, Blocked and Done as columns of item cards in the same order as the list, with priority badge, agent marker and Waiting on line; dragging a card to another column only moves it where Move to in the item sheet allows it, and a refused drop says why; the choice is remembered per board; works with keyboard and VoiceOver; Mac, iPad and iPhone (iPhone in compact width shows one column at a time with a column picker), EN, NL and FR; both builds pass; screenshots of each view in light and dark beside v0.13.1.
