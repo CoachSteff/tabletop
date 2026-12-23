@@ -6,16 +6,6 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-159 Show the app version in Settings on iPhone and iPad  `P3`
-- Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
-- Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
-- Checked: 2026-12-23.
-- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
-- Started: 2026-12-23
-- Notes: Settings half merged 2026-12-23 (a7ec692; lead saw iPhone NL, iPhone EN at AX-XXXL, iPad FR screenshots in session 261223-fresh-orbit data/shots; 456 tests and both builds on merged main). The bug-form half is a draft (261223-fresh-orbit data/bug-report-tabletop.yml), waiting on Steff via the orchestrator before anything is written to CoachSteff/feedback.
-- Decision: Steff, 23 Dec 2026 15:53 (via orchestrator 261223-agile-sequoia): "2. a", publish the one help sentence on the Tabletop bug form in CoachSteff/feedback together with the release; that one form change only.
-- Sprint: lead 261223-calm-crystal · sprint session 261223-apt-badger (lane C) · worker: 261223-fresh-orbit · attempt: 1 · model: claude-opus-5-6 · branch s3-b-159
-
 ## Ready
 
 ### B-167 Keep edits right when Steff undoes during a save  `P2`
@@ -146,6 +136,16 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-159 Show the app version in Settings on iPhone and iPad  `P3`
+- Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
+- Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
+- Checked: 2026-12-23.
+- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-23 (Steff, via orchestrator 261223-agile-sequoia)
+- Notes: Settings half merged 2026-12-23 (a7ec692; lead saw iPhone NL, iPhone EN at AX-XXXL, iPad FR screenshots in session 261223-fresh-orbit data/shots; 456 tests and both builds on merged main). The bug-form half is a draft (261223-fresh-orbit data/bug-report-tabletop.yml), waiting on Steff via the orchestrator before anything is written to CoachSteff/feedback.
+- Decision: Steff, 23 Dec 2026 15:53 (via orchestrator 261223-agile-sequoia): "2. a", publish the one help sentence on the Tabletop bug form in CoachSteff/feedback together with the release; that one form change only.
+- Done: 2026-12-23 · evidence: Settings half merged a7ec692 (iPhone/iPad About with VersionText, screenshots in session 261223-fresh-orbit data/); shipped in v0.14.0; bug form in CoachSteff/feedback updated with the help sentence (commit 7c261b6, live file equals the draft byte for byte), per Steff 23 Dec 15:53 '2. a' · commit a7ec692
+- Released: v0.14.0 (changelog line under 0.14.0 Added; form published after the release)
+
 ### B-136 Let the board say when its BACKLOG.md is gone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review)
 - Done when: when BACKLOG.md disappears from a loaded repo, the board itself says so and offers a way on without losing edits; both builds pass.
