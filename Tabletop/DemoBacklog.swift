@@ -7,11 +7,13 @@ import TabletopKit
 actor DemoProvider: RepositoryProvider {
     nonisolated let connection = Connection.gitHub
     private var files: [String: String] = [:]
-    /// What BACKLOG.md turns into once it has been read, as if it was saved elsewhere.
-    private var next: String?
+    /// What BACKLOG.md turns into each time it has been read, as if it was saved elsewhere; nil is deleted.
+    private var next: [String?] = []
     private var version = 1
     private var writes = 0
     private var listingFails = false
+    /// After this many reads the service cannot be reached any more.
+    private var readsLeft = Int.max
 
     private static let board = [
         "backlog/config.yml": "project_name: \"Demo\"\nstatuses: [\"Ideas\", \"Being built\", \"In review\", \"Shipped\"]\n",
@@ -89,10 +91,20 @@ actor DemoProvider: RepositoryProvider {
         case "neither": files = ["README.md": "# Demo\n", "backlog/archive-2026.md": "## Done\n"]
         case "changed":
             files = ["BACKLOG.md": AppModel.demoBacklog]
-            next = Self.jsonString
+            next = [Self.jsonString]
         case "outgrown":
             files = ["BACKLOG.md": AppModel.demoBacklog]
-            next = Self.newer
+            next = [Self.newer]
+        case "gone", "deleted":
+            files = ["BACKLOG.md": AppModel.demoBacklog]
+            next = [nil]
+        case "returned":
+            files = ["BACKLOG.md": AppModel.demoBacklog]
+            next = [nil, AppModel.demoBacklog.replacingOccurrences(of: "Look into offline mode", with: "Look into offline mode, changed elsewhere")]
+        case "cutoff":
+            files = ["BACKLOG.md": AppModel.demoBacklog]
+            next = [nil]
+            readsLeft = 2
         default: break
         }
     }
@@ -105,11 +117,11 @@ actor DemoProvider: RepositoryProvider {
 
     func readFile(_ repo: RepoRef, path: String) async throws -> RemoteFile? {
         log("read \(path)")
-        guard let text = files[path] else { return nil }
-        let file = RemoteFile(text: text, revision: "demo-\(version)")
-        if let next, path == BacklogLoader.path {
-            files[path] = next
-            self.next = nil
+        guard readsLeft > 0 else { throw URLError(.notConnectedToInternet) }
+        readsLeft -= 1
+        let file = files[path].map { RemoteFile(text: $0, revision: "demo-\(version)") }
+        if path == BacklogLoader.path, !next.isEmpty {
+            files[path] = next.removeFirst()
             version += 1
         }
         return file
@@ -126,14 +138,22 @@ actor DemoProvider: RepositoryProvider {
     }
 
     func writeFile(_ repo: RepoRef, path: String, text: String, revision: String?, message: String) async throws -> String {
-        guard revision == nil || revision == "demo-\(version)" else {
-            log("refused a write to \(path), it changed meanwhile")
+        guard readsLeft > 0 else {
+            log("no connection for a write to \(path)")
+            throw URLError(.notConnectedToInternet)
+        }
+        if files[path] == nil, revision != nil {
+            log("refused a write to \(path), it is not there")
+            throw RepoError.notFound
+        }
+        guard revision == (files[path] == nil ? nil : "demo-\(version)") else {
+            log("refused a \(revision == nil ? "create of" : "write to") \(path), it changed meanwhile")
             throw RepoError.conflict
         }
         files[path] = text
         version += 1
         writes += 1
-        log("write \(path)")
+        log("\(revision == nil ? "create" : "write") \(path), \u{201C}\(message)\u{201D}")
         return "demo-\(version)"
     }
 }

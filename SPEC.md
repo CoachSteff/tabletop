@@ -40,6 +40,13 @@ following the format and rules of the global `backlog` skill
 - Conflict: the write sends the `sha` it started from. If GitHub has a newer version, the app
   fetches it and reapplies Steff's changes per item. When both sides changed the same item, it
   asks which version wins.
+- BACKLOG.md gone from a repo whose board is open (B-136), found by a refresh, a reload or a save: the
+  board stays as the copy from before, in every view, with a note above it that says so and counts the
+  unsaved edits. Nothing saves while the file is known to be gone, so no save recreates it; edits stay
+  possible and last until the app closes. "Check again" reads the repo once more; once the file is back,
+  its text shows or the edits merge as in any save. "Put it back" asks first, then writes the board as
+  shown, edits included, as a new file: a create, so a file that came back meanwhile is merged with and
+  never written over. "Close this copy" gives the copy up, and asks first when edits would be lost.
 - The parser must round-trip: anything it does not understand (extra lines, unknown fields,
   `Sprint:` lines) is written back byte for byte.
 - A single-line field keeps one line: line breaks typed or pasted into it become spaces. Notes may
