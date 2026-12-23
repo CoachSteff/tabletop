@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 171
+next_id: 172
 last_groomed: 2026-12-21
 ---
 
@@ -37,22 +37,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
-
-### B-133 Find the source of an AppKit list warning on the Mac  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
-- Done when: "reentrant operation in its NSTableView delegate" is reproduced or ruled out in a normal Debug build, and fixed if it is ours; both builds pass.
-- Checked: 2026-12-22, logged by Debug copies of the Mac app (session 261222-ivory-lagoon data/log/after115.log, 261222-airy-panther).
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-misty-bison · attempt: 1 · model: claude-opus-5-6 · branch s3-b-133
-
-### B-130 Close small gaps on the read-only Backlog.md board  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-117 review)
-- Done when: the "Can't be read" header is announced as a heading by VoiceOver on Mac and iPhone; Reload can be reached on iPhone while the search field is active, or a written reason says why not; both builds pass.
-- Checked: 2026-12-22, seen in the B-117 accessibility trees and iPhone captures.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-clever-eagle · attempt: 1 · model: claude-opus-5-6 · branch s3-b-130
 
 ### B-127 Keep a typed answer from blocking the sheet when the item left Blocked meanwhile  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-111/B-112/B-113 review, code reading, not reproduced)
@@ -96,6 +80,12 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
 
 ## Open
+
+### B-171 Be ready for the AppKit list warning becoming an assert  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-133, docs/appkit-list-warning.md)
+- Done when: the small sample in docs/appkit-list-warning.md has been run on the next macOS beta; if it asserts there, the repo list and the Backlog.md task board are worked around and log nothing in 10 launches each; both builds pass.
+- Notes: today it is only a log line, from AppKit itself. Open question for Steff: report the sample to Apple through Feedback Assistant.
+- Checked: 2026-12-23.
 
 ### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
@@ -147,6 +137,21 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-133 Find the source of an AppKit list warning on the Mac  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-119 live sitting); also in the B-115 run's log
+- Done when: "reentrant operation in its NSTableView delegate" is reproduced or ruled out in a normal Debug build, and fixed if it is ours; both builds pass.
+- Checked: 2026-12-22, logged by Debug copies of the Mac app (session 261222-ivory-lagoon data/log/after115.log, 261222-airy-panther).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: docs/appkit-list-warning.md: reproduced 10/10 with -demo in an unmodified Debug build, stack shows AppKit's row-height cache re-entering while SwiftUI applies a List change with no Tabletop frame but main; a ~20-line sample without our code logs it (lane compiled and ran it 3/3, 0/3 with the workaround), so it is not ours; no app code changed; swift test 468/468 and both Debug builds on merged main · commit 06904b3
+- Changelog: none, internal
+
+### B-130 Close small gaps on the read-only Backlog.md board  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-117 review)
+- Done when: the "Can't be read" header is announced as a heading by VoiceOver on Mac and iPhone; Reload can be reached on iPhone while the search field is active, or a written reason says why not; both builds pass.
+- Checked: 2026-12-22, seen in the B-117 accessibility trees and iPhone captures.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: diff adds .isHeader with combined children to the Can't be read header and pull-to-refresh on the task list; lane read the AXHeading/header-trait dumps in EN/NL/FR; ios/spin.png shows the list pulled while 'manual' is searched in EN/NL/FR; swift test 468/468 and both Debug builds on merged main · commit 3ead729
+
 ### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
 - Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.

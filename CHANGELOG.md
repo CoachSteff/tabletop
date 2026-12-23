@@ -15,6 +15,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- On read-only Backlog.md boards the Can't be read header is announced as a heading, and on the iPhone the board can be reloaded by pulling the list down, also while searching (B-130).
 - On the iPhone and iPad the autopilot form keeps runner, model, Paused by and times exactly as typed, without autocorrect or capitals (B-124).
 - A followed repo that showed No backlog yet, or a Backlog.md board, picks up a BACKLOG.md added elsewhere on the next refresh, and pull-to-refresh re-reads every followed backlog (B-135).
 - The Autopilot row shows the same 2+ or ? mark as Waiting on me while not every repo is checked, also for VoiceOver (B-137).
