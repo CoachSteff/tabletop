@@ -6,24 +6,6 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-154 Prepare Tabletop's repository for going public  `P2`
-- Added: 2026-12-23 · source: Steff, 23 Dec 2026 09:21 via orchestrator 261222-smooth-carbon ("We'll open source Tabletop"), the go-public skill
-- Done when: (1) LICENSE is the plain MIT text, "Copyright (c) 2026 Steff Vanhaverbeke", and GitHub's licence API reports MIT after the push; (2) TRADEMARKS.md reserves the CoachSteff name, logos and the "Designed by CoachSteff" signature (and the Tabletop name and app icon), lists the files that carry them, and names every bundled third-party asset with a licence that was looked up; (3) CONTRIBUTING.md says: educational example, copy and fork freely under MIT without the brand, issues and pull requests are closed without review, changes come only from Steff's backlog; (4) README.md in English starts with the icon, title, a coachsteff.live link, the notice linking CONTRIBUTING.md and shields.io badges that are true today, then what Tabletop is, how to build and test it, and links to the website, CHANGELOG and SPEC; (5) no tracked file outside the test fixtures holds a home path, and no tracked file names the private client-studio repo or any client or partner (git grep for both returns nothing); (6) issues and projects are off, homepage https://tabletop.coachsteff.live and a few topics are set on CoachSteff/tabletop; (7) swift test passes.
-- Notes: history scan 23 Dec found the private repo list in .tabletop/settings.json, so the flip itself is B-155.
-- Started: 2026-12-23
-- Sprint: 261223-sunny-quartz · worker: 261223-prime-salmon · attempt: 1 · model: claude-sonnet-5-6 · branch b-154
-- Released: v0.13.0
-
-### B-145 Give Tabletop its own bug and idea templates in the public feedback repo  `P3`
-- Added: 2026-12-22 · source: sprint 261222-long-reed (B-144: the feedback repo's templates list only Dayshade and Agentshade, so the site's feedback nav mails help@coachsteff.live for now)
-- Done when: CoachSteff/feedback has bug-report-tabletop.yml and idea-tabletop.yml (fields for app version, device and OS), the generic templates list Tabletop, and the site's Report a bug and Suggest an idea links open them.
-- Decision: Steff, 23 Dec 2026 09:21 via orchestrator 261222-smooth-carbon: "1. We'll open source Tabletop. So the answer is: Yes."
-- Sharpened: 2026-12-23 by lead 261223-sunny-quartz: (1) CoachSteff/feedback main has .github/ISSUE_TEMPLATE/bug-report-tabletop.yml and idea-tabletop.yml in the shape of the Dayshade ones, with app version, device (Mac, iPhone, iPad) and OS version fields, labels as the siblings use; (2) the generic bug-report.yml and idea.yml list Tabletop wherever they list Dayshade and Agentshade; (3) every Report a bug and Suggest an idea link on index.html, support.html and privacy.html opens https://github.com/CoachSteff/feedback/issues/new?template=<file>, and support.html says where feedback goes; help@coachsteff.live stays as the mail route; (4) the four template URLs answer 200 without login after the push; (5) vnu exit 0 and no broken local link on the three pages; (6) the live site shows the new links after publishing.
-- Started: 2026-12-23
-- Sprint: 261223-sunny-quartz · worker: 261223-apt-flood · attempt: 1 · model: claude-sonnet-5-6 · branch b-145
-- Checked: 2026-12-22.
-- Released: v0.13.0
-
 ### B-141 Keep a failed save on screen in French at the largest text size on a small iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-134 review), session 261222-silver-sunset data/narrow.png
 - Done when: on an iPhone SE (3rd generation) at the largest accessibility size the failed-save mark and Retry show without opening a menu in EN, NL and FR; both builds pass.
@@ -105,27 +87,11 @@ last_groomed: 2026-12-21
 ### B-157 Add an Open source section to the Tabletop website  `P3`
 - Added: 2026-12-23 · source: Steff via orchestrator 261222-smooth-carbon (sprint scope, 23 Dec); waits until B-155 is done (orchestrator, 23 Dec: the section waits until the code is public)
 - Done when: website/index.html has an Open source section like the Dayshade and Agentshade sites (MIT code, brand reserved, a link to the public repo, an educational example that takes no contributions), How it was built still states true figures with the version named, vnu exit 0, every local link resolves, and the live site shows it.
+- Notes: the code is public since v0.13.0 (B-155), so this can go Ready; How it was built should say the public repository starts at 0.13.0.
 - Checked: 2026-12-23.
 
 
 ## Blocked
-### B-155 Make CoachSteff/tabletop public  `P2`
-- Added: 2026-12-23 · source: sprint 261223-sunny-quartz (history scan for B-154)
-- Done when: the public Tabletop repository's history holds no private repo list, client or partner name and no secret (scan of tree and every commit); `gh repo view --json visibility,licenseInfo` says PUBLIC and MIT; an anonymous clone works; the README renders with its badges and icon.
-- Notes: .tabletop/settings.json (Steff's followed repos, private ones with client and partner names) was changed in 16 commits: 66066e2, e464415, 162ccf9, c5717ce, f2b096a, f310cce, 934fb70, 8208b78, 797925e, 60d3dd8, f9438bc, a9790cb, 6a7922b, 386d9d2, 33a5f98, 8ff9afb. BACKLOG.md history also names the private client-studio repo.
-- Decision: Steff, 23 Dec 2026 09:32 via orchestrator 261222-smooth-carbon: "1. a (on CoachSteff, not on CS Workx)": a fresh public CoachSteff/tabletop from today's cleaned tree with one starting commit; the current repo with its full history stays private on CoachSteff under a new name. Order: B-156 and the switch on all three devices first.
-- Waiting on: B-156 (Steff switching her devices).
-- Checked: 2026-12-23.
-
-### B-156 Move the followed-repo settings to a private settings repo  `P2`
-- Added: 2026-12-23 · source: sprint 261223-sunny-quartz (CoachSteff/tabletop is Steff's live settings repo, SPEC.md:24)
-- Done when: a private repo holds .tabletop/settings.json with the same repos, otherRepos and autopilot key; Tabletop on the Mac, iPhone and iPad reads and writes it there; the autopilot dispatcher's AUTOPILOT_SETTINGS points there; CoachSteff/tabletop gets no more "update followed repos" commits.
-- Decision: Steff, 23 Dec 2026 09:32 via orchestrator 261222-smooth-carbon: "2. a", a new private CoachSteff/tabletop-settings, picked once on Mac, iPhone and iPad.
-- Notes: 2026-12-23 lead created CoachSteff/tabletop-settings (private) with .tabletop/settings.json byte-identical to CoachSteff/tabletop 8ff9afb (blob c8e202c); there was no autopilot key to carry; device steps sent to the orchestrator.
-- Waiting on: Steff, switching Settings repo on Mac, iPhone and iPad.
-- Checked: 2026-12-23.
-
-
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
 - Added: 2026-12-21 · source: Steff, release readiness (session 261215-rapid-gold)
 - Done when: the app declares `ITSAppUsesNonExemptEncryption = NO` and ships a PrivacyInfo.xcprivacy (no tracking, UserDefaults reason CA92.1); one script archives iOS and macOS and exports both with method app-store-connect, signed "Apple Distribution: CS Workx (BE)"; build number rises per upload; the same script uploads with `--upload` once the App Store Connect record exists.
@@ -148,6 +114,44 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-155 Make CoachSteff/tabletop public  `P2`
+- Added: 2026-12-23 · source: sprint 261223-sunny-quartz (history scan for B-154)
+- Done when: the public Tabletop repository's history holds no private repo list, client or partner name and no secret (scan of tree and every commit); `gh repo view --json visibility,licenseInfo` says PUBLIC and MIT; an anonymous clone works; the README renders with its badges and icon.
+- Notes: .tabletop/settings.json (Steff's followed repos, private ones with client and partner names) was changed in 16 commits: 66066e2, e464415, 162ccf9, c5717ce, f2b096a, f310cce, 934fb70, 8208b78, 797925e, 60d3dd8, f9438bc, a9790cb, 6a7922b, 386d9d2, 33a5f98, 8ff9afb. BACKLOG.md history also names the private client-studio repo.
+- Decision: Steff, 23 Dec 2026 09:32 via orchestrator 261222-smooth-carbon: "1. a (on CoachSteff, not on CS Workx)": a fresh public CoachSteff/tabletop from today's cleaned tree with one starting commit; the current repo with its full history stays private on CoachSteff under a new name. Order: B-156 and the switch on all three devices first.
+- Checked: 2026-12-23.
+- Done: 2026-12-23 · evidence: lead: old repo renamed CoachSteff/tabletop-history (private, full history, last commit 73b74dd release: v0.13.0); new CoachSteff/tabletop created from that tree without .tabletop/ as one commit 2d647c0 (author the GitHub noreply address, as Dayshade and Agentshade), scanned before the flip (fresh clone: 1 commit, no .tabletop path, no client, partner or THOC name, no secret); licence API MIT before the flip; visibility PUBLIC; anonymous clone works; README renders with icon and badges; release v0.13.0 with Tabletop-0.13.0.zip and Tabletop.zip, the latest/download zip has the same bytes as the build, spctl accepted (Notarized Developer ID) and stapler validate passes after quarantine; local clone: origin is the public repo, remote history the private one, branch history-main keeps the old main
+- Released: v0.13.0
+
+### B-156 Move the followed-repo settings to a private settings repo  `P2`
+- Added: 2026-12-23 · source: sprint 261223-sunny-quartz (CoachSteff/tabletop is Steff's live settings repo, SPEC.md:24)
+- Done when: a private repo holds .tabletop/settings.json with the same repos, otherRepos and autopilot key; Tabletop on the Mac, iPhone and iPad reads and writes it there; the autopilot dispatcher's AUTOPILOT_SETTINGS points there; CoachSteff/tabletop gets no more "update followed repos" commits.
+- Decision: Steff, 23 Dec 2026 09:32 via orchestrator 261222-smooth-carbon: "2. a", a new private CoachSteff/tabletop-settings, picked once on Mac, iPhone and iPad.
+- Notes: 2026-12-23 lead created CoachSteff/tabletop-settings (private) with .tabletop/settings.json byte-identical to CoachSteff/tabletop 8ff9afb (blob c8e202c); there was no autopilot key to carry; device steps sent to the orchestrator.
+- Checked: 2026-12-23.
+- Done: 2026-12-23 · evidence: lead created CoachSteff/tabletop-settings (private, GitHub private=true) with .tabletop/settings.json byte-identical to the old copy (blob c8e202c); Steff confirmed Mac, iPhone and iPad switched (09:56, via orchestrator); Mac prefs read by the lead: settingsRepo CoachSteff/tabletop-settings before and after installing 0.13.0; no settings commit reached the old repo after 22 Dec 15:12; the AUTOPILOT_SETTINGS pointer lives only in LeftBrain tabletop.md, updated to CoachSteff/tabletop-settings:.tabletop/settings.json (the dispatcher is not built yet)
+- Changelog: none, internal (the app change that goes with it is B-158)
+
+### B-154 Prepare Tabletop's repository for going public  `P2`
+- Added: 2026-12-23 · source: Steff, 23 Dec 2026 09:21 via orchestrator 261222-smooth-carbon ("We'll open source Tabletop"), the go-public skill
+- Done when: (1) LICENSE is the plain MIT text, "Copyright (c) 2026 Steff Vanhaverbeke", and GitHub's licence API reports MIT after the push; (2) TRADEMARKS.md reserves the CoachSteff name, logos and the "Designed by CoachSteff" signature (and the Tabletop name and app icon), lists the files that carry them, and names every bundled third-party asset with a licence that was looked up; (3) CONTRIBUTING.md says: educational example, copy and fork freely under MIT without the brand, issues and pull requests are closed without review, changes come only from Steff's backlog; (4) README.md in English starts with the icon, title, a coachsteff.live link, the notice linking CONTRIBUTING.md and shields.io badges that are true today, then what Tabletop is, how to build and test it, and links to the website, CHANGELOG and SPEC; (5) no tracked file outside the test fixtures holds a home path, and no tracked file names the private client-studio repo or any client or partner (git grep for both returns nothing); (6) issues and projects are off, homepage https://tabletop.coachsteff.live and a few topics are set on CoachSteff/tabletop; (7) swift test passes.
+- Notes: history scan 23 Dec found the private repo list in .tabletop/settings.json, so the flip itself is B-155.
+- Started: 2026-12-23
+- Sprint: 261223-sunny-quartz · worker: 261223-prime-salmon · attempt: 1 · model: claude-sonnet-5-6 · branch b-154
+- Released: v0.13.0
+- Done: 2026-12-23 · evidence: lead: LICENSE byte-identical to the reference MIT text in designed-by-coachsteff (2026 Steff Vanhaverbeke), GitHub licence API says MIT; TRADEMARKS.md, CONTRIBUTING.md and README.md read (brand, Tabletop name and icon reserved, Backlog.md fixture MIT and Simple Icons CC0 named); scan of the public tree: no home path outside fixtures copied from public repos, no client, partner or THOC name, only fake test tokens; design/references/settings-reference-1.png left out (a partner logo in a Dayshade wallpaper); issues and projects off, homepage and six topics set; swift test 440/440 on the merge, 447/447 after B-158; README renders on github.com/CoachSteff/tabletop with icon and badges · commits 94c5ae6, 94d1afb · worker 261223-prime-salmon, claude-sonnet-5-6, attempt 1
+
+### B-145 Give Tabletop its own bug and idea templates in the public feedback repo  `P3`
+- Added: 2026-12-22 · source: sprint 261222-long-reed (B-144: the feedback repo's templates list only Dayshade and Agentshade, so the site's feedback nav mails help@coachsteff.live for now)
+- Done when: CoachSteff/feedback has bug-report-tabletop.yml and idea-tabletop.yml (fields for app version, device and OS), the generic templates list Tabletop, and the site's Report a bug and Suggest an idea links open them.
+- Decision: Steff, 23 Dec 2026 09:21 via orchestrator 261222-smooth-carbon: "1. We'll open source Tabletop. So the answer is: Yes."
+- Sharpened: 2026-12-23 by lead 261223-sunny-quartz: (1) CoachSteff/feedback main has .github/ISSUE_TEMPLATE/bug-report-tabletop.yml and idea-tabletop.yml in the shape of the Dayshade ones, with app version, device (Mac, iPhone, iPad) and OS version fields, labels as the siblings use; (2) the generic bug-report.yml and idea.yml list Tabletop wherever they list Dayshade and Agentshade; (3) every Report a bug and Suggest an idea link on index.html, support.html and privacy.html opens https://github.com/CoachSteff/feedback/issues/new?template=<file>, and support.html says where feedback goes; help@coachsteff.live stays as the mail route; (4) the four template URLs answer 200 without login after the push; (5) vnu exit 0 and no broken local link on the three pages; (6) the live site shows the new links after publishing.
+- Started: 2026-12-23
+- Sprint: 261223-sunny-quartz · worker: 261223-apt-flood · attempt: 1 · model: claude-sonnet-5-6 · branch b-145
+- Checked: 2026-12-22.
+- Released: v0.13.0
+- Done: 2026-12-23 · evidence: lead: CoachSteff/feedback main 74d097d has bug-report-tabletop.yml (App, App version, Device Mac/iPhone/iPad, OS version, Steps, Expected; labels bug, tabletop) and idea-tabletop.yml in the Dayshade shape, the generic bug and idea forms and the README list Tabletop; all templates parse (ruby YAML); label tabletop created; the form renders in Steff's signed-in browser with both labels; template files answer 200 and issues/new redirects to sign-in exactly as Dayshade's does; vnu exit 0 on the three pages and style.css, check_links 47 local refs 0 problems; live tabletop.coachsteff.live serves the template links (index 3, support 4, privacy 3) and no feedback mailto with a subject; help@coachsteff.live stays on support.html · commits d545bb1 (merge on the private history) · worker 261223-apt-flood, claude-sonnet-5-6, attempt 1
+
 ### B-158 Keep the followed-repo list out of public repos  `P1`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz (going public: Tabletop/AppModel.swift:310 picks any repo named "tabletop" as settings repo when none is set, which after B-155 is the public one); orchestrator 261222-smooth-carbon asked for a guard
 - Done when: (1) with no settings repo set, the app picks a repo named "tabletop-settings" (never "tabletop"), and SPEC.md says so; (2) before it writes .tabletop/settings.json, the app refuses when the provider reports the repo as public (GitHub `private: false`; other providers by their own field, or a written reason why not), shows why in the Sync note in EN, NL and FR, and writes nothing; reading still works; (3) kit tests cover the default pick and the refusal (public refused, private written, unknown visibility handled as written down); (4) swift test and the Mac and iOS Simulator builds pass, no new warnings; (5) Steff's real preferences are untouched by test runs.
