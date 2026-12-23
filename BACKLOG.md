@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 166
+next_id: 167
 last_groomed: 2026-12-21
 ---
 
@@ -46,14 +46,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-fresh-sand · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-138
-
-### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
-- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
-- Checked: 2026-12-22, only Tabletop was checked in this sprint.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-witty-dune (lane D) · worker: 261223-ruby-plain · attempt: 2 · model: claude-sonnet-5-6 · branch s3-b-139
 
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
@@ -147,6 +139,12 @@ last_groomed: 2026-12-21
 
 ## Open
 
+### B-166 Make sure every device runs Tabletop 0.10.0 or later before the new-format switch  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-139 report, docs/backlog-format-readers.md)
+- Done when: before BacklogFormat.writesNewFormat is turned on in a real build, Settings on Steff's Mac, iPhone and iPad each shows 0.10.0 or later, written down with the date; an older Tabletop cannot move an item that has only checklists to Ready or Doing.
+- Notes: the other changes the report lists before the switch live in other repos (skills, public skills, workspace census script) and went to the orchestrator.
+- Checked: 2026-12-23.
+
 ### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
 - Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
@@ -176,6 +174,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
+- Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
+- Checked: 2026-12-22, only Tabletop was checked in this sprint.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: docs/backlog-format-readers.md names each reader with its source path and search commands, the dispatcher as not built; per reader command, exit code and result; spot-checked the sprint-sharpen diff (both ticks dropped, lines replaced) and project-census.ts:183 (requires a Done when); verdict: do not turn writesNewFormat on yet; no skill or script changed · commit 44a8832
+- Changelog: none, internal
+
 ### B-123 Say plainly when a save fails because the device is offline  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch (B-107 stub logs, lead review)
 - Done when: with no network, a failed settings or backlog save shows a plain sentence (no "NSURLErrorDomain error -1009") in EN, NL and FR; other errors unchanged; kit or stub test; both builds pass.
