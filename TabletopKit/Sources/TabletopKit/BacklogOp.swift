@@ -112,6 +112,8 @@ public enum BacklogRuleError: Error, Equatable, LocalizedError, Sendable {
     case needsReason(String)
     case needsAnswer(String)
     case notBlocked(String)
+    /// The question now names someone else.
+    case notWaitingOnYou(String)
     case useDoneOrDrop(String)
     case itemClosed(String)
     case inSprint(String)
@@ -141,6 +143,7 @@ public enum BacklogRuleError: Error, Equatable, LocalizedError, Sendable {
         case .needsReason(let id): return "Dropping \(id) needs a reason."
         case .needsAnswer(let id): return "Write an answer for \(id) first."
         case .notBlocked(let id): return "\(id) is not waiting on an answer."
+        case .notWaitingOnYou(let id): return "\(id) is no longer waiting on you for an answer."
         case .useDoneOrDrop(let id): return "Use Done or Drop to close \(id)."
         case .itemClosed(let id): return "\(id) is closed and can no longer change."
         case .inSprint(let id): return "\(id) is in a sprint: the sprint lead closes it."

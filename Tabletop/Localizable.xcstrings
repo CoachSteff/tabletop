@@ -33,6 +33,22 @@
         }
       }
     },
+    "%@ is no longer waiting on you for an answer." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’attend plus de réponse de votre part."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wacht niet langer op een antwoord van jou."
+          }
+        }
+      }
+    },
     "%@ is not a private repo, so Tabletop does not write your list of followed repos there. Pick a private settings repo." : {
       "localizations" : {
         "fr" : {
@@ -2021,6 +2037,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kies een repo uit de lijst, of voeg er toe met %@."
+          }
+        }
+      }
+    },
+    "Clear answer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer la réponse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Antwoord wissen"
           }
         }
       }
@@ -5437,6 +5469,22 @@
         }
       }
     },
+    "Save the rest without the answer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le reste sans la réponse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De rest bewaren zonder het antwoord"
+          }
+        }
+      }
+    },
     "Save token" : {
       "localizations" : {
         "fr" : {
@@ -6391,6 +6439,22 @@
         }
       }
     },
+    "The question no longer waits on you, so your answer can no longer be sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La question ne vous attend plus, votre réponse ne peut donc plus être envoyée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De vraag wacht niet meer op jou, dus je antwoord kan niet meer verstuurd worden."
+          }
+        }
+      }
+    },
     "The scopes and versions Tabletop works with on each service." : {
       "localizations" : {
         "fr" : {
@@ -6599,6 +6663,38 @@
         }
       }
     },
+    "This item is closed, so your answer can no longer be sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément est clôturé, votre réponse ne peut donc plus être envoyée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item is afgesloten, dus je antwoord kan niet meer verstuurd worden."
+          }
+        }
+      }
+    },
+    "This item is in a sprint now, so your answer can no longer be sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément fait maintenant partie d’un sprint, votre réponse ne peut donc plus être envoyée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item zit nu in een sprint, dus je antwoord kan niet meer verstuurd worden."
+          }
+        }
+      }
+    },
     "This item is in a sprint. The sprint skill owns its sprint line." : {
       "localizations" : {
         "fr" : {
@@ -6611,6 +6707,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit item zit in een sprint. De sprintskill beheert de sprintregel ervan."
+          }
+        }
+      }
+    },
+    "This item is no longer Blocked, so your answer can no longer be sent." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément n’est plus dans Blocked, votre réponse ne peut donc plus être envoyée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item staat niet meer in Blocked, dus je antwoord kan niet meer verstuurd worden."
           }
         }
       }

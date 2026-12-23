@@ -160,6 +160,56 @@ import Testing
         #expect(throws: BacklogRuleError.notBlocked("B-002")) { try ops.reduce(moved) { try $0.applying($1) } }
     }
 
+    // MARK: B-127, a typed answer that can no longer be sent
+
+    /// The sheet's form: notes changed and an answer typed while B-002 waited on Steff.
+    private func typed() throws -> ItemEdit {
+        var edit = ItemEdit(try #require(BacklogDocument(parsing: Self.file).item("B-002")))
+        edit.notes = "three candidates"
+        edit.answer = "Tabletop"
+        return edit
+    }
+
+    private static let newer: [(BacklogOp, UnsentAnswer, BacklogRuleError)] = [
+        (.move(id: "B-002", to: .ready, index: nil, date: "2026-12-22"), .leftBlocked, .notBlocked("B-002")),
+        (.setField(id: "B-002", key: "Waiting on", value: "vendor, the invoice"), .notForYou, .notWaitingOnYou("B-002")),
+    ]
+
+    @Test(arguments: newer)
+    func anAnswerThatCanNoLongerBeSentIsClearedOrLeftOutNeverDropped(_ op: BacklogOp, _ reason: UnsentAnswer, _ refusal: BacklogRuleError) throws {
+        let doc = try BacklogDocument(parsing: Self.file).applying(op)
+        let item = try #require(doc.item("B-002")), kind = try #require(doc.sectionKind(of: "B-002"))
+        var edit = try typed()
+        #expect(edit.unsentAnswer(for: item, in: kind, locked: false, name: "Steff") == reason)
+        #expect(reason.canSaveTheRest)
+        // Apply as it is refuses, and so does an action with the form's draft.
+        #expect(throws: refusal) { try edit.ops(for: item, in: kind, date: "2026-12-22", name: "Steff").reduce(doc) { try $0.applying($1) } }
+        #expect(throws: refusal) {
+            try doc.ops(.drop(reason: "not wanted"), on: "B-002", draft: edit, date: "2026-12-22", name: "Steff").reduce(doc) { try $0.applying($1) }
+        }
+        // Saving the rest writes the other edit and no answer.
+        let rest = try edit.withoutAnswer.ops(for: item, in: kind, date: "2026-12-22", name: "Steff")
+        #expect(rest == [.setField(id: "B-002", key: "Notes", value: "three candidates")])
+        #expect(try !rest.reduce(doc) { try $0.applying($1) }.text.contains("- Answer:"))
+        #expect(edit.answer == "Tabletop")
+        // Clearing makes Apply work again.
+        edit.answer = ""
+        #expect(edit.unsentAnswer(for: item, in: kind, locked: false, name: "Steff") == nil)
+        #expect(try edit.ops(for: item, in: kind, date: "2026-12-22", name: "Steff") == rest)
+    }
+
+    @Test func anUnsentAnswerIsOnlyReportedWhenThereIsOne() throws {
+        let item = try #require(BacklogDocument(parsing: Self.file).item("B-002"))
+        var edit = try typed()
+        #expect(edit.unsentAnswer(for: item, in: .blocked, locked: false, name: "Steff") == nil)
+        #expect(try edit.ops(for: item, in: .blocked, date: "2026-12-22", name: "Steff").last == .answer(id: "B-002", text: "Tabletop", date: "2026-12-22"))
+        #expect(edit.unsentAnswer(for: item, in: .done, locked: false, name: "Steff") == .closed)
+        #expect(edit.unsentAnswer(for: item, in: .doing, locked: true, name: "Steff") == .inSprint)
+        #expect(!UnsentAnswer.closed.canSaveTheRest && !UnsentAnswer.inSprint.canSaveTheRest)
+        edit.answer = " \n"
+        #expect(edit.unsentAnswer(for: item, in: .ready, locked: false, name: "Steff") == nil)
+    }
+
     @Test func commitMessageIsAnswerID() throws {
         var s = EditSession(base: BacklogDocument(parsing: Self.file), sha: "rev-a")
         try s.perform(.answer(id: "B-002", text: "Tabletop", date: "2026-12-21"))
