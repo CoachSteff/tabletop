@@ -6,6 +6,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Changed
 
+- The refusal to move an item to Ready or Doing names both ways to give it criteria, a Done when or an acceptance criterion, and the English checklist heading reads Definition of Done (B-138).
 - The README notice names the Tabletop name and icon as reserved, beside the CoachSteff brand (B-162).
 
 ### Fixed

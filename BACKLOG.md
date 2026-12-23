@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 167
+next_id: 169
 last_groomed: 2026-12-21
 ---
 
@@ -38,14 +38,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-sunny-topaz (lane A) · worker: pending · attempt: 1
-
-### B-138 Make the app's wording match the checklists  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
-- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
-- Checked: 2026-12-22.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-fresh-sand · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-138
 
 ### B-135 Check repos without a backlog again on refresh  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane B (B-103/B-104/B-110 review), code reading, not reproduced
@@ -111,14 +103,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-23
 - Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-warm-zinc · attempt: 1 · model: claude-opus-5-6 · branch s3-b-127
 
-### B-125 Undo a format upgrade together with the edit that needed it  `P3`
-- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
-- Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.
-- Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
-- Started: 2026-12-23
-- Sprint: lead 261223-calm-crystal · sprint session 261223-zesty-bison (lane B) · worker: 261223-quiet-clover · attempt: 1 · model: claude-sonnet-5-6 · branch s3-b-125
-
 ### B-124 Keep names and times as typed in the autopilot form on iPhone  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane D (B-114 review, code reading, not reproduced)
 - Done when: on the iPhone, a lower-case runner name and model name that autocorrect would change stay as typed in Runner, Model, At, Hours and Paused at; Reason keeps normal typing help; both builds pass.
@@ -137,7 +121,18 @@ last_groomed: 2026-12-21
 
 ## Ready
 
+### B-167 Keep edits right when Steff undoes during a save  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
+- Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
+- Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
+- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
+
 ## Open
+
+### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
+- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
+- Checked: 2026-12-23, only reachable with -demo.
 
 ### B-166 Make sure every device runs Tabletop 0.10.0 or later before the new-format switch  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-139 report, docs/backlog-format-readers.md)
@@ -174,6 +169,21 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-125 Undo a format upgrade together with the edit that needed it  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-120 review)
+- Done when: a kit test shows that undoing, or losing to a conflict, the only edit that needed the format upgrade leaves the file without the format_version key; must be done before BacklogFormat.writesNewFormat is ever turned on in a real build.
+- Checked: 2026-12-22, only reachable with the switch on (tests and -demo).
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: FormatVersionTests cover undo, keepTheirs, sprint-lock skip and the last-of-two case (lane re-ran with main's EditSession.swift: new tests fail); swift test 456/456 and both Debug builds on merged main; writesNewFormat unchanged · commit 59c3851
+- Changelog: none, internal
+
+### B-138 Make the app's wording match the checklists  `P3`
+- Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review)
+- Done when: the refusal for Ready or Doing names both ways (a Done when or an acceptance criterion) in EN, NL and FR, and the English heading reads "Definition of Done" like the file; both builds pass.
+- Checked: 2026-12-22.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
+- Done: 2026-12-23 · evidence: lead: merged main has the refusal naming a Done when or an acceptance criterion in EN/NL/FR (Localizable.xcstrings:426-437, kit test refusalNamesBothKindsOfCriteria), English heading 'Definition of Done' in ChecklistSection.swift:8 and UpstreamBoardView.swift:283; swift test 456/456 and both Debug builds on merged main · commit 1d8207b
+
 ### B-139 Check that every other reader of BACKLOG.md accepts the new format  `P3`
 - Added: 2026-12-22 · source: sprint 261222-spry-finch, lane C (B-121 review); needed before BacklogFormat.writesNewFormat is ever turned on, with B-125
 - Done when: each reader (autopilot dispatcher, sprint, backlog and release skills, any script) is named with its source, and a file with format_version, a Depends on line and both checklists passes through each unchanged and without an error.
