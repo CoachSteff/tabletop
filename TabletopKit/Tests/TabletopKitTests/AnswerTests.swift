@@ -72,6 +72,16 @@ import Testing
         #expect(rest.filter { !$0.isEmpty }.isEmpty)
     }
 
+    /// B-129: the answer goes below the whole question, not between its lines.
+    @Test func anAnswerGoesAfterTheLastLineOfTheQuestion() throws {
+        let question = "- Waiting on: Steff, Tabletop or Backlog Desk?\n  The domain is free for both,\n  so only the name counts.\n"
+        let file = "## Ready\n\n## Blocked\n\n### B-002 Pick a name  `P1`\n- Done when: the name is in the README\n\(question)- Checked: 2026-12-10\n"
+        let doc = try BacklogDocument(parsing: file).applying(.answer(id: "B-002", text: "Tabletop", date: "2026-12-21"))
+        #expect(doc.text == "## Ready\n\n### B-002 Pick a name  `P1`\n- Done when: the name is in the README\n\(question)- Answer: 2026-12-21 Tabletop\n- Checked: 2026-12-10\n\n## Blocked\n")
+        #expect(doc.item("B-002")?.answered(in: .ready) == AnsweredQuestion(
+            question: "Steff, Tabletop or Backlog Desk? The domain is free for both, so only the name counts.", answer: "2026-12-21 Tabletop"))
+    }
+
     @Test func multiLineAnswerIsFlattenedAndEmptyIsRefused() throws {
         let doc = try BacklogDocument(parsing: Self.file).applying(.answer(id: "B-002", text: "  Tabletop,\n  because\tit is short \n\n", date: "2026-12-21"))
         #expect(doc.item("B-002")?.field("Answer") == "2026-12-21 Tabletop, because it is short")

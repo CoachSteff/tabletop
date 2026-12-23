@@ -304,7 +304,7 @@ extension BacklogDocument {
                 throw BacklogRuleError.needsWaitingOn(id)
             }
             guard to == .open || item.hasCriteria else { throw BacklogRuleError.needsDoneWhen(id) }
-            item.body.insert("- Answer: \(date) \(flat)", at: at + 1)
+            item.body.insert("- Answer: \(date) \(flat)", at: item.end(ofFieldAt: at))
             if to == .open { item.setField("Checked", date) }
             sections[loc.section].items.remove(at: loc.index)
             sections[ensureSection(to)].items.insert(item, at: 0)
