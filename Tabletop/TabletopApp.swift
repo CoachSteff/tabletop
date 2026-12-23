@@ -1,4 +1,5 @@
 import SwiftUI
+import TabletopKit
 
 @main
 struct TabletopApp: App {
@@ -62,6 +63,7 @@ struct TabletopApp: App {
             RepoListCommands()
             AddReposCommands(model: model)
             FindInBacklogCommands()
+            BoardLayoutCommands()
             CommandGroup(replacing: .help) {
                 Button(language.locale.text("Tabletop Help")) { model.showHelp = true }
             }
@@ -146,4 +148,5 @@ struct FindInBacklog { let focus: () -> Void }
 extension FocusedValues {
     @Entry var repoListColumns: Binding<NavigationSplitViewVisibility>?
     @Entry var findInBacklog: FindInBacklog?
+    @Entry var boardLayout: Binding<BoardLayout>?
 }
