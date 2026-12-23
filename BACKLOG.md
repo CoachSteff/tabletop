@@ -106,11 +106,6 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-22, seen in session 261222-golden-bison data/logs/after-retry.log.
 - Promoted: 2026-12-23 · by: sprint 261223-steady-coyote (was in Doing with no Sprint or Started line, so nobody was working it)
 
-### B-161 Replace the home path in the Dayshade test fixture  `P3`
-- Added: 2026-12-23 · source: lead 261223-sunny-quartz finding, via orchestrator 261222-smooth-carbon
-- Done when: TabletopKit/Tests/TabletopKitTests/Fixtures/dayshade-BACKLOG-bab8c29.md holds no /Users/ path; `swift test` in TabletopKit passes.
-- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
-
 ## Open
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
@@ -141,6 +136,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-161 Replace the home path in the Dayshade test fixture  `P3`
+- Added: 2026-12-23 · source: lead 261223-sunny-quartz finding, via orchestrator 261222-smooth-carbon
+- Done when: TabletopKit/Tests/TabletopKitTests/Fixtures/dayshade-BACKLOG-bab8c29.md holds no /Users/ path; `swift test` in TabletopKit passes.
+- Promoted: 2026-12-23 · by: sprint 261223-steady-coyote · confirmed: 2026-12-23 (Steff, via orchestrator 261222-smooth-carbon)
+- Done: 2026-12-23 · evidence: lead replaced the home path on lines 38 and 42 with ~/Developer/homebrew-tap; `grep -c /Users/` on the fixture prints 0; `swift test` in TabletopKit: 447 tests in 38 suites passed
+- Changelog: none, internal
+
 ### B-160 Keep the THOC label out of the public reference screenshots  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-154 worker 261223-prime-salmon (design/references/settings-reference-3.png, an Agentshade capture, shows the memory labels COACHSTEFF, LEFTBRAIN, CS WORKX and "THOC 15")
 - Done when: design/references/ in the public tree holds no capture showing a THOC label or logo.
