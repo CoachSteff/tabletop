@@ -57,6 +57,10 @@ final class AppModel {
     var connections = ConnectionList(ids: UserDefaults.app.stringArray(forKey: "connections") ?? []) {
         didSet { if !demo { UserDefaults.app.set(connections.ids, forKey: "connections") } }
     }
+    /// How each board is shown (B-163). The sample's choices last as long as the sample does.
+    var boardLayouts = AppModel.savedLayouts() {
+        didSet { if !sample { UserDefaults.app.set(boardLayouts.stored, forKey: BoardLayouts.storageKey) } }
+    }
     var startScreen: StartScreen { StartScreen(hasGitHubToken: hasToken, connections: connections) }
     /// The repo list offers the ways to connect. Sample repos are there to look around, so they hide it;
     /// repos still followed after the last connection was removed do not.
@@ -206,6 +210,10 @@ final class AppModel {
             accountName: account)
         if saved == nil { defaults.set(name, forKey: OwnerName.storageKey) }
         return name
+    }
+
+    private static func savedLayouts() -> BoardLayouts {
+        BoardLayouts(stored: UserDefaults.app.dictionary(forKey: BoardLayouts.storageKey))
     }
 
     static var today: String {
@@ -387,6 +395,7 @@ final class AppModel {
         showWaiting = false
         showAutopilot = false
         sample = false
+        boardLayouts = Self.savedLayouts()
         available = []
         justFollowed = []
         followed = (UserDefaults.app.stringArray(forKey: "followed") ?? []).compactMap(RepoRef.init(id:))

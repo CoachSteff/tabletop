@@ -101,7 +101,6 @@ struct BacklogList: View {
     @Environment(AppModel.self) private var model
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var sizeClass
-    @Environment(\.dynamicTypeSize) private var typeSize
     let repo: RepoRef
     let session: EditSession
 
@@ -119,6 +118,8 @@ struct BacklogList: View {
     /// `collapsed` is left alone, so clearing it brings back the sections as they were.
     @State private var query = ""
     @FocusState private var searchFocused: Bool
+    /// An iPad board with little room for its toolbar.
+    @State private var narrow = false
 
     private var searching: Bool { !BacklogSearch.isEmpty(query) }
 
@@ -137,14 +138,17 @@ struct BacklogList: View {
         return nil
     }
 
-    var body: some View {
+    /// How this board is shown, kept per board.
+    private var layout: Binding<BoardLayout> {
+        Binding { model.boardLayouts[repo] } set: { model.boardLayouts[repo] = $0 }
+    }
+
+    private var list: some View {
         List {
             let warnings = doc.guidelineWarnings
             if !warnings.isEmpty {
                 Section {
-                    ForEach(warnings, id: \.self) { w in
-                        Label(w.text(locale), systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.callout)
-                    }
+                    ForEach(warnings, id: \.self) { WarningLabel(warning: $0) }
                 }
             }
             // One flat list with the section headers as rows, so the List's own drag-to-move
@@ -162,6 +166,16 @@ struct BacklogList: View {
             }
         }
         .environment(\.defaultMinListRowHeight, density.minRowHeight(system: systemMinRowHeight))
+    }
+
+    var body: some View {
+        // The view chosen in the toolbar. Search, sheets, prompts and toolbar are around it, the same for each.
+        Group {
+            switch layout.wrappedValue {
+            case .list: list
+            case .kanban: KanbanBoard(repo: repo, doc: doc, query: query, editing: $editing, prompt: $prompt) { place($0, into: $1, at: nil) }
+            }
+        }
         // Above the List, not a row in it: a row inserted on a pause kept its old height on the Mac and was cut off.
         .safeAreaInset(edge: .top, spacing: 0) {
             if let pause = autopilotPause {
@@ -177,18 +191,26 @@ struct BacklogList: View {
             }
         }
         .overlay {
-            if searching && rows.isEmpty {
+            if nothingFound {
                 ContentUnavailableView {
                     Label("No matching items", systemImage: "magnifyingglass")
                 } description: {
-                    Text("No item in this backlog has \u{201C}\(query)\u{201D} in its ID or title.")
+                    if BacklogSearch.results(in: doc, query: query).isEmpty {
+                        Text("No item in this backlog has \u{201C}\(query)\u{201D} in its ID or title.")
+                    } else {
+                        Text("Only dropped items match. The list shows them.")
+                    }
                 }
             }
         }
         .searchable(text: $query, prompt: Text("Find in backlog"))
         .searchFocused($searchFocused)
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
+        .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
+        #if os(iOS)
+        .onGeometryChange(for: Bool.self) { $0.size.width < 700 } action: { narrow = $0 }
+        #endif
         // A Mac sheet is its own window and does not inherit the locale, so each sheet gets it here.
         .sheet(isPresented: $adding) { AddItemView(repo: repo).appLanguage() }
         .sheet(item: Binding(get: { editing.map(EditingID.init) }, set: { editing = $0?.id })) { e in
@@ -216,6 +238,13 @@ struct BacklogList: View {
             if let i = args.firstIndex(of: "-demoAutopilot"), i + 1 < args.count, args[i + 1] == repo.name { showingAutopilot = true }
         }
         #endif
+    }
+
+    /// Whether the search leaves the shown view empty.
+    private var nothingFound: Bool {
+        guard searching else { return false }
+        let found = BacklogSearch.results(in: doc, query: query).map(\.kind)
+        return layout.wrappedValue == .kanban ? Set(found).isDisjoint(with: BoardLayout.kanbanColumns) : found.isEmpty
     }
 
     /// Headers and the items of expanded sections, in file order; while searching, only the
@@ -320,12 +349,12 @@ struct BacklogList: View {
         place(item.id, into: kind, at: slot - headerAt - 1)
     }
 
-    /// Place an item at `index` in a section: reorder within it, move between open sections,
-    /// or ask first when a rule needs it.
-    private func place(_ id: String, into kind: SectionKind, at index: Int) {
+    /// Place an item at `index` in a section, or at its end: reorder within it, move between open sections,
+    /// or ask first when a rule needs it. Every view moves items through here.
+    private func place(_ id: String, into kind: SectionKind, at index: Int?) {
         guard let from = doc.sectionKind(of: id) else { return }
         if from == kind {
-            if doc.items(in: kind).firstIndex(where: { $0.id == id }) != index {
+            if let index, doc.items(in: kind).firstIndex(where: { $0.id == id }) != index {
                 model.perform(.reorder(id: id, index: index), in: repo)
             }
             return
@@ -376,11 +405,13 @@ struct BacklogList: View {
             }
             saveStatus
         }
+        ToolbarItem(placement: .primaryAction) { BoardLayoutPicker(layout: layout, compact: sizeClass == .compact) }
     }
 
-    /// On iPhone at the accessibility text sizes the words of the save state do not fit beside + and More,
-    /// and iOS then moves them into the "..." menu. VoiceOver still says them.
-    private var shortSaveStatus: Bool { sizeClass == .compact && typeSize.isAccessibilitySize }
+    /// On iPhone the words of the save state do not fit beside +, More and the view button in every language,
+    /// and iOS then moves them into the "..." menu. On an iPad the same goes for Kanban, whose title is on the bar,
+    /// beside the repo list in an upright window. VoiceOver still says them.
+    private var shortSaveStatus: Bool { sizeClass == .compact || (narrow && layout.wrappedValue == .kanban) }
 
     /// Changes save by themselves; this only says how far that got, and offers Retry when it failed.
     @ViewBuilder
@@ -400,12 +431,13 @@ struct BacklogList: View {
                 Button { model.message = error } label: {
                     let mark = Label("Not saved", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.red)
-                    // On iPhone the words push this and Retry into the "..." menu in Dutch and French; VoiceOver still says them.
-                    if sizeClass == .compact { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
+                    if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
                 }
                 .help(error(locale))
-                Button("Retry") { Task { await model.save(repo) } }
-                    .keyboardShortcut("s", modifiers: .command)
+                Button { Task { await model.save(repo) } } label: {
+                    if shortSaveStatus { Label("Retry", systemImage: "arrow.clockwise") } else { Text("Retry") }
+                }
+                .keyboardShortcut("s", modifiers: .command)
             }
             // Without this the Mac toolbar gives both buttons the name of the first one.
             .accessibilityElement(children: .contain)
@@ -424,8 +456,10 @@ struct BacklogList: View {
                 .toolbarTextInset()
                 .help("Saves to GitHub by itself a few seconds after your last change.")
         } else {
-            Label("Saved", systemImage: "checkmark")
-                .labelStyle(.titleAndIcon)
+            Group {
+                let mark = Label("Saved", systemImage: "checkmark")
+                if shortSaveStatus { mark.labelStyle(.iconOnly) } else { mark.labelStyle(.titleAndIcon) }
+            }
                 .foregroundStyle(.secondary)
                 .fixedSize()
                 .toolbarTextInset()
@@ -481,22 +515,13 @@ struct ItemRow: View {
                     .strikethrough(kind == .dropped)
                     .foregroundStyle(kind.isClosed ? .secondary : .primary)
                 Spacer(minLength: 4)
-                if let age = item.checkAge(in: kind, today: AppModel.today), age.isStale {
-                    Image(systemName: "clock.badge.exclamationmark")
-                        .foregroundStyle(.orange)
-                        .accessibilityLabel(age.staleLabel(locale))
-                        .help(age.staleLabel(locale))
-                }
+                StaleMark(item: item, kind: kind)
                 if let p = item.priority { PriorityBadge(priority: p) }
             }
             if let line = detail {
                 Text(line).font(previewFont).foregroundStyle(.secondary).lineLimit(density.secondaryLineLimit)
             }
-            if locked {
-                Label("In a sprint: the sprint lead closes it", systemImage: "lock.fill").font(.caption2).foregroundStyle(.blue)
-            } else if item.sprint != nil {
-                Label("In a sprint", systemImage: "figure.run").font(.caption2).foregroundStyle(.blue)
-            }
+            SprintMark(item: item, locked: locked)
             if let marker = item.agentMarker(in: kind, name: model.waitingName) { AgentMarkerLabel(marker: marker) }
         }
         .padding(.vertical, density.rowPadding)
@@ -529,6 +554,45 @@ struct ItemRow: View {
     private var criteria: String? {
         let lines = item.checklist(.acceptance)
         return lines.isEmpty ? nil : locale.text("\(lines.count { $0.checked }) of \(lines.count) acceptance criteria checked")
+    }
+}
+
+/// A guideline the backlog does not keep, above the items in every view.
+struct WarningLabel: View {
+    @Environment(\.locale) private var locale
+    let warning: BacklogWarning
+
+    var body: some View {
+        Label(warning.text(locale), systemImage: "exclamationmark.triangle").foregroundStyle(.orange).font(.callout)
+    }
+}
+
+/// Shows when an Open or Blocked item was not checked for too long.
+struct StaleMark: View {
+    @Environment(\.locale) private var locale
+    let item: BacklogItem
+    let kind: SectionKind
+
+    var body: some View {
+        if let age = item.checkAge(in: kind, today: AppModel.today), age.isStale {
+            Image(systemName: "clock.badge.exclamationmark")
+                .foregroundStyle(.orange)
+                .accessibilityLabel(age.staleLabel(locale))
+                .help(age.staleLabel(locale))
+        }
+    }
+}
+
+struct SprintMark: View {
+    let item: BacklogItem
+    let locked: Bool
+
+    var body: some View {
+        if locked {
+            Label("In a sprint: the sprint lead closes it", systemImage: "lock.fill").font(.caption2).foregroundStyle(.blue)
+        } else if item.sprint != nil {
+            Label("In a sprint", systemImage: "figure.run").font(.caption2).foregroundStyle(.blue)
+        }
     }
 }
 

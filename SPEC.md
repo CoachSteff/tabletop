@@ -169,6 +169,11 @@ following the format and rules of the global `backlog` skill
   another section; a drop that a rule needs more for first asks for it (Waiting on, evidence,
   reason) or is refused with the rule's message. Moving also goes through the item's menu or a
   swipe. On iOS the item menu lives in the item detail, since a long press starts the drag.
+- The backlog view has a list and a Kanban view of the same items, chosen in its toolbar (⌘1, ⌘2);
+  search, sheets, questions and rules are the same in both. Kanban has a column for Doing, Ready, Open,
+  Blocked and Done; a card dropped on another column goes to its end, and at iPhone width one column shows
+  at a time and cards move through their menu. Each board keeps its own choice on the device, by repo id;
+  a value this version does not know reads as the list.
 - Item detail: title, priority, Done when, both checklists, Notes, Waiting on, Depends on (links), dates,
   read-only sprint badge.
 - Add item: title, priority, optional Done when. Lands in Open, or Ready if Done when is filled.
