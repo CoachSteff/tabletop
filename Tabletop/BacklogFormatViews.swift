@@ -166,7 +166,7 @@ struct FormatBar: View {
 }
 
 /// Keeps a repo's board while a sheet on it is open, so nothing typed in the sheet is lost when a refresh finds
-/// that BACKLOG.md can no longer be read.
+/// that BACKLOG.md can no longer be read, and a task sheet stays open when one finds a new BACKLOG.md.
 private struct BoardKeeper: ViewModifier {
     @Environment(AppModel.self) private var model
     @State private var id = UUID()
