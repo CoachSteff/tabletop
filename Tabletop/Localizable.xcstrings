@@ -423,18 +423,18 @@
         }
       }
     },
-    "%@ needs a 'Done when' before it can be Ready or Doing." : {
+    "%@ needs a 'Done when' or an acceptance criterion before it can be Ready or Doing." : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ doit avoir un « Terminé quand » avant de passer en Ready ou Doing."
+            "value" : "%@ doit avoir un « Terminé quand » ou un critère d’acceptation avant de passer en Ready ou Doing."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ heeft een ‘Klaar als’ nodig voor het naar Ready of Doing kan."
+            "value" : "%@ heeft een ‘Klaar als’ of een acceptatiecriterium nodig voor het naar Ready of Doing kan."
           }
         }
       }
@@ -2579,7 +2579,7 @@
         }
       }
     },
-    "Definition of done" : {
+    "Definition of Done" : {
       "localizations" : {
         "fr" : {
           "stringUnit" : {

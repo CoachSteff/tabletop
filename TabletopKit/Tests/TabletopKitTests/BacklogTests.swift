@@ -106,6 +106,11 @@ let today = "2026-12-06"
     #expect(throws: BacklogRuleError.needsDoneWhen("B-006")) { try doc.applying(.setField(id: "B-006", key: "Done when", value: "")) }
 }
 
+@Test func refusalNamesBothKindsOfCriteria() {
+    #expect(BacklogRuleError.needsDoneWhen("B-007").errorDescription
+        == "B-007 needs a 'Done when' or an acceptance criterion before it can be Ready or Doing.")
+}
+
 @Test func doneAndDropKeepTheRecord() throws {
     // B-005 is in a sprint, so the app closes B-006 and drops B-007 instead (B-024).
     var doc = BacklogDocument(parsing: sample)
