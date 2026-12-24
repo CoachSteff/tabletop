@@ -216,8 +216,11 @@ struct BacklogList: View {
                 }
             }
         }
-        .searchable(text: $query, prompt: Text("Find in backlog"))
+        .searchable(text: $query, prompt: searchPrompt)
         .searchFocused($searchFocused)
+        #if os(macOS)
+        .background { SearchFieldWidth(on: narrow, views: BoardLayout.offered.count, name: locale.text("Find in backlog")) }
+        #endif
         .focusedSceneValue(\.findInBacklog, FindInBacklog { searchFocused = true })
         .focusedSceneValue(\.boardLayout, layout)
         .toolbar { toolbar }
@@ -435,6 +438,14 @@ struct BacklogList: View {
         #else
         sizeClass == .compact || (narrow && (layout.wrappedValue != .list || threeViews))
         #endif
+    }
+
+    /// Beside three views on a small Mac window the French words do not fit; VoiceOver still says them in full.
+    private var searchPrompt: Text {
+        #if os(macOS)
+        if narrow && threeViews { return Text("Find in backlog, little room") }
+        #endif
+        return Text("Find in backlog")
     }
 
     /// With Flow the view control takes more room: beside "12 non enregistrés" it was squeezed on an upright iPad.
