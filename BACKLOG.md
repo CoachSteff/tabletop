@@ -1,19 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 194
+next_id: 195
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
-- Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
-- Done when (sharpened 2026-12-24): (1) Mac, 900 pt window with the repo list showing, List and Kanban: search field, save state and view control all on the bar, none behind >>, at rest, with the search field focused and empty, and with a search typed; (2) the same for Saved, an unsaved count, Saving and Not saved with Retry, in EN, NL and FR, the search field a field and not only a magnifier; (3) it holds with two views and with three (Flow on); (4) at 1300 pt the bar looks as before, iPhone and iPad unchanged; (5) VoiceOver names, help tags, Cmd-F, Cmd-S, Cmd-1/2 unchanged; (6) light and dark, both builds and kit tests pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-lively-eagle · attempt: 1 · model: claude-opus-5-6 · branch s4-b-176
-
 ### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
 - Depends on: B-164
@@ -44,6 +36,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-194 Keep the board's bar complete at other Mac window widths  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-176 measurements)
+- Done when: the search field, save state and view control stay on the bar from 780 to 1300 pt, with the repo list shown and hidden, two and three views, EN, NL and FR; both builds pass.
+- Notes: with two views a window of about 1000 pt writes the save state in words and the search shrinks to a button when Not saved shows (French); with three views the same at 900 pt with the repo list hidden, and below about 884 pt a focused search still pushes controls behind >>. B-176 made the French prompt read Chercher when three views leave too little room; VoiceOver keeps the full words.
+- Checked: 2026-12-24.
 
 ### B-192 Keep Create in place when its edit is undone before it was saved  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-170 review, code reading, not run)
@@ -138,6 +136,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
+- Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Mac, 900 pt window with the repo list showing, List and Kanban: search field, save state and view control all on the bar, none behind >>, at rest, with the search field focused and empty, and with a search typed; (2) the same for Saved, an unsaved count, Saving and Not saved with Retry, in EN, NL and FR, the search field a field and not only a magnifier; (3) it holds with two views and with three (Flow on); (4) at 1300 pt the bar looks as before, iPhone and iPad unchanged; (5) VoiceOver names, help tags, Cmd-F, Cmd-S, Cmd-1/2 unchanged; (6) light and dark, both builds and kit tests pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: lane B saw 360 bars at 900 pt in light and dark (two and three views; List, Kanban, Flow; Saved, unsaved, Saving, Not saved with Retry; at rest, focused, typed; EN, NL, FR), all on the bar with the search as a field (session 261224-lively-eagle data/sheets/); lead saw the French three-view Not saved captures with the search focused, also with a 26-character repo name (lively-eagle data/full/light-fr-three-list-failed-focus.png, brave-frost data/b176/mac/long-branch-three-failed-focus.png); 1300 pt pixel-identical to before; layout code macOS-only; VoiceOver names unchanged apart from the search now being a field; swift test 567/567 and both Debug builds on merged main fa77d7e; macOS 15 and 26 not tested · commit fa77d7e
+
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
 - Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
