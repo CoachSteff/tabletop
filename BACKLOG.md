@@ -9,14 +9,16 @@ last_groomed: 2026-12-21
 ### B-167 Keep edits right when Steff undoes during a save  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
 - Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a kit test: edit, save on its way, undo, new edit, save lands: the new edit is unsaved and the undone one is absent from the text the next save writes; (2) the same when the undo leaves no other edits (the session still counts as unsaved and saves) and when the undone edit is an add whose ID the new add reuses; (3) discard during a save followed by a new edit keeps the new edit; (4) edits made during a save without undo, and a conflict merge after it, behave as before; (5) the app uses the kit logic, no separate bookkeeping in AppModel; swift test and both builds pass.
 - Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-167
+- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-crisp-swamp · attempt: 1 · model: claude-opus-5-6 · branch s4-b-167
 
 ### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
 - Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a kit test maps timeout, unknown host, cannot connect and lost connection to service unreachable, leaving the three offline codes and every other error as before; (2) the sentence names the service, does not blame the device, and has EN, NL and FR in the catalogue and in the built app's strings; (3) both builds pass.
 - Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
@@ -25,6 +27,7 @@ last_groomed: 2026-12-21
 ### B-181 Tell a lost repo from a lost file  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
 - Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
+- Done when (sharpened 2026-12-24): (1) one kit test each for GitHub, GitLab and Forgejo: a repo no longer visible gives an access outcome, not file gone; (2) a file gone in a visible repo still gives gone; (3) EN, NL and FR; both builds pass.
 - Notes: GitHub answers 404 for both cases.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
@@ -33,14 +36,16 @@ last_groomed: 2026-12-21
 ### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
 - Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
+- Done when (sharpened 2026-12-24): (1) status and body of the real contents PUT with an old sha on a deleted file recorded verbatim in the session data folder; (2) the MissingFileTests stub answers the same and passes; if GitHub accepts it, an ordinary save no longer recreates the file without asking, with a kit test; (3) the throwaway repo is confirmed gone.
 - Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. Steff allowed it 2026-12-24 (via orchestrator): one new throwaway PRIVATE repo under her account, write and delete a BACKLOG.md there, delete the repo afterwards, no other repo.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-180
+- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-misty-plateau · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-180
 
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
 - Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
+- Done when (sharpened 2026-12-24): (1) a kit test: one edit needing the upgrade counts as 1 unsaved edit, and the app's count uses that; (2) after a merge onto a file that already has the key, the commit message has no format version; (3) swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-168
@@ -48,22 +53,25 @@ last_groomed: 2026-12-21
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
 - Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
+- Done when (sharpened 2026-12-24): (1) for the unchanged DependencyFlowTests plus a throwaway old-vs-new comparison on several hundred random boards (cycles, self-links, missing IDs, closed dependencies, 0 to 300 items) DependencyFlow is equal field by field (nodes, columns, connectors, segments, cycles, hasDependencies); (2) manyItemsAreQuick keeps its 1 s limit and three boards, each board at most 0.3 s in a debug swift test on this Mac under normal load; (3) swift test passes 10 full runs in a row; (4) diff only in DependencyFlow.swift (plus added tests); (5) both builds pass.
 - Notes: on main the mixed 300-item board takes 0.5 to 1.1 s in a debug test run, the limit is 1 s; Flow lays out on every board change.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-183
+- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-brisk-thistle · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-183
 
 ### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
 - Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Mac, 900 pt window with the repo list showing, List and Kanban: search field, save state and view control all on the bar, none behind >>, at rest, with the search field focused and empty, and with a search typed; (2) the same for Saved, an unsaved count, Saving and Not saved with Retry, in EN, NL and FR, the search field a field and not only a magnifier; (3) it holds with two views and with three (Flow on); (4) at 1300 pt the bar looks as before, iPhone and iPad unchanged; (5) VoiceOver names, help tags, Cmd-F, Cmd-S, Cmd-1/2 unchanged; (6) light and dark, both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-176
+- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-lively-eagle · attempt: 1 · model: claude-opus-5-6 · branch s4-b-176
 
 ### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
 - Depends on: B-164
 - Done when: with Flow on, the three view segments keep their normal width in List, Kanban and Flow on an upright iPad mini while Not saved and Retry show, light and dark; both builds pass. Before B-179 switches Flow on.
+- Done when (sharpened 2026-12-24): (1) upright iPad mini, Flow on, Not saved and Retry showing: the three segments as wide as in the Saved state (measured frames, within 1 pt) in List, Kanban and Flow, light and dark, EN, NL and FR, repo list hidden and showing; (2) warning, Retry, search and view control all on the bar, nothing overlapping; (3) the Mac bar from B-176 and the iPhone unchanged; (4) both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-182
@@ -72,6 +80,7 @@ last_groomed: 2026-12-21
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
 - Depends on: B-164
 - Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
+- Done when (sharpened 2026-12-24): (1) showsFlow on in Debug and Release without -demo, a stored flow opens as Flow, Cmd-3 works, shown in Release builds on Mac, iPad and iPhone in EN, NL, FR; (2) at rest no card cut off at the left or right edge on iPhone 17 Pro, iPhone SE, upright iPad mini and the Mac at 900 pt, at the first position and after each sideways scroll, vertical scrolling free, also with the cycle and large boards and at the largest text size; (3) save state and view control on the bar in EN, NL, FR on the Mac at 900 pt, upright iPad mini and iPhone SE, in each save state; (4) a real click on a Mac card opens its sheet; (5) SPEC.md no longer says hidden; (6) icon, search fading and the place of items without links unchanged; (7) Debug and Release builds on both platforms and kit tests pass. Steff approved the Flow screenshots on 2026-12-24.
 - Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
@@ -80,6 +89,7 @@ last_groomed: 2026-12-21
 ### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
 - Done when: the keyboard focus ring is complete on the first and last card of a Kanban column, on Mac and iPad; both builds pass.
+- Done when (sharpened 2026-12-24): (1) the focus ring complete on all four sides of the first and last card of a Kanban column, on Mac and iPad, light and dark, also at both ends of a column long enough to scroll; (2) cards keep their place and size at rest (before/after captures); (3) both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-178
@@ -87,6 +97,7 @@ last_groomed: 2026-12-21
 ### B-173 Show and edit questions and answers of more than one line in full  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
 - Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
+- Done when (sharpened 2026-12-24): (1) kit test: a two-line Waiting on in Blocked gives ItemEdit.waitingOn the whole question, lines joined by one space; (2) kit test: a two-line Answer comes back whole from answered(in:), and a two-line older answer whole from record(in:); (3) kit test: editing the question through ItemEdit.ops replaces all its lines with one Waiting on line, no old line stays, every other line byte-identical, also when blocking again with a new question; (4) kit test: an untouched form gives no edits and byte-identical text; one-line questions and answers, Notes and indented lines under other fields as before; (5) the rule in SPEC.md; swift test and both builds pass. Rows, cards, Waiting on me and the notification then show a multi-line question whole, within their existing line limits.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-173
@@ -94,6 +105,7 @@ last_groomed: 2026-12-21
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
 - Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
+- Done when (sharpened 2026-12-24): (1) kit test: an edited question on an item that left Blocked (Ready, Doing, Open), was closed or went into a sprint is reported by the kit with its reason and text, and ItemEdit.ops refuses aloud instead of leaving it out; unedited or typed the same as stored: no report; (2) kit test: the user can clear the question or save the other changes without it; a stranded typed answer and edited question are both named; (3) the sheet shows the typed question, why it can no longer be saved and the way out, on Mac and iPhone, also when the item is gone; (4) captures Mac and iPhone 17 Pro, light and dark in EN, NL and FR in light; SPEC.md updated; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-172
@@ -101,6 +113,7 @@ last_groomed: 2026-12-21
 ### B-175 Show an answered question as a normal paragraph too  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
 - Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
+- Done when (sharpened 2026-12-24): (1) an answered two-line question and its answer read left-aligned under their labels, full width, on iPhone 17 Pro and Mac, light and dark, plus a one-line pair and NL and FR in light; (2) VoiceOver unchanged: accessibility dumps before and after give the same spoken text, order and traits on both platforms; (3) text stays selectable, the unanswered section and Record unchanged; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-175
@@ -108,6 +121,7 @@ last_groomed: 2026-12-21
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
 - Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Mac, a message with only OK (the app alert in ContentView.swift and the refusal alert on the item sheets in ItemViews.swift): Return closes it and Escape closes it, alert present before and gone after, read from AX; (2) with Open Settings and OK: Return picks Open Settings, Escape picks OK; (3) the same checks recorded on the unchanged base; (4) the key does nothing to the board or sheet behind it; (5) iPhone messages keep their buttons, order and actions; (6) kit tests and both builds pass, no change to Localizable.xcstrings.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-177
@@ -115,6 +129,7 @@ last_groomed: 2026-12-21
 ### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
 - Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a failed repo refreshed by pull and by coming to the front: the state log shows no loading between the old warning and the new answer, for success, the same failure and another failure (the new reason then shows); (2) the same for the open board of a failed repo, Could not load stays until the answer is in, Waiting on me keeps the repo among its failures meanwhile; (3) a cancelled retry keeps the old warning; (4) unchanged: a first load shows Loading and Try again by hand still shows Loading; (5) a late answer never overwrites a newer state; (6) captures of the sidebar before, during and after a delayed refresh, iPhone 17 Pro and Mac, light and dark; kit tests and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-169
@@ -122,6 +137,7 @@ last_groomed: 2026-12-21
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
 - Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Create in a repo where a BACKLOG.md appeared meanwhile shows the found backlog, marked Saved, with exactly the one sentence This repo already has a backlog. in EN, NL and FR, no Merged with text; (2) nothing is written, the found file's bytes unchanged; (3) items added while the create was on its way are kept on top of the found backlog and saved, other edits that no longer fit reported as today without the create among them; (4) a found file that cannot be read or is made for a newer version, with no other edits, shows that file's own screen; (5) unchanged: Create in a repo with no file still writes one, an ordinary merge with left-out edits keeps its message; (6) kit tests cover 1 to 3; captures EN, NL, FR on iPhone 17 Pro and Mac, light and dark; both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-170
