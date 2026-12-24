@@ -15,14 +15,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-active-iron · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-181
 
-### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
-- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
-- Done when (sharpened 2026-12-24): (1) a kit test: one edit needing the upgrade counts as 1 unsaved edit, and the app's count uses that; (2) after a merge onto a file that already has the key, the commit message has no format version; (3) swift test and both builds pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-azure-otter · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-168
-
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
 - Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
@@ -158,6 +150,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
+- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
+- Done when (sharpened 2026-12-24): (1) a kit test: one edit needing the upgrade counts as 1 unsaved edit, and the app's count uses that; (2) after a merge onto a file that already has the key, the commit message has no format version; (3) swift test and both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: FormatVersionTests.theUpgradeIsNotAnEditOfItsOwn (one upgrading edit counts 1, also during a save and after an undo; the app counts session.unsavedCount, BacklogView.swift:199 and :483) and aMergeOntoAnUpgradedFileNamesNoUpgrade (commit message backlog: B-001 depends on) pass; EditSession.userOps; swift test 546/546 on merged main in 2 of 3 runs, the third failing only on the known manyItemsAreQuick timing (B-183); both Debug builds · commit 71fb64c
+- Changelog: none, internal
+
 ### B-173 Show and edit questions and answers of more than one line in full  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
 - Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
