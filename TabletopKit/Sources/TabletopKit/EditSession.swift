@@ -38,7 +38,13 @@ public struct EditSession: Sendable {
     public var hasChanges: Bool { unsavedCount > 0 }
 
     /// Edits the file does not have yet, and undone ones it still has or is about to have.
-    public var unsavedCount: Int { ops.count + takenBack.count + (writing?.undone.count ?? 0) }
+    public var unsavedCount: Int { userOps.count + takenBack.count + (writing?.undone.count ?? 0) }
+
+    /// `ops` as the user made them: the format upgrade only comes along with another edit (B-168). Alone, it counts.
+    private var userOps: [BacklogOp] {
+        let own = ops.filter { $0 != .upgradeFormat }
+        return own.isEmpty ? ops : own
+    }
 
     /// Whether there is an edit to undo or discard. One that was taken back stays so.
     public var canUndo: Bool { ops.count > settled }
@@ -98,7 +104,7 @@ public struct EditSession: Sendable {
 
     public var commitMessage: String {
         var seen = Set<String>()
-        let parts = (takenBack.map { "undo \($0.summary)" } + ops.map(\.summary)).filter { seen.insert($0).inserted }
+        let parts = (takenBack.map { "undo \($0.summary)" } + userOps.map(\.summary)).filter { seen.insert($0).inserted }
         let head = parts.prefix(6).joined(separator: ", ")
         return "backlog: " + head + (parts.count > 6 ? ", and \(parts.count - 6) more" : "")
     }

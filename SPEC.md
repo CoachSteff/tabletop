@@ -92,7 +92,8 @@ following the format and rules of the global `backlog` skill
   backlog skill, which edits the same files, does not describe the key yet either.
 - A file without the key gets it in one way only: an explicit upgrade edit (`upgradeFormat`), which
   adds `format_version: 1` and changes nothing else. It comes before the first edit that needs
-  version 1, in the same save. On a file that already has version 1 it does nothing. While unsaved,
+  version 1, in the same save. It is no edit of Steff's: the unsaved count and the commit message leave it
+  out (B-168). On a file that already has version 1 it does nothing. While unsaved,
   it goes again when no edit that needs version 1 is left (undone, or left out in a merge). With the
   switch on, a newly created file gets the key straight away.
 
