@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 184
+next_id: 185
 last_groomed: 2026-12-21
 ---
 
@@ -32,15 +32,6 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-181
-
-### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
-- Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
-- Done when (sharpened 2026-12-24): (1) status and body of the real contents PUT with an old sha on a deleted file recorded verbatim in the session data folder; (2) the MissingFileTests stub answers the same and passes; if GitHub accepts it, an ordinary save no longer recreates the file without asking, with a kit test; (3) the throwaway repo is confirmed gone.
-- Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. Steff allowed it 2026-12-24 (via orchestrator): one new throwaway PRIVATE repo under her account, write and delete a BACKLOG.md there, delete the repo afterwards, no other repo.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-misty-plateau · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-180
 
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
@@ -146,6 +137,12 @@ last_groomed: 2026-12-21
 
 ## Open
 
+### B-184 Check what GitLab and Forgejo answer when a save hits a deleted file  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-180: GitHub answered 201 and recreated the file, against what the stubs assumed)
+- Done when: the answer of a real GitLab and a real Forgejo server to a save with an old revision on a deleted file is recorded, the stubs match it, and neither recreates the file without asking, with a kit test each; both builds pass.
+- Notes: needs a throwaway repo on each service and Steff's OK first.
+- Checked: 2026-12-24.
+
 ### B-171 Be ready for the AppKit list warning becoming an assert  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-133, docs/appkit-list-warning.md)
 - Done when: the small sample in docs/appkit-list-warning.md has been run on the next macOS beta; if it asserts there, the repo list and the Backlog.md task board are worked around and log nothing in 10 launches each; both builds pass.
@@ -181,6 +178,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
+- Done when (sharpened 2026-12-24): (1) status and body of the real contents PUT with an old sha on a deleted file recorded verbatim in the session data folder; (2) the MissingFileTests stub answers the same and passes; if GitHub accepts it, an ordinary save no longer recreates the file without asking, with a kit test; (3) the throwaway repo is confirmed gone.
+- Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. Steff allowed it 2026-12-24 (via orchestrator): one new throwaway PRIVATE repo under her account, write and delete a BACKLOG.md there, delete the repo afterwards, no other repo.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: real GitHub answered 201 Created to a contents PUT with an old sha on a deleted file (recorded in session 261224-misty-plateau data/put-old-sha.txt, not in the repo); GitHubClient now GETs before writing over a revision and a missing file counts as a conflict (GitHubClient.swift:109); MissingFileTests.gitHubNeverWritesToADeletedFile and the stub now answer 201; probe repo confirmed gone (gh repo view fails); swift test 515/515 and both Debug builds on merged main · commit 24a1213
+
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
 - Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.

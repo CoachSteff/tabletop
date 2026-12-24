@@ -4,6 +4,10 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A save no longer brings back a BACKLOG.md that was deleted on GitHub meanwhile; the board says the file is gone instead (B-180).
+
 ## [0.14.0] - 2026-12-23
 
 ### Added
