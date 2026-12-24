@@ -109,6 +109,8 @@ final class StubLab: URLProtocol, @unchecked Sendable {
             }
             return
         }
+        // A project the token cannot see.
+        if projectName == "steff/hidden" { return answer(404, #"{"message":"404 Project Not Found"}"#) }
         if segments.count == 3 {
             return answer(200, #"{"id":7,"path_with_namespace":"\#(projectName)","default_branch":"\#(Self.branch)"}"#)
         }

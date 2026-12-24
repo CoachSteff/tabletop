@@ -265,19 +265,20 @@ final class AppModel {
         if ProcessInfo.processInfo.arguments.contains("-demo") {
             demo = true
             let repo = loadDemoBacklogs()
-            // -demoFormat unreadable|newer|upstream|workspace|large|both|inconclusive|neither|changed|outgrown|gone|deleted|returned|cutoff opens a repo that holds that,
+            // -demoFormat unreadable|newer|upstream|workspace|large|both|inconclusive|neither|changed|outgrown|gone|deleted|returned|cutoff|hidden opens a repo that holds that,
             // through the real loader, from memory. "large" is a board of 294 tasks; -demoOpen TASK-14 opens a task on such a
             // board. "changed" is readable at first and unreadable by the time an edit is saved; combine it with -demoEdit.
             // "newer" has a format_version this app does not know, "outgrown" gets one by the time an edit is saved.
             // "gone" loses its BACKLOG.md, and a refresh noticed; "deleted" lost it unnoticed, so a save finds out. "returned"
             // is "gone" with a changed file back right after, "cutoff" is "gone" without a connection from then on (B-136).
+            // "hidden" loses the whole repo, as for a token without access (B-181).
             // -demoConfirm opens the question before the text is kept, -demoOther shows the other format of "both".
             if let i = ProcessInfo.processInfo.arguments.firstIndex(of: "-demoFormat"), i + 1 < ProcessInfo.processInfo.arguments.count {
                 let kind = ProcessInfo.processInfo.arguments[i + 1]
                 demoProvider = DemoProvider(kind)
                 await loadBacklog(repo)
                 // As a refresh does it, before the edit of -demoEdit.
-                if ["gone", "returned", "cutoff"].contains(kind) { await refreshBacklog(repo) }
+                if ["gone", "returned", "cutoff", "hidden"].contains(kind) { await refreshBacklog(repo) }
             }
             // -demoList starts on the repo list instead of a backlog, which matters on iPhone.
             if !ProcessInfo.processInfo.arguments.contains("-demoList") { selection = repo }
@@ -676,20 +677,26 @@ final class AppModel {
             case .upstream(let board):
                 backlogs[repo] = copy.map(BacklogState.loaded) ?? .upstream(board)
                 upstreamBoards[repo] = copy == nil ? nil : board
-                fileIsGone(repo)
+                await fileNotFound(repo)
             case .missing:
                 backlogs[repo] = copy.map(BacklogState.loaded) ?? .missing
-                fileIsGone(repo)
+                await fileNotFound(repo)
             }
         } catch let error as UndeterminedBacklog {
             if let copy {
                 backlogs[repo] = .loaded(copy)
-                fileIsGone(repo)
+                await fileNotFound(repo)
                 return
             }
             let reason = describe(error.reason, on: repo.connection)
             backlogs[repo] = .failed(AppText { $0.text("This repo has no BACKLOG.md, but Tabletop could not check whether it keeps its backlog in another format. \(reason($0))") })
         } catch {
+            // GitLab says "not found" for the project before it gets to the file.
+            if let copy, error as? RepoError == .notFound {
+                backlogs[repo] = .loaded(copy)
+                await fileNotFound(repo)
+                return
+            }
             backlogs[repo] = .failed(describe(error, on: repo.connection))
         }
     }
@@ -763,20 +770,37 @@ final class AppModel {
         }
     }
 
-    /// No BACKLOG.md any more where a board is open: the board stays, says so and stops saving. "Waiting on me" says it too.
-    private func fileIsGone(_ repo: RepoRef) {
+    /// The BACKLOG.md of an open board was not found: asks whether the file or the whole repo is out of reach (B-181).
+    /// When the service does not say, neither is claimed: the board stays as it is, with the reason.
+    private func fileNotFound(_ repo: RepoRef) async {
+        guard let base = session(repo)?.baseSHA else { return }
+        let found: Result<Bool, any Error>
+        do { found = .success(try await BacklogLoader(provider(for: repo)).repoIsHidden(repo)) } catch { found = .failure(error) }
+        // Saved or loaded while this was on its way: that is newer than this answer.
+        guard session(repo)?.baseSHA == base else { return }
+        switch found {
+        case .success(let hidden): fileIsGone(repo, hidden: hidden)
+        case .failure(let error): rechecks.failed(repo, describe(error, on: repo.connection))
+        }
+    }
+
+    /// No BACKLOG.md to be had where a board is open, because the file is gone or the repo is out of sight: the board
+    /// stays, says so and stops saving. "Waiting on me" says it too.
+    private func fileIsGone(_ repo: RepoRef, hidden: Bool) {
         guard var s = session(repo) else { return }
-        s.fileWentMissing()
+        s.fileWentMissing(repoHidden: hidden)
         backlogs[repo] = .loaded(s)
         heldBack[repo] = nil
-        rechecks.failed(repo, AppText { $0.text("BACKLOG.md is no longer in this repo. You still see the copy from before.") })
+        rechecks.failed(repo, hidden
+            ? AppText { $0.text("Tabletop can no longer see this repo. You still see the copy from before.") }
+            : AppText { $0.text("BACKLOG.md is no longer in this repo. You still see the copy from before.") })
         guard s.fileIsGone else { return }
         saveTimers.removeValue(forKey: repo)?.cancel()
         saveErrors[repo] = nil
     }
 
-    /// Looks once more for a file that is gone. Back again, its text shows, or an ordinary save merges the edits with it.
-    /// False when it is still not there; nil, with a message, when the repo could not be read.
+    /// Looks once more for a file that is gone or a repo out of sight. Back again, its text shows, or an ordinary save
+    /// merges the edits with it. False when the file is still not to be had; nil, with a message, when the repo could not be read.
     func checkAgain(_ repo: RepoRef) async -> Bool? {
         guard session(repo)?.fileIsGone == true, !saving.contains(repo) else { return nil }
         if let error = await refreshBacklog(repo) {
@@ -809,6 +833,9 @@ final class AppModel {
     /// Why the edits of a repo are not saved. For a file that is gone the board's note has the ways on.
     func saveError(_ repo: RepoRef) -> AppText? {
         guard session(repo)?.fileIsGone == true else { return saveErrors[repo] }
+        if session(repo)?.repoIsHidden == true {
+            return AppText { $0.text("Tabletop can no longer see this repo, so your edits are not saved. They are still here. The note above the board shows what you can do.") }
+        }
         return AppText { $0.text("BACKLOG.md is no longer in this repo, so your edits are not saved. They are still here. The note above the board shows what you can do.") }
     }
 
@@ -816,16 +843,21 @@ final class AppModel {
     @discardableResult
     private func refreshBacklog(_ repo: RepoRef) async -> (any Error)? {
         let base = session(repo)?.baseSHA, wasGone = session(repo)?.fileIsGone
-        let read: Result<RemoteFile?, any Error>
-        do { read = .success(try await provider(for: repo).readFile(repo, path: "BACKLOG.md")) } catch { read = .failure(error) }
+        let read: Result<BacklogLoader.Reread, any Error>
+        do { read = .success(try await BacklogLoader(provider(for: repo)).reread(repo)) } catch { read = .failure(error) }
         // Saved or loaded while this was on its way: that is newer than this answer.
         guard session(repo)?.baseSHA == base, session(repo)?.fileIsGone == wasGone else { return nil }
         let file: RemoteFile
         switch read {
-        case .success(let found?):
+        case .success(.file(let found)):
             file = found
-        case .success(nil):
-            fileIsGone(repo)
+        case .success(.gone):
+            fileIsGone(repo, hidden: false)
+            return nil
+        case .success(.hidden):
+            // Without a board there is no note to say it.
+            if session(repo) == nil { rechecks.failed(repo, describe(RepoError.notFound, on: repo.connection)) }
+            fileIsGone(repo, hidden: true)
             return nil
         case .failure(let error):
             if error is CancellationError || (error as? URLError)?.code == .cancelled { rechecks.cancelled(repo) }
@@ -1066,7 +1098,10 @@ final class AppModel {
                 await merge(file, into: repo)
             case .gone:
                 saveStopped(repo)
-                fileIsGone(repo)
+                fileIsGone(repo, hidden: false)
+            case .hidden:
+                saveStopped(repo)
+                fileIsGone(repo, hidden: true)
             }
         } catch {
             saveStopped(repo)

@@ -16,6 +16,10 @@ public struct EditSession: Sendable {
     /// The file these edits are for is known to be gone from the repo (B-136). The copy and its edits stay, but no
     /// ordinary save goes out until the file is there again or is put back.
     public private(set) var fileIsGone = false
+    /// The file is out of reach because the token cannot see the repo (B-181): it may well still be there, so
+    /// there is nothing to put back.
+    public var repoIsHidden: Bool { fileIsGone && hidden }
+    private var hidden = false
     /// What these edits may write, also when they are replayed.
     public let format: BacklogFormat
 
@@ -59,7 +63,10 @@ public struct EditSession: Sendable {
     public var canSave: Bool { hasChanges && !fileIsGone }
 
     /// A read or a save found no file. A session that never came from a file has none to miss.
-    public mutating func fileWentMissing() { fileIsGone = baseSHA != nil }
+    public mutating func fileWentMissing(repoHidden: Bool = false) {
+        fileIsGone = baseSHA != nil
+        hidden = repoHidden
+    }
 
     public mutating func fileIsBack() { fileIsGone = false }
 

@@ -196,7 +196,7 @@ struct BacklogList: View {
         // Above the List, not a row in it: a row inserted on a pause kept its old height on the Mac and was cut off.
         .safeAreaInset(edge: .top, spacing: 0) {
             if session.fileIsGone {
-                MissingFileNote(repo: repo, unsaved: session.unsavedCount, maxHeight: notesHeight) { pauseNote }
+                MissingFileNote(repo: repo, hidden: session.repoIsHidden, unsaved: session.unsavedCount, maxHeight: notesHeight) { pauseNote }
             } else {
                 pauseNote.background(.bar)
             }

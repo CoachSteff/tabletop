@@ -51,6 +51,12 @@ following the format and rules of the global `backlog` skill
   its text shows or the edits merge as in any save. "Put it back" asks first, then writes the board as
   shown, edits included, as a new file: a create, so a file that came back meanwhile is merged with and
   never written over. "Close this copy" gives the copy up, and asks first when edits would be lost.
+- A token that can no longer see the repo is not a lost file (B-181). The services answer 404 for both,
+  so only when a BACKLOG.md that was there is not found (a save, a refresh or reload, "Check again",
+  "Put it back") is the service asked for the repo itself; loads and saves that work ask nothing extra.
+  When the repo is not to be seen, the board and its unsaved edits stay and nothing is written, the note
+  speaks of access (lost, or the repo was removed or renamed) and offers no "Put it back". When that
+  question fails too (offline, rate limit), neither is claimed: the board stays and the reason shows.
 - The parser must round-trip: anything it does not understand (extra lines, unknown fields,
   `Sprint:` lines) is written back byte for byte.
 - A single-line field keeps one line: line breaks typed or pasted into it become spaces. Notes may

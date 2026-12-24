@@ -132,6 +132,39 @@ public struct BacklogLoader: Sendable {
         }
     }
 
+    /// What became of a BACKLOG.md that was there before (B-181).
+    public enum Reread: Sendable {
+        case file(RemoteFile)
+        /// The repo is there, the file is not.
+        case gone
+        /// The token cannot see the repo, so nothing is known about the file.
+        case hidden
+    }
+
+    /// Reads a BACKLOG.md that was there before. Only when it is not found is the service asked for the repo too.
+    /// An error says neither: the file or the repo could not be checked.
+    public func reread(_ repo: RepoRef) async throws -> Reread {
+        do {
+            if let file = try await provider.readFile(repo, path: Self.path) { return .file(file) }
+        } catch RepoError.notFound {
+            // GitLab asks for the project before the file.
+        }
+        return try await repoIsHidden(repo) ? .hidden : .gone
+    }
+
+    /// Whether the token cannot see the repo: no access, or it was deleted. Services answer 404 for that as they do
+    /// for a missing file, so only asking for the repo itself tells the two apart. Throws when the service does not say.
+    public func repoIsHidden(_ repo: RepoRef) async throws -> Bool {
+        do {
+            _ = try await provider.isPrivate(repo)
+        } catch RepoError.notFound {
+            return true
+        } catch is SettingsRepoError {
+            // It answered for the repo without saying who sees it.
+        }
+        return false
+    }
+
     // MARK: Backlog.md by MrLesk
 
     static let rootConfig = "backlog.config.yml"

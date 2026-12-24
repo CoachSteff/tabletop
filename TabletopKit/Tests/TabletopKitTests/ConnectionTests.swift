@@ -55,6 +55,8 @@ final class StubForge: URLProtocol, @unchecked Sendable {
             }
             return
         }
+        // A repo the token cannot see: GitHub answers 404 for everything in it, and for the repo itself.
+        if url.path.contains("/steff/hidden") { return answer(404, #"{"message":"Not Found"}"#) }
         // Every repo is private, but for the ones named after what the answer should be.
         if method == "GET", url.path.hasPrefix("/repos/"), url.path.split(separator: "/").count == 3 {
             switch url.lastPathComponent {
