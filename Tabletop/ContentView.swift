@@ -97,9 +97,48 @@ struct ContentView: View {
         } message: {
             Text(model.message?(language.locale) ?? "")
         }
+        .returnCloses(model.message != nil && !model.tokenRejected) { model.message = nil }
         .appLanguage()
     }
 }
+
+extension View {
+    /// Return closes a message whose only button is OK. On the Mac the cancel role gives that button Escape
+    /// alone, and an alert button takes one key (B-177).
+    @ViewBuilder
+    func returnCloses(_ shown: Bool, _ close: @escaping () -> Void) -> some View {
+        #if os(macOS)
+        modifier(ReturnCloses(shown: shown, close: close))
+        #else
+        self
+        #endif
+    }
+}
+
+#if os(macOS)
+private struct ReturnCloses: ViewModifier {
+    let shown: Bool
+    let close: () -> Void
+    @State private var monitor: Any?
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: shown, initial: true) { _, shown in watch(shown) }
+            .onDisappear { watch(false) }
+    }
+
+    private func watch(_ on: Bool) {
+        if let monitor { NSEvent.removeMonitor(monitor) }
+        monitor = !on ? nil : NSEvent.addLocalMonitorForEvents(matching: .keyDown) { event in
+            // Return or Enter, in the alert's own panel only. A key still held from before does not count.
+            guard [36, 76].contains(event.keyCode), !event.isARepeat,
+                  event.window is NSPanel, event.window?.sheetParent != nil else { return event }
+            close()
+            return nil
+        }
+    }
+}
+#endif
 
 /// Says the sample backlogs are only that, with the two ways out: connect GitHub, or leave them.
 struct SampleBanner: View {
