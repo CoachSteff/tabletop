@@ -802,6 +802,7 @@ final class AppModel {
     func letCopyGo(_ repo: RepoRef) async {
         guard session(repo)?.fileIsGone == true, !saving.contains(repo) else { return }
         discard(repo)
+        backlogs[repo] = .loading // Also when an undone edit was still to be taken out of the file.
         await loadBacklog(repo, keepingCopy: false)
     }
 
@@ -994,6 +995,8 @@ final class AppModel {
         saveTimers.removeValue(forKey: repo)?.cancel()
         autoSave[repo] = nil
         saveErrors[repo] = nil
+        // What a save has written, or is writing, still has to come out of the file.
+        if s.canSave { scheduleSave(repo) }
     }
 
     /// Start, or push back, the quiet-time countdown to this repo's save.
@@ -1041,30 +1044,41 @@ final class AppModel {
     private func write(_ repo: RepoRef, asNewFile: Bool = false) async {
         guard var s = session(repo), s.canSave || asNewFile else { return }
         if sample {
-            s.saved(sha: "sample", document: s.current, count: s.ops.count)
+            s.saved(sha: "sample")
             backlogs[repo] = .loaded(s)
             return
         }
+        s.startSave()
+        backlogs[repo] = .loaded(s)
         do {
             if refusesWrites { throw RepoError.noToken } // -demo never sends a write, even with a real token in the Keychain.
             let writer = BacklogWriter(try provider(for: repo))
             switch asNewFile ? try await writer.putBack(s, in: repo) : try await writer.save(s, to: repo) {
             case .saved(let sha):
-                if var latest = session(repo) {
-                    // Edits made while the write was on its way stay unsaved; their own timer saves them.
-                    latest.saved(sha: sha, document: s.current, count: s.ops.count)
+                if var latest = session(repo), latest.isSaving {
+                    // Edits made or undone while the write was on its way stay unsaved; their own timer saves them.
+                    latest.saved(sha: sha)
                     backlogs[repo] = .loaded(latest)
                     rechecks.succeeded(repo)
                 }
             case .changed(let file):
+                saveStopped(repo)
                 await merge(file, into: repo)
             case .gone:
+                saveStopped(repo)
                 fileIsGone(repo)
             }
         } catch {
+            saveStopped(repo)
             let reason = describe(error, on: repo.connection)
             if asNewFile { message = reason } else { saveErrors[repo] = reason }
         }
+    }
+
+    private func saveStopped(_ repo: RepoRef) {
+        guard var s = session(repo) else { return }
+        s.saveStopped()
+        backlogs[repo] = .loaded(s)
     }
 
     /// The file holds something else than the edits started from: they go on top of it, or the user chooses.

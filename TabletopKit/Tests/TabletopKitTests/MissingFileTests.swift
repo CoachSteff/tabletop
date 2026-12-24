@@ -47,7 +47,7 @@ import Testing
 
     @Test func aWriteOrAMergeMeansTheFileIsThere() throws {
         var saved = try gone(), merged = try gone()
-        saved.saved(sha: "r2", document: saved.current, count: 1)
+        saved.saved(sha: "r2")
         #expect(!saved.fileIsGone && !saved.hasChanges && saved.baseSHA == "r2")
         #expect(merged.rebase(onto: BacklogDocument(parsing: Self.text), sha: "r2", keepTheirs: []).isEmpty)
         #expect(!merged.fileIsGone && merged.canSave)

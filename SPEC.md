@@ -37,6 +37,9 @@ following the format and rules of the global `backlog` skill
   becomes one commit; leaving the app (iOS to the background, Mac app losing focus) saves at
   once. A save writes one commit with a message that cites the IDs touched, e.g.
   `backlog: B-007 to Ready, add B-012`.
+- Undone or discarded while the save that writes it is on its way (B-167): the edit is gone from the board at
+  once and counts as unsaved until the next save takes it out of the file, as `undo B-007 to Ready`. That save
+  is merged like any other. Creating the file is the one edit that cannot be undone once its save has started.
 - Conflict: the write sends the `sha` it started from. If GitHub has a newer version, the app
   fetches it and reapplies Steff's changes per item. When both sides changed the same item, it
   asks which version wins.
