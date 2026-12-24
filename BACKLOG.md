@@ -13,7 +13,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) upright iPad mini, Flow on, Not saved and Retry showing: the three segments as wide as in the Saved state (measured frames, within 1 pt) in List, Kanban and Flow, light and dark, EN, NL and FR, repo list hidden and showing; (2) warning, Retry, search and view control all on the bar, nothing overlapping; (3) the Mac bar from B-176 and the iPhone unchanged; (4) both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-182
+- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-windy-pond · attempt: 1 · model: claude-opus-5-6 · branch s4-b-182
 
 ### B-179 Show Flow in released builds  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
