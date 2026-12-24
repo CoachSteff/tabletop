@@ -1,13 +1,16 @@
 import SwiftUI
 import TabletopKit
 
-/// Above a board whose BACKLOG.md is no longer in the repo (B-136): what is on screen, and the ways on.
+/// Above a board whose BACKLOG.md is no longer in the repo (B-136), or whose repo the token can no longer see
+/// (B-181): what is on screen, and the ways on. A repo out of sight is never offered the file back.
 /// Only the confirmed "Put it back" writes. `below` is what else belongs above the board; when the two take
 /// more than `maxHeight` they scroll, so large text leaves room for the board and every button can be reached.
 struct MissingFileNote<Below: View>: View {
     @Environment(AppModel.self) private var model
     @Environment(\.locale) private var locale
     let repo: RepoRef
+    /// The repo is out of sight, so the file may well still be there.
+    let hidden: Bool
     /// How many edits only this copy has.
     let unsaved: Int
     let maxHeight: Double
@@ -76,29 +79,31 @@ struct MissingFileNote<Below: View>: View {
     private var note: some View {
         VStack(alignment: .leading, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
-                Label { Text("BACKLOG.md is no longer in this repo") } icon: {
-                    Image(systemName: "questionmark.folder.fill").foregroundStyle(.orange).accessibilityHidden(true)
+                Label { hidden ? Text("Tabletop can no longer see this repo") : Text("BACKLOG.md is no longer in this repo") } icon: {
+                    Image(systemName: hidden ? "lock.fill" : "questionmark.folder.fill").foregroundStyle(.orange).accessibilityHidden(true)
                 }
                 .font(.headline)
                 Group {
+                    if hidden { Text("Your token may have lost its access, or the repo was removed or renamed on \(repo.connection.service).") }
                     if unsaved == 0 { Text("This is the copy from before.") }
                     else { Text("This is the copy from before, with \(unsaved) unsaved edits. They stay here until you close the app.") }
                 }
                 .font(.callout)
                 if let stillGone {
-                    Text("Checked at \(stillGone.formatted(.dateTime.hour().minute().locale(locale))): still not there.")
+                    let time = stillGone.formatted(.dateTime.hour().minute().locale(locale))
+                    (hidden ? Text("Checked at \(time): still no access.") : Text("Checked at \(time): still not there."))
                         .font(.callout).foregroundStyle(.secondary)
                 }
             }
             .accessibilityElement(children: .combine)
             // Side by side when they fit, below each other for long labels, narrow screens or large text.
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: 8) { checkButton; putBackButton; closeButton }
+                HStack(spacing: 8) { checkButton; if !hidden { putBackButton }; closeButton }
                 VStack(alignment: .leading, spacing: 8) {
-                    HStack(spacing: 8) { checkButton; putBackButton }
+                    HStack(spacing: 8) { checkButton; if !hidden { putBackButton } }
                     closeButton
                 }
-                VStack(alignment: .leading, spacing: 8) { checkButton; putBackButton; closeButton }
+                VStack(alignment: .leading, spacing: 8) { checkButton; if !hidden { putBackButton }; closeButton }
             }
             .buttonStyle(.bordered)
             .disabled(checking || model.saving.contains(repo))
@@ -111,7 +116,9 @@ struct MissingFileNote<Below: View>: View {
             Task {
                 if await model.checkAgain(repo) == false {
                     stillGone = Date()
-                    AccessibilityNotification.Announcement(locale.text("BACKLOG.md is no longer in this repo")).post()
+                    let title = model.session(repo)?.repoIsHidden == true
+                        ? locale.text("Tabletop can no longer see this repo") : locale.text("BACKLOG.md is no longer in this repo")
+                    AccessibilityNotification.Announcement(title).post()
                 }
                 checking = false
             }

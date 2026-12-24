@@ -14,6 +14,9 @@ actor DemoProvider: RepositoryProvider {
     private var listingFails = false
     /// After this many reads the service cannot be reached any more.
     private var readsLeft = Int.max
+    /// The repo goes out of sight together with its BACKLOG.md.
+    private var hides = false
+    private var hidden = false
 
     private static let board = [
         "backlog/config.yml": "project_name: \"Demo\"\nstatuses: [\"Ideas\", \"Being built\", \"In review\", \"Shipped\"]\n",
@@ -101,6 +104,10 @@ actor DemoProvider: RepositoryProvider {
         case "returned":
             files = ["BACKLOG.md": AppModel.demoBacklog]
             next = [nil, AppModel.demoBacklog.replacingOccurrences(of: "Look into offline mode", with: "Look into offline mode, changed elsewhere")]
+        case "hidden":
+            files = ["BACKLOG.md": AppModel.demoBacklog]
+            next = [nil]
+            hides = true
         case "cutoff":
             files = ["BACKLOG.md": AppModel.demoBacklog]
             next = [nil]
@@ -123,8 +130,15 @@ actor DemoProvider: RepositoryProvider {
         if path == BacklogLoader.path, !next.isEmpty {
             files[path] = next.removeFirst()
             version += 1
+            if hides { hidden = true }
         }
         return file
+    }
+
+    func isPrivate(_ repo: RepoRef) async throws -> Bool {
+        log("ask for the repo")
+        if hidden { throw RepoError.notFound }
+        return true
     }
 
     func listDirectory(_ repo: RepoRef, path: String) async throws -> [DirectoryEntry]? {

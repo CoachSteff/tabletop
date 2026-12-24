@@ -66,6 +66,9 @@ final class StubForgejo: URLProtocol, @unchecked Sendable {
         let route = String(url.path[api.upperBound...])
         if token.hasPrefix("tok-visibility-") { return answer(200, #"{"private":\#(token.dropFirst("tok-visibility-".count))}"#) }
         if route == "user" { return answer(200, #"{"login":"steff","id":1}"#) }
+        // The repo itself; "hidden" is one the token cannot see, so everything in it is a 404 too.
+        if route.hasPrefix("repos/steff/hidden") { return answer(404, #"{"message":"Not Found"}"#) }
+        if method == "GET", route.hasPrefix("repos/"), route.split(separator: "/").count == 3 { return answer(200, #"{"private":true}"#) }
         if route == "version" {
             let version = ["tok-old": "11.0.2+gitea-1.22.0", "tok-gitea": "1.22.6", "tok-lts": "15.0.0+gitea-1.22.0"][token] ?? "17.0.4+gitea-1.22.0"
             return answer(200, #"{"version":"\#(version)"}"#)

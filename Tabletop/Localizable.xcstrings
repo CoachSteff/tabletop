@@ -2111,6 +2111,22 @@
         }
       }
     },
+    "Checked at %@: still no access." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifié à %@ : toujours pas d’accès."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gecontroleerd om %@: nog altijd geen toegang."
+          }
+        }
+      }
+    },
     "Checked at %@: still not there." : {
       "localizations" : {
         "fr" : {
@@ -6541,6 +6557,54 @@
         }
       }
     },
+    "Tabletop can no longer see this repo" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop n’a plus accès à ce dépôt"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop kan deze repo niet meer zien"
+          }
+        }
+      }
+    },
+    "Tabletop can no longer see this repo, so your edits are not saved. They are still here. The note above the board shows what you can do." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop n’a plus accès à ce dépôt : vos modifications ne sont pas enregistrées. Elles sont toujours là. La note au-dessus du tableau indique ce que vous pouvez faire."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop kan deze repo niet meer zien, dus je wijzigingen zijn niet bewaard. Ze staan er nog. De melding boven het bord toont wat je kunt doen."
+          }
+        }
+      }
+    },
+    "Tabletop can no longer see this repo. You still see the copy from before." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop n’a plus accès à ce dépôt. Vous voyez toujours la copie précédente."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabletop kan deze repo niet meer zien. Je ziet nog de kopie van daarvoor."
+          }
+        }
+      }
+    },
     "Tabletop can't read this backlog" : {
       "localizations" : {
         "fr" : {
@@ -9817,6 +9881,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "© 2026 Steff Vanhaverbeke, CS Workx (BE)"
+          }
+        }
+      }
+    },
+    "Your token may have lost its access, or the repo was removed or renamed on %@." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre jeton n’a peut-être plus accès, ou le dépôt a été supprimé ou renommé sur %@."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Misschien heeft je token geen toegang meer, of is de repo op %@ verwijderd of hernoemd."
           }
         }
       }

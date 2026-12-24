@@ -135,6 +135,87 @@ import Testing
         #expect(session.fileIsGone && session.ops.count == 1)
     }
 
+    // MARK: A repo the token can no longer see (B-181)
+
+    /// Every way the app can meet a missing file, in a repo the token cannot see.
+    private func walkHidden(_ provider: any RepositoryProvider, _ repo: RepoRef) async throws {
+        #expect(try await BacklogWriter(provider).save(try edited(), to: repo).isHidden)
+        #expect(try await BacklogLoader(provider).reread(repo).isHidden)
+        #expect(try await BacklogLoader(provider).repoIsHidden(repo))
+        #expect(try await BacklogWriter(provider).putBack(try gone(), in: repo).isHidden)
+    }
+
+    @Test func gitHubTellsALostRepoFromALostFile() async throws {
+        var client = GitHubClient(token: "tok-hidden")
+        client.session = StubForge.session
+        try await walkHidden(client, RepoRef(owner: "steff", name: "hidden"))
+        #expect(try await BacklogLoader(client).reread(RepoRef(owner: "steff", name: "gone")).isGone)
+        // Only "Put it back" writes, and it was refused: the save sent nothing.
+        #expect(StubForge.requests { $0.method == "PUT" && $0.path.contains("/steff/hidden/") }.count == 1)
+    }
+
+    @Test func gitLabTellsALostRepoFromALostFile() async throws {
+        var client = GitLabClient(token: "tok-hidden")
+        client.session = StubLab.session
+        try await walkHidden(client, RepoRef(connection: .gitLabCom, namespace: ["steff"], name: "hidden"))
+        #expect(try await BacklogLoader(client).reread(RepoRef(connection: .gitLabCom, namespace: ["steff"], name: "gone")).isGone)
+    }
+
+    @Test func forgejoTellsALostRepoFromALostFile() async throws {
+        var client = ForgejoClient(token: "tok-hidden")
+        client.session = StubForgejo.session
+        try await walkHidden(client, RepoRef(connection: .codeberg, namespace: ["steff"], name: "hidden"))
+        #expect(try await BacklogLoader(client).reread(RepoRef(connection: .codeberg, namespace: ["steff"], name: "gone")).isGone)
+    }
+
+    @Test func aSaveThatWorksAsksNothingAboutTheRepo() async throws {
+        let session = try edited()
+        var hub = GitHubClient(token: "tok-quiet")
+        hub.session = StubForge.session
+        StubForge.seed(token: "tok-quiet", path: "BACKLOG.md", text: Self.text, revision: "r1")
+        _ = try await BacklogWriter(hub).save(session, to: RepoRef(owner: "steff", name: "quiet"))
+        #expect(StubForge.requests { $0.authorization == "Bearer tok-quiet" }.map { "\($0.method) \($0.path)" }
+            == ["GET /repos/steff/quiet/contents/BACKLOG.md", "PUT /repos/steff/quiet/contents/BACKLOG.md"])
+
+        var forge = ForgejoClient(token: "tok-quiet")
+        forge.session = StubForgejo.session
+        StubForgejo.seed(token: "tok-quiet", path: "BACKLOG.md", text: Self.text, revision: "r1")
+        _ = try await BacklogWriter(forge).save(session, to: RepoRef(connection: .codeberg, namespace: ["steff"], name: "quiet"))
+        #expect(StubForgejo.requests { $0.authorization == "token tok-quiet" }.map(\.method) == ["PUT"])
+
+        var lab = GitLabClient(token: "tok-quiet")
+        lab.session = StubLab.session
+        StubLab.seed(token: "tok-quiet", project: "steff/quiet", path: "BACKLOG.md", text: Self.text, revision: "r1")
+        _ = try await BacklogWriter(lab).save(session, to: RepoRef(connection: .gitLabCom, namespace: ["steff"], name: "quiet"))
+        // The default branch, the write, and the read for its new revision.
+        #expect(StubLab.requests { $0.authorization == "Bearer tok-quiet" }.map(\.method) == ["GET", "PUT", "GET"])
+    }
+
+    @Test(arguments: [RepoError.rateLimited, .unauthorized, .badResponse])
+    func aRepoCheckThatFailsClaimsNeither(_ failure: RepoError) async throws {
+        let provider = OneFile(nil, refusing: .notFound, repo: failure)
+        await #expect(throws: failure) { try await BacklogWriter(provider).save(try edited(), to: repo) }
+        await #expect(throws: failure) { try await BacklogLoader(provider).reread(repo) }
+        await #expect(throws: failure) { try await BacklogWriter(provider).putBack(try gone(), in: repo) }
+    }
+
+    @Test func aHiddenRepoKeepsTheCopyAndItsEditsUntilTheFileIsBack() async throws {
+        var session = try edited()
+        let shown = session.current.text
+        session.fileWentMissing(repoHidden: true)
+        #expect(session.fileIsGone && session.repoIsHidden && !session.canSave && session.ops.count == 1 && session.current.text == shown)
+        #expect(try await BacklogWriter(OneFile(nil)).save(session, to: repo).isHidden)
+        // Seen again without the file: that is a lost file.
+        session.fileWentMissing()
+        #expect(session.fileIsGone && !session.repoIsHidden)
+        session.fileWentMissing(repoHidden: true)
+        session.fileIsBack()
+        #expect(!session.fileIsGone && !session.repoIsHidden && session.canSave)
+        var new = try edited(sha: nil)
+        new.fileWentMissing(repoHidden: true)
+        #expect(!new.repoIsHidden && new.canSave)
+    }
+
     // MARK: What each service answers
 
     /// Saves to a deleted file, puts it back, then puts it back once more while it is there.
@@ -193,6 +274,12 @@ import Testing
 
 private extension BacklogWriter.Outcome {
     var isGone: Bool { if case .gone = self { true } else { false } }
+    var isHidden: Bool { if case .hidden = self { true } else { false } }
+}
+
+private extension BacklogLoader.Reread {
+    var isGone: Bool { if case .gone = self { true } else { false } }
+    var isHidden: Bool { if case .hidden = self { true } else { false } }
 }
 
 /// A repo with one file or none, that keeps to revisions as a service does and logs every call.
@@ -202,13 +289,20 @@ private actor OneFile: RepositoryProvider {
     private(set) var calls: [String] = []
     private var version = 1
     private let refusal: RepoError?
+    private let repoFailure: RepoError?
 
-    init(_ text: String?, refusing refusal: RepoError? = nil) {
+    /// `repo` is what asking for the repo itself fails with.
+    init(_ text: String?, refusing refusal: RepoError? = nil, repo repoFailure: RepoError? = nil) {
+        self.repoFailure = repoFailure
         self.text = text
         self.refusal = refusal
     }
 
     func listRepos() async throws -> [RepoRef] { [] }
+    func isPrivate(_ repo: RepoRef) async throws -> Bool {
+        if let repoFailure { throw repoFailure }
+        return true
+    }
     func listDirectory(_ repo: RepoRef, path: String) async throws -> [DirectoryEntry]? { nil }
     func readFile(_ repo: RepoRef, path: String) async throws -> RemoteFile? {
         calls.append("read")
