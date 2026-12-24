@@ -286,27 +286,28 @@ private struct RestOnColumn: ViewModifier {
     @State private var position = ScrollPosition()
     @State private var spot = CGPoint.zero
     @State private var phase = ScrollPhase.idle
-    /// The column at the left edge at rest, and the widths that was with: it stays there when the board is resized.
+    /// The column at the left edge at rest, how far down, and the widths that was with: the column stays there when the
+    /// board is resized.
     @State private var rest: Rest?
 
-    private struct Rest: Equatable { var column: Int; var fit: FlowFit }
+    private struct Rest: Equatable { var column: Int; var y: Double; var fit: FlowFit }
     private struct Moment: Equatable { var spot: CGPoint; var phase: ScrollPhase; var fit: FlowFit }
 
     func body(content: Content) -> some View {
         content
-            .scrollTargetBehavior(Columns(fit: fit))
+            .scrollTargetBehavior(Columns(fit: fit, rest: rest))
             .scrollPosition($position)
             .onScrollGeometryChange(for: CGPoint.self) {
                 CGPoint(x: $0.contentOffset.x + $0.contentInsets.leading, y: $0.contentOffset.y + $0.contentInsets.top)
             } action: { spot = $1 }
             .onScrollPhaseChange { phase = $1 }
-            // What does not go through the scroll target: a mouse wheel, a scroll bar, the focus, another board size.
+            // What does not go through the scroll target: a scroll bar, the focus, another board size.
             .task(id: Moment(spot: spot, phase: phase, fit: fit)) {
                 guard phase == .idle else { return }
                 repeat { do { try await Task.sleep(for: .milliseconds(150)) } catch { return } } while holdsScroller
                 let resized = rest.map { $0.fit != fit } ?? false
                 let column = rest.map { resized ? $0.column : fit.column(from: $0.column, to: spot.x) } ?? fit.column(at: spot.x)
-                rest = Rest(column: column, fit: fit)
+                rest = Rest(column: column, y: spot.y, fit: fit)
                 let x = fit.stop(column)
                 guard abs(x - spot.x) > 0.5 else { return }
                 withAnimation(resized ? nil : .default) { position.scrollTo(x: x, y: spot.y) }
@@ -324,10 +325,19 @@ private struct RestOnColumn: ViewModifier {
 
     private struct Columns: ScrollTargetBehavior {
         let fit: FlowFit
+        let rest: Rest?
         func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
             // The target of `scrollTo` is a single card, which comes with its place on the board.
             guard target.rect.width >= context.containerSize.width else { return }
-            target.rect.origin.x = fit.stop(fit.column(at: target.rect.minX))
+            let x = target.rect.minX
+            var column = fit.column(at: x)
+            #if os(macOS)
+            // A mouse wheel comes in here a few turns at a time. Scrolling up or down does not change the column.
+            if let rest, rest.fit == fit, abs(x - fit.stop(rest.column)) > abs(target.rect.minY - rest.y) {
+                column = fit.column(from: rest.column, to: x)
+            }
+            #endif
+            target.rect.origin.x = fit.stop(column)
         }
     }
 }
