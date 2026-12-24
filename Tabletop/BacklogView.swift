@@ -196,7 +196,7 @@ struct BacklogList: View {
         // Above the List, not a row in it: a row inserted on a pause kept its old height on the Mac and was cut off.
         .safeAreaInset(edge: .top, spacing: 0) {
             if session.fileIsGone {
-                MissingFileNote(repo: repo, unsaved: session.ops.count, maxHeight: notesHeight) { pauseNote }
+                MissingFileNote(repo: repo, unsaved: session.unsavedCount, maxHeight: notesHeight) { pauseNote }
             } else {
                 pauseNote.background(.bar)
             }
@@ -397,8 +397,8 @@ struct BacklogList: View {
             Button { adding = true } label: { Label("Add item", systemImage: "plus") }
                 .keyboardShortcut("n", modifiers: .command)
             Menu {
-                Button("Undo last change") { model.undo(repo) }.disabled(!session.hasChanges)
-                Button("Discard all changes", role: .destructive) { model.discard(repo) }.disabled(!session.hasChanges)
+                Button("Undo last change") { model.undo(repo) }.disabled(!session.canUndo)
+                Button("Discard all changes", role: .destructive) { model.discard(repo) }.disabled(!session.canUndo)
                 Button("Reload from GitHub") { Task { await model.loadBacklog(repo) } }
                     .disabled(session.hasChanges || session.fileIsGone)
                 Button("How sprints went", systemImage: "chart.bar") { showingStats = true }
@@ -480,7 +480,7 @@ struct BacklogList: View {
             // Without this the Mac toolbar gives both buttons the name of the first one.
             .accessibilityElement(children: .contain)
         } else if session.hasChanges {
-            let count = session.ops.count
+            let count = session.unsavedCount
             Label {
                 if shortSaveStatus {
                     Text(verbatim: "\(count)").accessibilityLabel("\(count) unsaved")

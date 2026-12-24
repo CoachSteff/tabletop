@@ -133,7 +133,9 @@ import Testing
         #expect(session.rebase(onto: BacklogDocument(parsing: Self.file(["format_version: 1"])), sha: "b", keepTheirs: []).isEmpty)
         let merged = Self.file(["format_version: 1"]).replacingOccurrences(of: "it works\n", with: "it works\n- Depends on: B-002\n")
         #expect(session.current.text == merged)
-        session.saved(sha: "c", document: BacklogDocument(parsing: Self.file([])), count: 0)
+        session.startSave()
+        try session.perform(.setDependencies(id: "B-002", ids: ["B-001"]))
+        session.saved(sha: "c")
         #expect(session.current.formatVersion == .known && session.hasChanges)
     }
 
@@ -207,17 +209,26 @@ import Testing
         #expect(!saved.hasChanges && saved.current.text == written && saved.current.formatVersion == .known)
     }
 
-    /// AppModel counts the edits it is writing; an undo meanwhile may take two of them out.
+    /// An undo during a save may take two of the edits being written out: the one undone and its upgrade.
     @Test func anUndoWhileSavingDoesNotCostALaterEdit() throws {
         var session = try Self.session(Self.file([]), [Self.needing])
-        let writing = session
+        session.startSave()
         session.undo()
-        // The first of these is lost to the count with or without an upgrade, as after any undo during a save.
         for edit in [Self.other, .setPriority(id: "B-001", priority: .p1), Self.alsoNeeding] {
             try session.perform(session.current.upgradingIfNeeded([edit]))
         }
-        session.saved(sha: "b", document: writing.current, count: writing.ops.count)
-        #expect(session.ops == [.setPriority(id: "B-001", priority: .p1), .upgradeFormat, Self.alsoNeeding])
+        let shown = session.current.text
+        session.saved(sha: "b")
+        #expect(session.ops == [Self.other, .setPriority(id: "B-001", priority: .p1), .upgradeFormat, Self.alsoNeeding])
+        #expect(session.current.text == shown)
+
+        // Without a later edit that needs it, the version line goes out of the file with the edit it came for.
+        var alone = try Self.session(Self.file([]), [Self.needing])
+        alone.startSave()
+        alone.undo()
+        alone.saved(sha: "b")
+        #expect(alone.base.formatVersion == .known && alone.current.text == Self.file([]) && alone.canSave)
+        #expect(alone.commitMessage == "backlog: undo B-001 depends on")
     }
 
     // MARK: A version this app does not know

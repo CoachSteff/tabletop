@@ -51,9 +51,9 @@ import Testing
         var session = EditSession(base: BacklogDocument(parsing: sample), sha: "abc")
         try session.perform(.setPriority(id: "B-006", priority: .p1))
         let written = session.current
-        let count = session.ops.count
+        session.startSave()
         try session.perform(.stampChecked(id: "B-007", date: "2026-12-06"))
-        session.saved(sha: "def", document: written, count: count)
+        session.saved(sha: "def")
         #expect(session.base.text == written.text)
         #expect(session.ops.count == 1)
         #expect(session.commitMessage.contains("B-007"))
