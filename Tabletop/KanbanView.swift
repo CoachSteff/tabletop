@@ -24,6 +24,8 @@ extension BoardLayout {
 struct BoardLayoutPicker: View {
     @Binding var layout: BoardLayout
     let compact: Bool
+    /// Keep the segments at their own width: iPadOS squeezes them on a full bar until their icons touch.
+    let crowded: Bool
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -36,7 +38,11 @@ struct BoardLayoutPicker: View {
             // In one label: a toolbar menu drops the value.
             .accessibilityLabel(Text(verbatim: "\(locale.text("View as")): \(layout.title(locale))"))
         } else {
-            picker.pickerStyle(.segmented).help("View as")
+            picker.pickerStyle(.segmented)
+                #if os(iOS)
+                .fixedSize(horizontal: crowded, vertical: false)
+                #endif
+                .help("View as")
         }
     }
 
