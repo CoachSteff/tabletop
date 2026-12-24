@@ -639,7 +639,12 @@ final class AppModel {
     /// Loads these repos again, as if they had not started yet. A loaded backlog keeps its board and its edits meanwhile.
     func retryBacklogs(_ repos: [RepoRef]) {
         let loaded = repos.filter { session($0) != nil }
-        for repo in repos { if loaded.contains(repo) { rechecks.started(repo) } else { backlogs[repo] = nil } }
+        for repo in repos {
+            if loaded.contains(repo) { rechecks.started(repo) } else {
+                backlogs[repo] = nil
+                latestLoad[repo] = nil // A quiet load still on its way is older than this.
+            }
+        }
         loadBacklogs(repos)
         Task { await loads.forEach(loaded) { @MainActor repo in await self.refreshBacklog(repo) } }
     }
@@ -648,8 +653,12 @@ final class AppModel {
     private var demoRetry: [RepoRef: BacklogState] = [:]
     #endif
 
+    /// The load of each repo that started last. The answer of an earlier one is dropped.
+    private var latestLoad: [RepoRef: UUID] = [:]
+
     /// A board that is open keeps its copy when the file turns out to be gone, unless the user let that go (B-136).
-    func loadBacklog(_ repo: RepoRef, keepingCopy: Bool = true) async {
+    /// Quietly, a repo that could not be loaded keeps its warning until the answer is in, and when the load is cancelled (B-169).
+    func loadBacklog(_ repo: RepoRef, keepingCopy: Bool = true, quietly: Bool = false) async {
         guard !sample else { return }
         #if DEBUG
         if let state = demoRetry.removeValue(forKey: repo) {
@@ -661,12 +670,16 @@ final class AppModel {
         #endif
         if case .loaded(let session) = backlogs[repo], session.hasChanges { return }
         let copy = keepingCopy ? session(repo).flatMap { $0.baseSHA == nil ? nil : $0 } : nil
-        backlogs[repo] = .loading
+        let load = UUID()
+        latestLoad[repo] = load
+        if !quietly { backlogs[repo] = .loading }
         rechecks.succeeded(repo) // From here on the state itself says how the load went.
         do {
             let result = try await BacklogLoader(provider(for: repo)).load(repo) { @MainActor document, revision in
+                guard self.latestLoad[repo] == load else { return }
                 self.backlogs[repo] = .loaded(EditSession(base: document, sha: revision, format: self.format))
             }
+            guard latestLoad[repo] == load else { return }
             switch result {
             case .native(_, _, let upstream):
                 // The board opened above, and may have edits by now.
@@ -683,6 +696,7 @@ final class AppModel {
                 await fileNotFound(repo)
             }
         } catch let error as UndeterminedBacklog {
+            guard latestLoad[repo] == load, !(quietly && isCancellation(error.reason)) else { return }
             if let copy {
                 backlogs[repo] = .loaded(copy)
                 await fileNotFound(repo)
@@ -691,6 +705,7 @@ final class AppModel {
             let reason = describe(error.reason, on: repo.connection)
             backlogs[repo] = .failed(AppText { $0.text("This repo has no BACKLOG.md, but Tabletop could not check whether it keeps its backlog in another format. \(reason($0))") })
         } catch {
+            guard latestLoad[repo] == load, !(quietly && isCancellation(error)) else { return }
             // GitLab says "not found" for the project before it gets to the file.
             if let copy, error as? RepoError == .notFound {
                 backlogs[repo] = .loaded(copy)
@@ -699,6 +714,10 @@ final class AppModel {
             }
             backlogs[repo] = .failed(describe(error, on: repo.connection))
         }
+    }
+
+    private func isCancellation(_ error: any Error) -> Bool {
+        error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
     /// The tasks of a board in the other format, empty until `loadUpstreamTasks`. Another folder or config starts afresh.
@@ -725,7 +744,9 @@ final class AppModel {
             switch self.backlogs[repo] {
             case .loaded where !self.saving.contains(repo):
                 await self.refreshBacklog(repo)
-            case .failed, nil:
+            case .failed:
+                await self.loadBacklog(repo, quietly: true)
+            case nil:
                 await self.loadBacklog(repo)
             case .unreadable where !self.saving.contains(repo):
                 await self.refreshBacklog(repo)
@@ -860,7 +881,7 @@ final class AppModel {
             fileIsGone(repo, hidden: true)
             return nil
         case .failure(let error):
-            if error is CancellationError || (error as? URLError)?.code == .cancelled { rechecks.cancelled(repo) }
+            if isCancellation(error) { rechecks.cancelled(repo) }
             else { rechecks.failed(repo, describe(error, on: repo.connection)) }
             return error
         }
