@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 192
+next_id: 194
 last_groomed: 2026-12-21
 ---
 
@@ -41,17 +41,20 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-onyx-orchid · attempt: 1 · model: claude-opus-5-6 · branch s4-b-178
 
-### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
-- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
-- Done when (sharpened 2026-12-24): (1) Create in a repo where a BACKLOG.md appeared meanwhile shows the found backlog, marked Saved, with exactly the one sentence This repo already has a backlog. in EN, NL and FR, no Merged with text; (2) nothing is written, the found file's bytes unchanged; (3) items added while the create was on its way are kept on top of the found backlog and saved, other edits that no longer fit reported as today without the create among them; (4) a found file that cannot be read or is made for a newer version, with no other edits, shows that file's own screen; (5) unchanged: Create in a repo with no file still writes one, an ordinary merge with left-out edits keeps its message; (6) kit tests cover 1 to 3; captures EN, NL, FR on iPhone 17 Pro and Mac, light and dark; both builds pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-fine-moor · attempt: 1 · model: claude-opus-5-6 · branch s4-b-170
-
 ## Ready
 
 ## Open
+
+### B-192 Keep Create in place when its edit is undone before it was saved  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-170 review, code reading, not run)
+- Done when: reproduced or ruled out first; after a create that failed, Undo last change or Discard all changes goes back to No backlog yet with the Create button, not an empty board that looks saved; a kit test covers it; both builds pass.
+- Checked: 2026-12-24.
+
+### B-193 Make the large Flow timing test steady on a very busy Mac  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-170 worker: DependencyFlowTests.manyItemsAreQuick failed 2 of 4 runs on e510930 at a load above 500, session 261224-fine-moor data/logs/swift-test-repeats.log)
+- Done when: the test measures CPU time or work done instead of wall time, passes 20 of 20 runs under heavy load, and still fails when the layout is made slow on purpose; both builds pass.
+- Notes: B-183 made the layout faster and the test pass at normal load; the headroom is about 2x.
+- Checked: 2026-12-24.
 
 ### B-191 Show a message that arrives while a sheet is open on the Mac  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-177 review; seen in a small SwiftUI sample, not yet in Tabletop)
@@ -135,6 +138,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
+- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Create in a repo where a BACKLOG.md appeared meanwhile shows the found backlog, marked Saved, with exactly the one sentence This repo already has a backlog. in EN, NL and FR, no Merged with text; (2) nothing is written, the found file's bytes unchanged; (3) items added while the create was on its way are kept on top of the found backlog and saved, other edits that no longer fit reported as today without the create among them; (4) a found file that cannot be read or is made for a newer version, with no other edits, shows that file's own screen; (5) unchanged: Create in a repo with no file still writes one, an ordinary merge with left-out edits keeps its message; (6) kit tests cover 1 to 3; captures EN, NL, FR on iPhone 17 Pro and Mac, light and dark; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: lead saw the iPhone EN, NL, FR captures (online and after a failed offline create) and the Mac dark captures (session 261224-fine-moor data/shots/ios-light-lang.png, mac-dark.png): the found board shows marked Saved with only This repo already has a backlog. / Deze repo heeft al een backlog. / Ce dépôt a déjà un backlog.; CreateMeetsFileTests (7) pass: nothing written, the found file unchanged, an item added meanwhile kept on top and saved, other left-out edits reported without the create; unreadable or newer files show their own screen (iPhone); Create without a file still writes one; swift test 567/567 and both Debug builds on merged main · commit 388860a
+
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
 - Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.

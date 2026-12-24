@@ -11,6 +11,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- Creating a backlog in a repo that got one in the meantime now shows that backlog and says only that it already exists, in English, Dutch and French; a blank file found there is no longer written over (B-170).
 - On the Mac, Return now closes a message that has only OK, and Escape still does too (B-177).
 - A question you were editing is no longer dropped without a word when its item leaves Blocked: the sheet keeps it, says why it cannot be saved, and lets you clear it or save the rest (B-172).
 - When your token can no longer see a repo, the board now says it has no access instead of claiming BACKLOG.md was removed, on GitHub, GitLab and Forgejo (B-181).
