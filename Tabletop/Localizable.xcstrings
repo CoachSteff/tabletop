@@ -8587,6 +8587,29 @@
         }
       }
     },
+    "Find in backlog, little room" : {
+      "comment" : "The search field's prompt on a small Mac window; VoiceOver says \"Find in backlog\" instead.",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find in backlog"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chercher"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zoek in backlog"
+          }
+        }
+      }
+    },
     "No item in this backlog has “%@” in its ID or title." : {
       "localizations" : {
         "fr" : {
