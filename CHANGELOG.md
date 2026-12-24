@@ -4,6 +4,10 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Added
+
+- Flow, a third view beside List and Kanban on Mac, iPad and iPhone (Cmd-3): it shows which items depend on which, from left to right. Sideways scrolling always stops at whole cards, and large backlogs open quickly. On a small iPad board, search is now a button, so all three views fit on the bar (B-179, B-182, B-183)
+
 ### Changed
 
 - An answered question and its answer now read as normal paragraphs under their labels in the item sheet, on the iPhone and the Mac (B-175).

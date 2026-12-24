@@ -1,24 +1,25 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 199
+next_id: 201
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-179 Show Flow in released builds  `P2`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
-- Depends on: B-164
-- Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
-- Done when (sharpened 2026-12-24): (1) showsFlow on in Debug and Release without -demo, a stored flow opens as Flow, Cmd-3 works, shown in Release builds on Mac, iPad and iPhone in EN, NL, FR; (2) at rest no card cut off at the left or right edge on iPhone 17 Pro, iPhone SE, upright iPad mini and the Mac at 900 pt, at the first position and after each sideways scroll, vertical scrolling free, also with the cycle and large boards and at the largest text size; (3) save state and view control on the bar in EN, NL, FR on the Mac at 900 pt, upright iPad mini and iPhone SE, in each save state; (4) a real click on a Mac card opens its sheet; (5) SPEC.md no longer says hidden; (6) icon, search fading and the place of items without links unchanged; (6b) the focus ring on a Flow card is whole at all four window edges after walking there with the arrow keys, on the Mac and iPad (lane B, B-178 review: on the Mac the top edge hides under the toolbar); (7) Debug and Release builds on both platforms and kit tests pass. Steff approved the Flow screenshots on 2026-12-24.
-- Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-cool-fountain · attempt: 1 · model: claude-opus-5-6 · branch s4-b-179
-
 ## Ready
 
 ## Open
+
+### B-200 Name all three views in the App Store text  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-179 review)
+- Done when: appstore/metadata.md's description names List, Kanban and Flow, and the keywords include Flow while staying within 100 characters.
+- Checked: 2026-12-24.
+
+### B-199 Keep Flow's warnings and cards in view after a sideways scroll  `P2`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-179 review; lead viewed the captures)
+- Done when: on a board with a circle, the circle warnings are whole and readable at every sideways position on Mac, iPad and iPhone; after any sideways scroll at least one card or a readable warning is in view (also at the largest text size and on an iPhone SE with the large board, where columns whose cards start low left the top of the screen empty); both builds pass.
+- Notes: the warnings scroll with the flow, so cut words stay at the left edge. Captures: session 261224-cool-fountain data/sheet-rest-largest-text.png and sheet-rest-iphonese-light.png (large-right6, right11).
+- Checked: 2026-12-24.
 
 ### B-198 Give Release probes a Keychain that cannot reach the real tokens  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-179 worker incident)
@@ -143,6 +144,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-179 Show Flow in released builds  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
+- Depends on: B-164
+- Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
+- Done when (sharpened 2026-12-24): (1) showsFlow on in Debug and Release without -demo, a stored flow opens as Flow, Cmd-3 works, shown in Release builds on Mac, iPad and iPhone in EN, NL, FR; (2) at rest no card cut off at the left or right edge on iPhone 17 Pro, iPhone SE, upright iPad mini and the Mac at 900 pt, at the first position and after each sideways scroll, vertical scrolling free, also with the cycle and large boards and at the largest text size; (3) save state and view control on the bar in EN, NL, FR on the Mac at 900 pt, upright iPad mini and iPhone SE, in each save state; (4) a real click on a Mac card opens its sheet; (5) SPEC.md no longer says hidden; (6) icon, search fading and the place of items without links unchanged; (6b) the focus ring on a Flow card is whole at all four window edges after walking there with the arrow keys, on the Mac and iPad (lane B, B-178 review: on the Mac the top edge hides under the toolbar); (7) Debug and Release builds on both platforms and kit tests pass. Steff approved the Flow screenshots on 2026-12-24.
+- Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: Lane B review of 4565752: Flow offered in every build (Release captures EN/NL/FR on Mac, iPad mini, iPhone 17 Pro, SE); 0 cut cards at rest on four devices, light and dark; bars whole in every save state, view and language; focus ring whole at all four edges on Mac and iPad; Mac List/Kanban/search 0 px different from main; real mouse click opened a card's sheet on 74817a4 (repeat on 4565752 waits for Agentshade's overlay to be off: on Steff's return checklist); lead gate on merged main: 572 tests, Debug and Release builds for macOS and iOS Simulator · commit bbe2b0b
+
 ### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
 - Depends on: B-164
