@@ -4,6 +4,8 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-24
+
 ### Added
 
 - Flow, a third view beside List and Kanban on Mac, iPad and iPhone (Cmd-3): it shows which items depend on which, from left to right. Sideways scrolling always stops at whole cards, and large backlogs open quickly. On a small iPad board, search is now a button, so all three views fit on the bar (B-179, B-182, B-183)
@@ -287,7 +289,8 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 - A native Mac, iPhone and iPad app that reads and edits the `BACKLOG.md` of followed GitHub repos in the backlog skill's format, with autosave, conflict handling, undo, density settings, keyboard shortcuts and an English, Dutch and French interface. Built under B-001 to B-029, signed with a free personal account.
 
-[Unreleased]: https://github.com/CoachSteff/tabletop/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/tabletop/compare/v0.15.0...HEAD
+[0.15.0]: https://github.com/CoachSteff/tabletop/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/CoachSteff/tabletop/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/CoachSteff/tabletop/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/CoachSteff/tabletop/releases/tag/v0.13.0

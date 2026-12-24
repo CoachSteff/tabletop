@@ -152,6 +152,7 @@ last_groomed: 2026-12-21
 - Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: Lane B review of 4565752: Flow offered in every build (Release captures EN/NL/FR on Mac, iPad mini, iPhone 17 Pro, SE); 0 cut cards at rest on four devices, light and dark; bars whole in every save state, view and language; focus ring whole at all four edges on Mac and iPad; Mac List/Kanban/search 0 px different from main; real mouse click opened a card's sheet on 74817a4 (repeat on 4565752 waits for Agentshade's overlay to be off: on Steff's return checklist); lead gate on merged main: 572 tests, Debug and Release builds for macOS and iOS Simulator · commit bbe2b0b
+- Released: v0.15.0
 
 ### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
@@ -161,6 +162,7 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lead saw the upright iPad mini before/after pairs (light FR, dark EN, repo list hidden and showing, Flow and List, save failed) and the iPad Air pairs (session 261224-windy-pond data/before-after-mini.png, pair-air.png): the three view segments keep their full width with Not saved and Retry, the search becomes a magnifier button; worker measured 180 situations (3 views, 5 save states, EN/NL/FR, list hidden and showing, light and dark): segments 42 pt or more against 22 pt on main; iPhone unchanged, Mac untouched (iOS-only code); swift test 567/567 and both Debug builds on merged main · commit 24f6f2e
 - Changelog: none, internal
+- Released: v0.15.0
 
 ### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
@@ -168,6 +170,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) the focus ring complete on all four sides of the first and last card of a Kanban column, on Mac and iPad, light and dark, also at both ends of a column long enough to scroll; (2) cards keep their place and size at rest (before/after captures); (3) both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lead saw the Mac and upright iPad mini light sheets (session 261224-onyx-orchid data/sheet-mac-light.png, sheet-ipad-light.png): the focus ring is whole on the first and last card of a short and a 30-card column, at the top, the bottom and halfway; lane saw dark too; at rest 0 pixels moved against main on iPhone, iPad (long column) and Mac; a long column now scrolls with the arrow keys; swift test 567/567 and both Debug builds on merged main · commit 3769f74
+- Released: v0.15.0
 
 ### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
@@ -175,6 +178,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) Mac, 900 pt window with the repo list showing, List and Kanban: search field, save state and view control all on the bar, none behind >>, at rest, with the search field focused and empty, and with a search typed; (2) the same for Saved, an unsaved count, Saving and Not saved with Retry, in EN, NL and FR, the search field a field and not only a magnifier; (3) it holds with two views and with three (Flow on); (4) at 1300 pt the bar looks as before, iPhone and iPad unchanged; (5) VoiceOver names, help tags, Cmd-F, Cmd-S, Cmd-1/2 unchanged; (6) light and dark, both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lane B saw 360 bars at 900 pt in light and dark (two and three views; List, Kanban, Flow; Saved, unsaved, Saving, Not saved with Retry; at rest, focused, typed; EN, NL, FR), all on the bar with the search as a field (session 261224-lively-eagle data/sheets/); lead saw the French three-view Not saved captures with the search focused, also with a 26-character repo name (lively-eagle data/full/light-fr-three-list-failed-focus.png, brave-frost data/b176/mac/long-branch-three-failed-focus.png); 1300 pt pixel-identical to before; layout code macOS-only; VoiceOver names unchanged apart from the search now being a field; swift test 567/567 and both Debug builds on merged main fa77d7e; macOS 15 and 26 not tested · commit fa77d7e
+- Released: v0.15.0
 
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
@@ -182,6 +186,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) Create in a repo where a BACKLOG.md appeared meanwhile shows the found backlog, marked Saved, with exactly the one sentence This repo already has a backlog. in EN, NL and FR, no Merged with text; (2) nothing is written, the found file's bytes unchanged; (3) items added while the create was on its way are kept on top of the found backlog and saved, other edits that no longer fit reported as today without the create among them; (4) a found file that cannot be read or is made for a newer version, with no other edits, shows that file's own screen; (5) unchanged: Create in a repo with no file still writes one, an ordinary merge with left-out edits keeps its message; (6) kit tests cover 1 to 3; captures EN, NL, FR on iPhone 17 Pro and Mac, light and dark; both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lead saw the iPhone EN, NL, FR captures (online and after a failed offline create) and the Mac dark captures (session 261224-fine-moor data/shots/ios-light-lang.png, mac-dark.png): the found board shows marked Saved with only This repo already has a backlog. / Deze repo heeft al een backlog. / Ce dépôt a déjà un backlog.; CreateMeetsFileTests (7) pass: nothing written, the found file unchanged, an item added meanwhile kept on top and saved, other left-out edits reported without the create; unreadable or newer files show their own screen (iPhone); Create without a file still writes one; swift test 567/567 and both Debug builds on merged main · commit 388860a
+- Released: v0.15.0
 
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
@@ -189,6 +194,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) Mac, a message with only OK (the app alert in ContentView.swift and the refusal alert on the item sheets in ItemViews.swift): Return closes it and Escape closes it, alert present before and gone after, read from AX; (2) with Open Settings and OK: Return picks Open Settings, Escape picks OK; (3) the same checks recorded on the unchanged base; (4) the key does nothing to the board or sheet behind it; (5) iPhone messages keep their buttons, order and actions; (6) kit tests and both builds pass, no change to Localizable.xcstrings.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: posted-key checks read from AX on the Mac (session 261224-mild-cosmos data/log/mac-new.log): a message with only OK, in the main window and on the item sheet, closes with Return and with Escape; with Open Settings and OK, Return opens Settings and Escape closes it; base recorded (mac-base.log: Return did nothing on a lone OK); the item sheet and its draft stay; iPhone messages unchanged (session 261224-apt-flint data/b177/iphone.png); lead read the Mac-only key listener (ContentView.swift, ReturnCloses: Return and keypad Enter, alert panels only, removed when the message goes); swift test 560/560 and both Debug builds on merged main; no xcstrings change · commit 0acc4ce
+- Released: v0.15.0
 
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
@@ -196,6 +202,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) kit test: an edited question on an item that left Blocked (Ready, Doing, Open), was closed or went into a sprint is reported by the kit with its reason and text, and ItemEdit.ops refuses aloud instead of leaving it out; unedited or typed the same as stored: no report; (2) kit test: the user can clear the question or save the other changes without it; a stranded typed answer and edited question are both named; (3) the sheet shows the typed question, why it can no longer be saved and the way out, on Mac and iPhone, also when the item is gone; (4) captures Mac and iPhone 17 Pro, light and dark in EN, NL and FR in light; SPEC.md updated; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: UnsentQuestionTests pass on merged main: an edited question on an item that left Blocked, was closed or went into a sprint is reported with its reason and ops refuses (ItemEdit.swift:73, :98, :104; tests :64), unedited or equal: no report (:83, :94), clear or save the rest (:117, :130, :148); lead saw the iPhone 17 Pro and Mac captures (session 261224-active-peak data/b172/ios-light.png, mac-light.png): the typed question stays with why it cannot be saved and Clear question / Save the rest; lane saw dark, NL and FR; SPEC.md:222; swift test 560/560 and both Debug builds · commit abe0543
+- Released: v0.15.0
 
 ### B-175 Show an answered question as a normal paragraph too  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
@@ -203,6 +210,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) an answered two-line question and its answer read left-aligned under their labels, full width, on iPhone 17 Pro and Mac, light and dark, plus a one-line pair and NL and FR in light; (2) VoiceOver unchanged: accessibility dumps before and after give the same spoken text, order and traits on both platforms; (3) text stays selectable, the unanswered section and Record unchanged; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lead saw the iPhone 17 Pro before/after captures for a two-line and a one-line pair and the Mac sheet light and dark (session 261224-dynamic-inlet data/ios-end.png, mac-1.png): question and answer read left-aligned under their labels, full width, nothing cut off; lane compared the accessibility dumps before and after (same spoken text, order and traits on iPhone in EN, NL and FR; same texts, order and role on the Mac); text selection kept; unanswered section and Record unchanged; swift test 552/552 and both Debug builds on merged main · commit 1e52357
+- Released: v0.15.0
 
 ### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
@@ -210,6 +218,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) a failed repo refreshed by pull and by coming to the front: the state log shows no loading between the old warning and the new answer, for success, the same failure and another failure (the new reason then shows); (2) the same for the open board of a failed repo, Could not load stays until the answer is in, Waiting on me keeps the repo among its failures meanwhile; (3) a cancelled retry keeps the old warning; (4) unchanged: a first load shows Loading and Try again by hand still shows Loading; (5) a late answer never overwrites a newer state; (6) captures of the sidebar before, during and after a delayed refresh, iPhone 17 Pro and Mac, light and dark; kit tests and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: lead saw the Mac captures light and dark (session 261224-focal-coral data/mac-new.png): during a delayed refresh the failed repo keeps its warning and Could not load stays, for the same failure, another failure and success; state logs show failed straight to the answer on iPhone and Mac (base goes through loading); cancelled retry, first load and Try again (Loading kept), and seven race cases pass in UI tests (test5, test6, test7Races); merge conflict with B-181 resolved by the lead (B-169 guard first); swift test 552/552 and both Debug builds on merged main · commit 8a73dc8
+- Released: v0.15.0
 
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
@@ -219,6 +228,7 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: same layout as the old code on 700 seeded random boards up to 300 items, field by field (lane B, logs in session 261224-brave-frost data/b183/); CPU time of the mixed 300-item board 0.25 to 0.15 s; swift test passed 10 runs in a row for the lane and 6 of 6 for the lead on merged main d171be4 (552 tests); the 0.3 s per board held in 12 of 13 lane runs and in the lead's runs of the test alone (0.24 to 0.33 s) but not in full parallel suite runs at load 40 to 160 (mixed board 0.49 to 0.53 s), still under the 1 s limit; diff in DependencyFlow.swift only; both Debug builds · commit d171be4
 - Changelog: none, internal
+- Released: v0.15.0
 
 ### B-181 Tell a lost repo from a lost file  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
@@ -227,6 +237,7 @@ last_groomed: 2026-12-21
 - Notes: GitHub answers 404 for both cases.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: MissingFileTests gitHub/gitLab/forgejoTellsALostRepoFromALostFile: save, reread, repo check and Put it back give hidden (access) for a repo the token cannot see and gone for a visible repo without the file; aSaveThatWorksAsksNothingAboutTheRepo asserts the requests; BacklogLoader.reread/repoIsHidden; the five new sentences in EN, NL and FR in Localizable.xcstrings and the compiled strings; swift test 552/552 and both Debug builds on merged main; the new note not seen on screen · commit 95b9d1c
+- Released: v0.15.0
 
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
@@ -235,6 +246,7 @@ last_groomed: 2026-12-21
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: FormatVersionTests.theUpgradeIsNotAnEditOfItsOwn (one upgrading edit counts 1, also during a save and after an undo; the app counts session.unsavedCount, BacklogView.swift:199 and :483) and aMergeOntoAnUpgradedFileNamesNoUpgrade (commit message backlog: B-001 depends on) pass; EditSession.userOps; swift test 546/546 on merged main in 2 of 3 runs, the third failing only on the known manyItemsAreQuick timing (B-183); both Debug builds · commit 71fb64c
 - Changelog: none, internal
+- Released: v0.15.0
 
 ### B-173 Show and edit questions and answers of more than one line in full  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
@@ -242,6 +254,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) kit test: a two-line Waiting on in Blocked gives ItemEdit.waitingOn the whole question, lines joined by one space; (2) kit test: a two-line Answer comes back whole from answered(in:), and a two-line older answer whole from record(in:); (3) kit test: editing the question through ItemEdit.ops replaces all its lines with one Waiting on line, no old line stays, every other line byte-identical, also when blocking again with a new question; (4) kit test: an untouched form gives no edits and byte-identical text; one-line questions and answers, Notes and indented lines under other fields as before; (5) the rule in SPEC.md; swift test and both builds pass. Rows, cards, Waiting on me and the notification then show a multi-line question whole, within their existing line limits.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: WrappedFieldTests pass on merged main: a two-line question reaches the form whole (:14), two-line answer and older answer whole (:19, :32), an edit replaces every question line with exact file text and blocking again too (:37, :46), an untouched form leaves the text identical (:55), Waiting on me gives the whole question (:73), a heading or rule under a question or answer never joins and is never replaced (:84, :105, :115) while a wrapped line like #12 still joins (:130); SPEC.md:218; lead saw the iPhone sheet capture with both lines (session 261224-active-peak data/b173/phone-sheet.png); swift test 543/543 and both Debug builds · commit e5e1e63
+- Released: v0.15.0
 
 ### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
@@ -250,6 +263,7 @@ last_groomed: 2026-12-21
 - Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: isServiceUnreachable (Offline.swift:13) covers timeout, unknown host, DNS failure, cannot connect and lost connection, OfflineTests pass, the three offline codes and other errors unchanged; AppText (Language.swift:134) gives "<service> could not be reached. It may be down or slow to answer. Try again in a moment." with EN, NL and FR in Localizable.xcstrings and in the compiled strings of both builds (session 261224-safe-star data/compiled-strings.txt); swift test 532/532 and both Debug builds on merged main; not seen on screen · commit 1d00631
+- Released: v0.15.0
 
 ### B-167 Keep edits right when Steff undoes during a save  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
@@ -258,6 +272,7 @@ last_groomed: 2026-12-21
 - Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
 - Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: UndoDuringSaveTests (14 tests: undo then new edit, undo leaving nothing, add reusing the ID, discard during a save, unchanged behaviour without undo and after a failed save) pass on merged main, the bug reproduced on the old code first (session 261224-crisp-swamp data/1-reproduced-on-old-code.log); AppModel.write only calls EditSession.startSave/saved/saveStopped (AppModel.swift:1044-1082); swift test 529/529, both Debug builds pass · commit fe767a2
+- Released: v0.15.0
 
 ### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
@@ -266,6 +281,7 @@ last_groomed: 2026-12-21
 - Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. Steff allowed it 2026-12-24 (via orchestrator): one new throwaway PRIVATE repo under her account, write and delete a BACKLOG.md there, delete the repo afterwards, no other repo.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Done: 2026-12-24 · evidence: real GitHub answered 201 Created to a contents PUT with an old sha on a deleted file (recorded in session 261224-misty-plateau data/put-old-sha.txt, not in the repo); GitHubClient now GETs before writing over a revision and a missing file counts as a conflict (GitHubClient.swift:109); MissingFileTests.gitHubNeverWritesToADeletedFile and the stub now answer 201; probe repo confirmed gone (gh repo view fails); swift test 515/515 and both Debug builds on merged main · commit 24a1213
+- Released: v0.15.0
 
 ### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
 - Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
@@ -275,6 +291,7 @@ last_groomed: 2026-12-21
 - Built: 2026-12-23 · merged on local main (550d7e0, attempt 1, worker 261223-ruby-panther, lane A 261223-sunny-topaz) behind BoardLayout.showsFlow (Tabletop/FlowView.swift: true only in a Debug build launched with -demo, false in Release). Lead saw mac/light-default.png, mac/dark-cycle.png, ios/final-pro-light-default.png and the Release iPhone capture without Flow (session 261223-ruby-panther data/); DependencyFlow has 17 tests; swift test 500/500, both Debug builds and a Mac Release build pass.
 - Done: 2026-12-24 · evidence: Steff approved the Flow screenshots (2026-12-24 06:37, via orchestrator 261224-nimble-thistle); built and merged as 550d7e0, released hidden in v0.14.0; DependencyFlow tests pass on main 5e64441 apart from the timing test, now B-183 · commit 550d7e0
 - Changelog: none, internal (the Flow view ships with B-179)
+- Released: v0.15.0
 
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
