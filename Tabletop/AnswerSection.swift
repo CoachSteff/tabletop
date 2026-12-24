@@ -58,3 +58,26 @@ struct UnsentAnswerSection: View {
         }
     }
 }
+
+/// B-175: a question that got its answer, or that answer, as a paragraph under its label, like an unanswered
+/// question. VoiceOver reads the label with the text and not as a heading.
+struct AnsweredSection: View {
+    @Environment(\.locale) private var locale
+    let title: String.LocalizationValue
+    let text: String
+
+    var body: some View {
+        Section {
+            Text(text).textSelection(.enabled)
+                #if os(iOS)
+                .accessibilityLabel("\(locale.text(title)), \(text)" as String)
+                #endif
+        } header: {
+            Text(locale.text(title))
+                .accessibilityRemoveTraits(.isHeader)
+                #if os(iOS)
+                .accessibilityHidden(true)
+                #endif
+        }
+    }
+}
