@@ -125,7 +125,7 @@ import Testing
     @Test func undoSaveAndRebaseKeepTheSwitch() throws {
         var session = EditSession(base: BacklogDocument(parsing: Self.file([])), sha: "a", format: Self.on)
         try session.perform([.upgradeFormat, .setPriority(id: "B-001", priority: .p1)])
-        #expect(session.commitMessage == "backlog: format version 1, B-001 P1")
+        #expect(session.commitMessage == "backlog: B-001 P1")
         session.undo()
         #expect(session.current.formatVersion == .none && !session.hasChanges)
         try session.perform([.upgradeFormat, .setDependencies(id: "B-001", ids: ["B-002"])])
@@ -229,6 +229,35 @@ import Testing
         alone.saved(sha: "b")
         #expect(alone.base.formatVersion == .known && alone.current.text == Self.file([]) && alone.canSave)
         #expect(alone.commitMessage == "backlog: undo B-001 depends on")
+    }
+
+    // MARK: Counting and naming (B-168)
+
+    @Test(arguments: [needing, alsoNeeding])
+    func theUpgradeIsNotAnEditOfItsOwn(_ edit: BacklogOp) throws {
+        var session = try Self.session(Self.file([]), [edit])
+        #expect(session.ops == [.upgradeFormat, edit] && session.unsavedCount == 1)
+        let message = "backlog: " + edit.summary
+        #expect(session.commitMessage == message)
+        session.startSave()
+        #expect(session.unsavedCount == 1)
+        session.undo()
+        #expect(session.unsavedCount == 1)
+        session.saved(sha: "b")
+        #expect(session.unsavedCount == 1 && session.commitMessage == "backlog: undo " + edit.summary)
+    }
+
+    @Test func aMergeOntoAnUpgradedFileNamesNoUpgrade() throws {
+        var session = try Self.session(Self.file([]), [Self.needing])
+        #expect(session.rebase(onto: BacklogDocument(parsing: Self.file(["format_version: 1"])), sha: "b", keepTheirs: []).isEmpty)
+        #expect(session.unsavedCount == 1 && session.commitMessage == "backlog: B-001 depends on")
+    }
+
+    /// The app never does this, but a save with nothing else in it still says what it writes.
+    @Test func anUpgradeOnItsOwnIsStillNamed() throws {
+        var session = EditSession(base: BacklogDocument(parsing: Self.file([])), sha: "a", format: Self.on)
+        try session.perform(.upgradeFormat)
+        #expect(session.unsavedCount == 1 && session.commitMessage == "backlog: format version 1")
     }
 
     // MARK: A version this app does not know
