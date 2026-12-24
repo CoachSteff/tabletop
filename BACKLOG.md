@@ -1,20 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 185
+next_id: 186
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-167 Keep edits right when Steff undoes during a save  `P2`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
-- Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
-- Done when (sharpened 2026-12-24): (1) a kit test: edit, save on its way, undo, new edit, save lands: the new edit is unsaved and the undone one is absent from the text the next save writes; (2) the same when the undo leaves no other edits (the session still counts as unsaved and saves) and when the undone edit is an add whose ID the new add reuses; (3) discard during a save followed by a new edit keeps the new edit; (4) edits made during a save without undo, and a conflict merge after it, behave as before; (5) the app uses the kit logic, no separate bookkeeping in AppModel; swift test and both builds pass.
-- Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
-- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-crisp-swamp · attempt: 1 · model: claude-opus-5-6 · branch s4-b-167
-
 ### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
 - Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
@@ -137,6 +128,12 @@ last_groomed: 2026-12-21
 
 ## Open
 
+### B-185 Keep edits right when a save arrived but its answer was lost  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-167 review, code reading, not reproduced)
+- Done when: a kit test where the write lands on the service but the call throws (a timeout) shows no doubled edit on the retry and no undone edit left in the file; both builds pass.
+- Notes: after a timeout the app treats the write as not done, so a retry replays edits the file already has (an add may double) and an edit undone meanwhile stays in the file. Pre-existing. Smaller limits seen in the same review: with My version after an undo, others' changes to that item's lines are lost; while saves keep failing, an edit waiting to be taken out cannot be discarded.
+- Checked: 2026-12-24.
+
 ### B-184 Check what GitLab and Forgejo answer when a save hits a deleted file  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-180: GitHub answered 201 and recreated the file, against what the stubs assumed)
 - Done when: the answer of a real GitLab and a real Forgejo server to a save with an old revision on a deleted file is recorded, the stubs match it, and neither recreates the file without asking, with a kit test each; both builds pass.
@@ -178,6 +175,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-167 Keep edits right when Steff undoes during a save  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
+- Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a kit test: edit, save on its way, undo, new edit, save lands: the new edit is unsaved and the undone one is absent from the text the next save writes; (2) the same when the undo leaves no other edits (the session still counts as unsaved and saves) and when the undone edit is an add whose ID the new add reuses; (3) discard during a save followed by a new edit keeps the new edit; (4) edits made during a save without undo, and a conflict merge after it, behave as before; (5) the app uses the kit logic, no separate bookkeeping in AppModel; swift test and both builds pass.
+- Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
+- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: UndoDuringSaveTests (14 tests: undo then new edit, undo leaving nothing, add reusing the ID, discard during a save, unchanged behaviour without undo and after a failed save) pass on merged main, the bug reproduced on the old code first (session 261224-crisp-swamp data/1-reproduced-on-old-code.log); AppModel.write only calls EditSession.startSave/saved/saveStopped (AppModel.swift:1044-1082); swift test 529/529, both Debug builds pass · commit fe767a2
+
 ### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
 - Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
