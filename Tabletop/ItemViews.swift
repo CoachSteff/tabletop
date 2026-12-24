@@ -107,14 +107,8 @@ struct ItemDetailView: View {
                                          editable: newFormat) { linked = LinkedItem(id: $0) }
                     }
                     if let answered = item.answered(in: kind) {
-                        Section {
-                            LabeledContent("Waiting on") {
-                                Text(answered.question).textSelection(.enabled).multilineTextAlignment(.trailing)
-                            }
-                            LabeledContent("Answer") {
-                                Text(answered.answer).textSelection(.enabled).multilineTextAlignment(.trailing)
-                            }
-                        }
+                        AnsweredSection(title: "Waiting on", text: answered.question)
+                        AnsweredSection(title: "Answer", text: answered.answer)
                     } else if let question = item.unanswered(in: kind) {
                         // VoiceOver reads the question with its label, as it does for the answered pair above.
                         Section {
