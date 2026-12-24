@@ -6,15 +6,6 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
-- Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
-- Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
-- Done when (sharpened 2026-12-24): (1) for the unchanged DependencyFlowTests plus a throwaway old-vs-new comparison on several hundred random boards (cycles, self-links, missing IDs, closed dependencies, 0 to 300 items) DependencyFlow is equal field by field (nodes, columns, connectors, segments, cycles, hasDependencies); (2) manyItemsAreQuick keeps its 1 s limit and three boards, each board at most 0.3 s in a debug swift test on this Mac under normal load; (3) swift test passes 10 full runs in a row; (4) diff only in DependencyFlow.swift (plus added tests); (5) both builds pass.
-- Notes: on main the mixed 300-item board takes 0.5 to 1.1 s in a debug test run, the limit is 1 s; Flow lays out on every board change.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-brisk-thistle · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-183
-
 ### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
 - Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
@@ -147,6 +138,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
+- Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
+- Done when (sharpened 2026-12-24): (1) for the unchanged DependencyFlowTests plus a throwaway old-vs-new comparison on several hundred random boards (cycles, self-links, missing IDs, closed dependencies, 0 to 300 items) DependencyFlow is equal field by field (nodes, columns, connectors, segments, cycles, hasDependencies); (2) manyItemsAreQuick keeps its 1 s limit and three boards, each board at most 0.3 s in a debug swift test on this Mac under normal load; (3) swift test passes 10 full runs in a row; (4) diff only in DependencyFlow.swift (plus added tests); (5) both builds pass.
+- Notes: on main the mixed 300-item board takes 0.5 to 1.1 s in a debug test run, the limit is 1 s; Flow lays out on every board change.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: same layout as the old code on 700 seeded random boards up to 300 items, field by field (lane B, logs in session 261224-brave-frost data/b183/); CPU time of the mixed 300-item board 0.25 to 0.15 s; swift test passed 10 runs in a row for the lane and 6 of 6 for the lead on merged main d171be4 (552 tests); the 0.3 s per board held in 12 of 13 lane runs and in the lead's runs of the test alone (0.24 to 0.33 s) but not in full parallel suite runs at load 40 to 160 (mixed board 0.49 to 0.53 s), still under the 1 s limit; diff in DependencyFlow.swift only; both Debug builds · commit d171be4
+- Changelog: none, internal
+
 ### B-181 Tell a lost repo from a lost file  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
 - Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
