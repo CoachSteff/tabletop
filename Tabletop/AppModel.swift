@@ -956,7 +956,7 @@ final class AppModel {
             let reason = blockSettings(stopped.reason, on: settingsRepo)
             message = AppText { $0.text("The pause for every repo was not saved: \(reason($0))") }
         } catch {
-            message = describe(error)
+            message = describe(error, on: settingsRepo?.connection ?? .gitHub)
         }
     }
 
