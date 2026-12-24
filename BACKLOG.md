@@ -13,7 +13,7 @@ last_groomed: 2026-12-21
 - Notes: GitHub answers 404 for both cases.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-181
+- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-active-iron · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-181
 
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
@@ -21,7 +21,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) a kit test: one edit needing the upgrade counts as 1 unsaved edit, and the app's count uses that; (2) after a merge onto a file that already has the key, the commit message has no format version; (3) swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-168
+- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-azure-otter · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-168
 
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
@@ -73,7 +73,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) kit test: an edited question on an item that left Blocked (Ready, Doing, Open), was closed or went into a sprint is reported by the kit with its reason and text, and ItemEdit.ops refuses aloud instead of leaving it out; unedited or typed the same as stored: no report; (2) kit test: the user can clear the question or save the other changes without it; a stranded typed answer and edited question are both named; (3) the sheet shows the typed question, why it can no longer be saved and the way out, on Mac and iPhone, also when the item is gone; (4) captures Mac and iPhone 17 Pro, light and dark in EN, NL and FR in light; SPEC.md updated; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-172
+- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-noble-tulip · attempt: 1 · model: claude-opus-5-6 · branch s4-b-172
 
 ### B-175 Show an answered question as a normal paragraph too  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
@@ -81,7 +81,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) an answered two-line question and its answer read left-aligned under their labels, full width, on iPhone 17 Pro and Mac, light and dark, plus a one-line pair and NL and FR in light; (2) VoiceOver unchanged: accessibility dumps before and after give the same spoken text, order and traits on both platforms; (3) text stays selectable, the unanswered section and Record unchanged; swift test and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-175
+- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-dynamic-inlet · attempt: 1 · model: claude-opus-5-6 · branch s4-b-175
 
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
