@@ -11,6 +11,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- In Kanban, the keyboard focus ring is whole on the first and last card of a column, and a long column scrolls along with the arrow keys, on the Mac and iPad (B-178).
 - On the Mac, the search field, the save state and the view control all stay on the board's bar in a window of the default size, also while you search (B-176).
 - Creating a backlog in a repo that got one in the meantime now shows that backlog and says only that it already exists, in English, Dutch and French; a blank file found there is no longer written over (B-170).
 - On the Mac, Return now closes a message that has only OK, and Escape still does too (B-177).
