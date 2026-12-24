@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 198
+next_id: 199
 last_groomed: 2026-12-21
 ---
 
@@ -19,6 +19,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-198 Give Release probes a Keychain that cannot reach the real tokens  `P2`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-179 worker incident)
+- Done when: a documented one-command recipe (script in scripts/) builds a Release copy of the Mac and iOS app for checks whose Keychain service and bundle ID are their own, so it can never read Steff's tokens; launching it shows no real repo; the shipped Release build still uses "be.csworkx.tabletop"; both builds pass.
+- Notes: Keychain.swift only separates the demo service in DEBUG, so a Release build reads the real token even with -demo or another bundle ID. On 24 Dec 2026 a Release probe loaded Steff's real repo list (read only, nothing written, verified by the lead). Until this is done every worker brief that builds a Release copy says: patch `Keychain.service` to a probe service in the throwaway copy.
+- Checked: 2026-12-24.
 
 ### B-197 Let Cmd-F open the search on an iPad  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-182 worker; also on main)
