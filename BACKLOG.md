@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 183
+next_id: 184
 last_groomed: 2026-12-21
 ---
 
@@ -12,64 +12,91 @@ last_groomed: 2026-12-21
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
 - Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
 - Notes: AppModel.save writes N edits and then drops the first N of the session, so an undo during the write leaves the undone edit in the file and silently drops the next edit. On main today, independent of the new format.
-- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal
+- Promoted: 2026-12-23 · by: sprint 261223-calm-crystal · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
-## Open
+### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
+- Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
+- Notes: on main the mixed 300-item board takes 0.5 to 1.1 s in a debug test run, the limit is 1 s; Flow lays out on every board change.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
 ### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
 - Depends on: B-164
 - Done when: with Flow on, the three view segments keep their normal width in List, Kanban and Flow on an upright iPad mini while Not saved and Retry show, light and dark; both builds pass. Before B-179 switches Flow on.
-- Checked: 2026-12-23.
-
-### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
-- Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
-- Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. It writes to a real repo, so it needs Steff's OK first.
-- Checked: 2026-12-23.
-
-### B-181 Tell a lost repo from a lost file  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
-- Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
-- Notes: GitHub answers 404 for both cases.
-- Checked: 2026-12-23.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
 ### B-179 Show Flow in released builds  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
 - Depends on: B-164
 - Done when: Steff has approved the Flow screenshots; BoardLayout.showsFlow is on in Release; a real click on a Mac card opens its sheet; on the iPhone a flow wider than the screen scrolls sideways with no card cut off at rest; the save state and the view control stay on the bar in EN, NL and FR on the Mac at 900 pt, an upright iPad and an iPhone SE; SPEC.md no longer says hidden; both builds pass.
-- Notes: choices to confirm with Steff from the screenshots: the Flow symbol points down while the flow runs left to right (system flowchart symbol); a search dims other cards instead of hiding them; unconnected items stand at the bottom of the first column.
-- Checked: 2026-12-23.
+- Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
-### B-177 Let Return close a message on the Mac  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
-- Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
-- Checked: 2026-12-23.
-
-### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
-- Done when: the keyboard focus ring is complete on the first and last card of a Kanban column, on Mac and iPad; both builds pass.
-- Checked: 2026-12-23.
+### B-180 Check what GitHub answers when a save hits a deleted file  `P2`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a save with an old revision to a deleted file in a throwaway private repo is recorded (status and body), and the stub in MissingFileTests answers the same; if GitHub accepts it, an ordinary save no longer brings a deleted BACKLOG.md back without asking.
+- Notes: the code expects a refusal, proven against stub servers only; no GitHub documentation found. Steff allowed it 2026-12-24 (via orchestrator): one new throwaway PRIVATE repo under her account, write and delete a BACKLOG.md there, delete the repo afterwards, no other repo.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
 ### B-176 Keep the search field and view control on the bar at the default Mac window size  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 review, session 261223-apt-shore data/mac/narrow.png)
 - Done when: at the 900 pt default Mac window the search field, save state and List/Kanban control are all on the board's bar, also while searching, in EN, NL and FR; both builds pass.
-- Checked: 2026-12-23.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
-### B-175 Show an answered question as a normal paragraph too  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
-- Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
-- Checked: 2026-12-23.
+### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
+- Done when: the keyboard focus ring is complete on the first and last card of a Kanban column, on Mac and iPad; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
-### B-172 Do not drop an edited question without a word  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
-- Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
-- Checked: 2026-12-23.
+### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
+- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
+- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-181 Tell a lost repo from a lost file  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
+- Notes: GitHub answers 404 for both cases.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
+- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 
 ### B-173 Show and edit questions and answers of more than one line in full  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
 - Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
-- Checked: 2026-12-23.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-172 Do not drop an edited question without a word  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
+- Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-175 Show an answered question as a normal paragraph too  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
+- Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-177 Let Return close a message on the Mac  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
+- Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
+- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
+- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+
+## Open
 
 ### B-171 Be ready for the AppKit list warning becoming an assert  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-133, docs/appkit-list-warning.md)
@@ -77,43 +104,13 @@ last_groomed: 2026-12-21
 - Notes: today it is only a log line, from AppKit itself. Open question for Steff: report the sample to Apple through Feedback Assistant.
 - Checked: 2026-12-23.
 
-### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
-- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
-- Checked: 2026-12-23.
-
-### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
-- Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
-- Checked: 2026-12-23.
-
-### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
-- Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
-- Checked: 2026-12-23, only reachable with -demo.
-
 ### B-166 Make sure every device runs Tabletop 0.10.0 or later before the new-format switch  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane D (B-139 report, docs/backlog-format-readers.md)
 - Done when: before BacklogFormat.writesNewFormat is turned on in a real build, Settings on Steff's Mac, iPhone and iPad each shows 0.10.0 or later, written down with the date; an older Tabletop cannot move an item that has only checklists to Ready or Doing.
 - Notes: the other changes the report lists before the switch live in other repos (skills, public skills, workspace census script) and went to the orchestrator.
 - Checked: 2026-12-23.
 
-### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
-- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
-- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
-- Checked: 2026-12-23.
-
 ## Blocked
-### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
-- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
-- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
-- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
-- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
-- Built: 2026-12-23 · merged on local main (550d7e0, attempt 1, worker 261223-ruby-panther, lane A 261223-sunny-topaz) behind BoardLayout.showsFlow (Tabletop/FlowView.swift: true only in a Debug build launched with -demo, false in Release). Lead saw mac/light-default.png, mac/dark-cycle.png, ios/final-pro-light-default.png and the Release iPhone capture without Flow (session 261223-ruby-panther data/); DependencyFlow has 17 tests; swift test 500/500, both Debug builds and a Mac Release build pass.
-- Waiting on: Steff, do the Flow screenshots in light and dark look right, so Flow may be shown in released builds (B-179)? Best first look: session 261223-ruby-panther data/mac/light-default.png, then mac/dark-cycle.png.
-- Checked: 2026-12-23.
-
 ### B-041 Make the iOS and Mac builds App Store ready  `P1`
 - Added: 2026-12-21 · source: Steff, release readiness (session 261215-rapid-gold)
 - Done when: the app declares `ITSAppUsesNonExemptEncryption = NO` and ships a PrivacyInfo.xcprivacy (no tracking, UserDefaults reason CA92.1); one script archives iOS and macOS and exports both with method app-store-connect, signed "Apple Distribution: CS Workx (BE)"; build number rises per upload; the same script uploads with `--upload` once the App Store Connect record exists.
@@ -136,6 +133,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-164 Add a Flow view that draws a board's items as a dependency flow  `P2`
+- Added: 2026-12-23 · source: Steff, session 261223-rapid-cosmos
+- Done when: Flow in the B-163 view control lays out the board's not-done items left to right by their Depends on IDs, with a connector from each dependency to its dependant, items without dependencies in the first column, and section colour on each card; an ID that is not on the board shows as a dimmed "archived or missing" node; a dependency cycle is drawn and named instead of hanging the layout; tapping a card opens its item sheet; a board with no Depends on lines shows one sentence saying so; Mac, iPad and iPhone, EN, NL and FR; both builds pass; screenshots in light and dark.
+- Notes: depends on B-163. Flow means the dependency flow (Steff, 2026-12-23, in session); no other app of hers has a Flow view to copy.
+- Promoted: 2026-12-23 · by: session 261223-rapid-cosmos · confirmed: 2026-12-23 (Steff, in session)
+- Built: 2026-12-23 · merged on local main (550d7e0, attempt 1, worker 261223-ruby-panther, lane A 261223-sunny-topaz) behind BoardLayout.showsFlow (Tabletop/FlowView.swift: true only in a Debug build launched with -demo, false in Release). Lead saw mac/light-default.png, mac/dark-cycle.png, ios/final-pro-light-default.png and the Release iPhone capture without Flow (session 261223-ruby-panther data/); DependencyFlow has 17 tests; swift test 500/500, both Debug builds and a Mac Release build pass.
+- Done: 2026-12-24 · evidence: Steff approved the Flow screenshots (2026-12-24 06:37, via orchestrator 261224-nimble-thistle); built and merged as 550d7e0, released hidden in v0.14.0; DependencyFlow tests pass on main 5e64441 apart from the timing test, now B-183 · commit 550d7e0
+- Changelog: none, internal (the Flow view ships with B-179)
+
 ### B-159 Show the app version in Settings on iPhone and iPad  `P3`
 - Added: 2026-12-23 · source: sprint 261223-sunny-quartz, B-145 worker 261223-apt-flood (the Tabletop bug form asks for the app version; only Mac Settings > About shows it, so iPhone and iPad reporters are told to write "unknown")
 - Done when: Settings on iPhone and iPad shows the version and build (as Mac Settings > About does) in EN, NL and FR; the Tabletop bug form in CoachSteff/feedback then says where to find it on every device; both builds pass.
