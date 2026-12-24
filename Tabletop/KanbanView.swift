@@ -87,6 +87,10 @@ struct KanbanBoard: View {
     /// The column a card is held over.
     @State private var target: SectionKind?
     @FocusState private var focused: String?
+    /// The card the keyboard goes to.
+    @State private var next: String?
+    /// The focus came to the board less than a second ago and has not moved since.
+    @State private var arrived = false
     #if os(macOS)
     private let menuSize = 32.0, margin = 16.0, gap = 12.0
     #else
@@ -96,7 +100,22 @@ struct KanbanBoard: View {
     @ScaledMetric private var minColumnWidth = 155.0
 
     var body: some View {
-        Group { if sizeClass == .compact { oneColumn } else { allColumns } }
+        ScrollViewReader { scroll in
+            Group { if sizeClass == .compact { oneColumn } else { allColumns } }
+                // Scroll first: a card further down is only drawn, and can only take the focus, once it is near.
+                .onChange(of: next) {
+                    guard let id = next else { return }
+                    next = nil
+                    scroll.scrollTo(id)
+                    Task { focused = id }
+                }
+                #if os(iOS)
+                .onChange(of: focused) { old, _ in
+                    arrived = old == nil
+                    if arrived { Task { try? await Task.sleep(for: .seconds(1)); arrived = false } }
+                }
+                #endif
+        }
             #if os(iOS)
             .background(Color(.systemGroupedBackground))
             // With a keyboard on an iPad the arrows start at the first card; on the Mac Tab goes to the cards.
@@ -134,10 +153,14 @@ struct KanbanBoard: View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 6) { columnName(kind); Spacer(minLength: 0) }
                 .font(.headline)
-                .padding(12)
+                .padding([.horizontal, .top], 12)
+                .padding(.bottom, 4)
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-            ScrollView { cards(kind).padding([.horizontal, .bottom], 8) }
+            // Margins, not padding: a card the arrow keys scroll to then keeps room for its focus ring too.
+            ScrollView { cards(kind) }
+                .contentMargins(8, for: .scrollContent)
+                .modifier(HoldOnArrival(arrived: $arrived) { next = focused })
         }
         .accessibilityElement(children: .contain)
         .frame(maxHeight: .infinity, alignment: .top)
@@ -174,7 +197,11 @@ struct KanbanBoard: View {
             }
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
+            .padding(.top, -8)
         }
+        // Room for the ring under the toolbar when the arrow keys scroll up; the padding above takes it back at rest.
+        .contentMargins(.top, 8, for: .scrollContent)
+        .modifier(HoldOnArrival(arrived: $arrived) { next = focused })
     }
 
     /// Section names are the file's own headers, so they stay as written there.
@@ -254,20 +281,20 @@ struct KanbanBoard: View {
         case .return, .space:
             editing = item.id
         case .upArrow, .downArrow:
-            let next = y + (key.key == .upArrow ? -1 : 1), all = items(in: kind)
-            if all.indices.contains(next) { focused = all[next].id }
+            let to = y + (key.key == .upArrow ? -1 : 1), all = items(in: kind)
+            if all.indices.contains(to) { next = all[to].id }
         default:
             let step = key.key == .leftArrow ? -1 : 1
             if key.modifiers.contains(.command) {
                 if columns.indices.contains(x + step) {
                     move(item.id, columns[x + step])
                     // The card is drawn anew in its other column; the keyboard stays with it.
-                    Task { focused = item.id }
+                    Task { next = item.id }
                 }
             } else {
                 // Past an empty column to the next one with a card.
                 let way = step < 0 ? Array(columns[..<x].reversed()) : Array(columns[(x + 1)...])
-                if let cards = way.lazy.map(items(in:)).first(where: { !$0.isEmpty }) { focused = cards[min(y, cards.count - 1)].id }
+                if let cards = way.lazy.map(items(in:)).first(where: { !$0.isEmpty }) { next = cards[min(y, cards.count - 1)].id }
             }
         }
         return .handled
@@ -284,6 +311,19 @@ struct KanbanBoard: View {
                 move(String(text.dropFirst(dragPrefix.count)), kind)
             }
         }
+    }
+}
+
+/// On the iPad the arrow that brings the focus to the board also scrolls, past the edge of the first card: scroll back.
+/// That scroll has no phase; one by touch does, and goes through.
+private struct HoldOnArrival: ViewModifier {
+    @Binding var arrived: Bool
+    let scrollBack: () -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .onScrollPhaseChange { _, phase in if phase != .idle { arrived = false } }
+            .onScrollGeometryChange(for: Double.self) { $0.contentOffset.y } action: { _, _ in if arrived { scrollBack() } }
     }
 }
 
