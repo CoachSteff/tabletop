@@ -55,9 +55,14 @@ public struct EditSession: Sendable {
 
     /// Creating the file cannot be undone once it is on its way: without it there is no board to save.
     private var settled: Int {
-        if let writing, writing.kept > 0, case .createFile? = ops.first { return 1 }
+        if let writing, writing.kept > 0, createsFile { return 1 }
         return 0
     }
+
+    private var createsFile: Bool { ops.first?.isCreateFile == true }
+
+    /// Whether there are unsaved edits that matter when the repo turns out to have a file: creating one does not (B-170).
+    public var hasEditsToKeep: Bool { unsavedCount > (createsFile ? 1 : 0) }
 
     /// Edits an ordinary save, by itself or asked for, may send.
     public var canSave: Bool { hasChanges && !fileIsGone }
@@ -197,7 +202,10 @@ public struct EditSession: Sendable {
     /// `rebase`, reporting each skipped edit with the rule it broke, so the app can word it itself.
     public mutating func rebaseReportingErrors(onto remote: BacklogDocument, sha: String?, keepTheirs: Set<String>) -> [(op: BacklogOp, error: any Error)] {
         let added = addedIDs
-        let kept = ops.filter { op in op.itemID.map { added.contains($0) || !keepTheirs.contains($0) } ?? true }
+        var kept = ops.filter { op in op.itemID.map { added.contains($0) || !keepTheirs.contains($0) } ?? true }
+        // Never over a file that is there, also one without sections, which the rule itself would let pass (B-170).
+        let refused = sha == nil ? [] : kept.filter(\.isCreateFile).map { (op: $0, error: BacklogRuleError.fileExists as any Error) }
+        if !refused.isEmpty { kept.removeAll(where: \.isCreateFile) }
         let back = takingBack(from: remote, keepTheirs: keepTheirs)
         let result = replay(kept, on: back.doc)
         base = remote
@@ -208,7 +216,22 @@ public struct EditSession: Sendable {
         fileIsGone = false
         ops = result.applied
         current = result.doc
-        return back.skipped + result.skipped
+        return refused + back.skipped + result.skipped
+    }
+
+    /// What to tell the user about the edits a rebase skipped.
+    public enum RebaseNotice {
+        /// Only creating the file: the repo has one already, and nothing of the user's was lost (B-170).
+        case fileExists
+        /// These edits no longer fit, each with the rule it broke. Creating the file is never among them.
+        case leftOut([any Error])
+
+        /// Nil when nothing was skipped.
+        public init?(skipped: [(op: BacklogOp, error: any Error)]) {
+            guard !skipped.isEmpty else { return nil }
+            let edits = skipped.filter { !$0.op.isCreateFile }
+            self = edits.isEmpty ? .fileExists : .leftOut(edits.map(\.error))
+        }
     }
 
     /// `remote` without the edits in `takenBack`, as far as the rules and `keepTheirs` allow.
@@ -277,6 +300,13 @@ public struct EditSession: Sendable {
             return (without.doc, without.applied, skipped)
         }
         return (doc, applied, skipped)
+    }
+}
+
+private extension BacklogOp {
+    var isCreateFile: Bool {
+        if case .createFile = self { return true }
+        return false
     }
 }
 
