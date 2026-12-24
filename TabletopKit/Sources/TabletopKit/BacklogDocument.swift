@@ -48,13 +48,17 @@ public struct BacklogItem: Equatable, Sendable, Identifiable {
         return h
     }
 
-    /// The one field that may run over more lines: those indented by two spaces directly under it.
+    /// Keeps its line breaks: its further lines are those indented by two spaces directly under it.
     static let notesKey = "Notes"
 
-    /// The value of a `- Key: value` line, or nil when the line is absent. Notes includes its further lines.
+    /// A question and its answer may wrap; they read as one line, joined by spaces.
+    private static let wrappedKeys: Set = ["Waiting on", "Answer"]
+
+    /// The value of a `- Key: value` line, or nil when the line is absent. Notes, `Waiting on` and `Answer`
+    /// include their further lines.
     public func field(_ key: String) -> String? {
         guard let index = body.firstIndex(where: { Self.parseField($0)?.0 == key }),
-              let value = Self.parseField(body[index])?.1 else { return nil }
+              let value = field(at: index)?.value else { return nil }
         guard key == Self.notesKey else { return value }
         var lines = [value] + body[(index + 1)..<end(of: key, at: index)].map { String($0.dropFirst(2)) }
         if lines.count > 1, value.isEmpty { lines.removeFirst() }
@@ -76,15 +80,26 @@ public struct BacklogItem: Equatable, Sendable, Identifiable {
         }
     }
 
-    /// Past the field's line and, for Notes, the lines that continue it.
-    private func end(of key: String, at index: Int) -> Int {
-        guard key == Self.notesKey else { return index + 1 }
-        return body[(index + 1)...].firstIndex { !$0.hasPrefix("  ") } ?? body.count
+    /// Past the field's line and the lines that continue it: what is read is what a new value replaces.
+    func end(of key: String, at index: Int) -> Int {
+        let rest = body[(index + 1)...]
+        if key == Self.notesKey { return rest.firstIndex { !$0.hasPrefix("  ") } ?? body.count }
+        guard Self.wrappedKeys.contains(key) else { return index + 1 }
+        return rest.firstIndex { $0.hasPrefix("- ") || BacklogDocument.isBlank($0) } ?? body.count
+    }
+
+    /// The field that starts on this line, or nil when none does. Of Notes this is the first line only.
+    func field(at index: Int) -> (key: String, value: String)? {
+        guard let (key, value) = Self.parseField(body[index]) else { return nil }
+        let rest = Self.wrappedKeys.contains(key) ? body[(index + 1)..<end(of: key, at: index)] : []
+        if rest.isEmpty { return (key, value) }
+        let lines = [value] + rest.map { $0.trimmingCharacters(in: .whitespaces) }
+        return (key, lines.filter { !BacklogDocument.isBlank($0) }.joined(separator: " "))
     }
 
     /// Fields in body order, for display. Lines that are not fields are skipped.
     public var fields: [(key: String, value: String)] {
-        body.compactMap { Self.parseField($0) }.map { (key: $0.0, value: $0.1) }
+        body.indices.compactMap { field(at: $0) }
     }
 
     /// What the `Done when` line holds until there is one.
