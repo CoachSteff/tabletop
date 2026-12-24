@@ -170,13 +170,13 @@ import Testing
         return edit
     }
 
-    private static let newer: [(BacklogOp, UnsentAnswer, BacklogRuleError)] = [
+    private static let newer: [(BacklogOp, UnsentReason, BacklogRuleError)] = [
         (.move(id: "B-002", to: .ready, index: nil, date: "2026-12-22"), .leftBlocked, .notBlocked("B-002")),
         (.setField(id: "B-002", key: "Waiting on", value: "vendor, the invoice"), .notForYou, .notWaitingOnYou("B-002")),
     ]
 
     @Test(arguments: newer)
-    func anAnswerThatCanNoLongerBeSentIsClearedOrLeftOutNeverDropped(_ op: BacklogOp, _ reason: UnsentAnswer, _ refusal: BacklogRuleError) throws {
+    func anAnswerThatCanNoLongerBeSentIsClearedOrLeftOutNeverDropped(_ op: BacklogOp, _ reason: UnsentReason, _ refusal: BacklogRuleError) throws {
         let doc = try BacklogDocument(parsing: Self.file).applying(op)
         let item = try #require(doc.item("B-002")), kind = try #require(doc.sectionKind(of: "B-002"))
         var edit = try typed()
@@ -188,7 +188,7 @@ import Testing
             try doc.ops(.drop(reason: "not wanted"), on: "B-002", draft: edit, date: "2026-12-22", name: "Steff").reduce(doc) { try $0.applying($1) }
         }
         // Saving the rest writes the other edit and no answer.
-        let rest = try edit.withoutAnswer.ops(for: item, in: kind, date: "2026-12-22", name: "Steff")
+        let rest = try edit.withoutUnsent(for: item, in: kind, locked: false, name: "Steff").ops(for: item, in: kind, date: "2026-12-22", name: "Steff")
         #expect(rest == [.setField(id: "B-002", key: "Notes", value: "three candidates")])
         #expect(try !rest.reduce(doc) { try $0.applying($1) }.text.contains("- Answer:"))
         #expect(edit.answer == "Tabletop")
@@ -205,7 +205,7 @@ import Testing
         #expect(try edit.ops(for: item, in: .blocked, date: "2026-12-22", name: "Steff").last == .answer(id: "B-002", text: "Tabletop", date: "2026-12-22"))
         #expect(edit.unsentAnswer(for: item, in: .done, locked: false, name: "Steff") == .closed)
         #expect(edit.unsentAnswer(for: item, in: .doing, locked: true, name: "Steff") == .inSprint)
-        #expect(!UnsentAnswer.closed.canSaveTheRest && !UnsentAnswer.inSprint.canSaveTheRest)
+        #expect(!UnsentReason.closed.canSaveTheRest && !UnsentReason.inSprint.canSaveTheRest)
         edit.answer = " \n"
         #expect(edit.unsentAnswer(for: item, in: .ready, locked: false, name: "Steff") == nil)
     }

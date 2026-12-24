@@ -226,8 +226,10 @@ following the format and rules of the global `backlog` skill
   read-only, with its answer when it has one. An answer typed while a refresh took the item out of
   Blocked, or gave its question to someone else, stays in the sheet with why it can no longer be
   sent: clear it, or save the other changes without it. On a closed item or one in a sprint it is
-  only shown. A question or an answer that runs over more lines shows whole, as one line, and editing
-  the question replaces all of its lines. A heading or a rule ends that text, as a blank line does.
+  only shown. An edited question whose item left Blocked meanwhile is kept and shown the same way, and
+  nothing is saved while silently leaving it out. A question or an answer that runs over more lines
+  shows whole, as one line, and editing the question replaces all of its lines. A heading or a rule
+  ends that text, as a blank line does.
 - Add item: title, priority, optional Done when. Lands in Open, or Ready if Done when is filled.
   Its `source:` is `<name> (Tabletop)`.
 - Waiting on me: the Blocked items whose `Waiting on:` starts with the name under "Your name" in

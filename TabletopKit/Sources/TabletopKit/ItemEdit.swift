@@ -32,7 +32,8 @@ public struct ItemEdit: Equatable, Sendable {
 
     /// The edits Apply and Send answer make, in order. A typed answer goes last, because it moves the item to Ready.
     /// Throws when 'Done when' is emptied on a Ready or Doing item without acceptance criteria, and when an answer
-    /// was typed to a question that no longer waits on `name`; without a name that is not checked.
+    /// was typed to a question that no longer waits on `name`; without a name that is not checked. Throws too for a
+    /// typed question outside Blocked, where the question cannot change.
     public func ops(for item: BacklogItem, in kind: SectionKind, date: String, name: String? = nil) throws -> [BacklogOp] {
         let id = item.id
         var ops: [BacklogOp] = []
@@ -69,6 +70,12 @@ public struct ItemEdit: Equatable, Sendable {
         if kind == .blocked, let waitingOn = changed(waitingOn, from: start.field("Waiting on") ?? "", now: item.field("Waiting on") ?? "") {
             ops.append(.setField(id: id, key: "Waiting on", value: waitingOn))
         }
+        switch unsentQuestion(for: item, in: kind, locked: kind == .doing && item.sprint != nil) {
+        case nil: break
+        case .closed: throw BacklogRuleError.itemClosed(id)
+        case .inSprint: throw BacklogRuleError.inSprint(id)
+        case .leftBlocked, .notForYou: throw BacklogRuleError.questionNotBlocked(id)
+        }
         if dependsOn != start.dependsOn, dependsOn != item.dependsOn { ops.append(.setDependencies(id: id, ids: dependsOn)) }
         // Also when the item is no longer Blocked: the rule then refuses it aloud instead of dropping it.
         if hasAnswer {
@@ -82,23 +89,43 @@ public struct ItemEdit: Equatable, Sendable {
 
     /// Why the typed answer can no longer be sent, now that a newer version of the item arrived. Nil while it
     /// can be sent, and when nothing was typed.
-    public func unsentAnswer(for item: BacklogItem, in kind: SectionKind, locked: Bool, name: String) -> UnsentAnswer? {
+    public func unsentAnswer(for item: BacklogItem, in kind: SectionKind, locked: Bool, name: String) -> UnsentReason? {
         guard hasAnswer else { return nil }
-        if kind.isClosed { return .closed }
-        if locked { return .inSprint }
-        if kind != .blocked { return .leftBlocked }
-        return item.asks(name) ? nil : .notForYou
+        return notBlocked(kind, locked: locked) ?? (item.asks(name) ? nil : .notForYou)
     }
 
-    /// The other changes in the form, to save when the answer can no longer be sent.
-    public var withoutAnswer: ItemEdit {
+    /// Why the typed question can no longer be saved. Nil while it can be, and when there is no typed question.
+    public func unsentQuestion(for item: BacklogItem, in kind: SectionKind, locked: Bool) -> UnsentReason? {
+        typedQuestion(on: item) == nil ? nil : notBlocked(kind, locked: locked)
+    }
+
+    /// The question as typed in the form, when it differs from the one the form started with and from the one
+    /// `item` has now. Pass nil when the item is gone. Nil when the field was emptied: then there is no text to lose.
+    public func typedQuestion(on item: BacklogItem?) -> String? {
+        let typed = BacklogText.oneLine(waitingOn)
+        let known = [start, item].compactMap { $0 }.map { BacklogText.oneLine($0.field("Waiting on") ?? "") }
+        return typed.isEmpty || known.contains(typed) ? nil : typed
+    }
+
+    /// Back to the question the form started with, which is no edit.
+    public mutating func clearQuestion() { waitingOn = start.field("Waiting on") ?? "" }
+
+    private func notBlocked(_ kind: SectionKind, locked: Bool) -> UnsentReason? {
+        kind.isClosed ? .closed : locked ? .inSprint : kind != .blocked ? .leftBlocked : nil
+    }
+
+    /// The other changes in the form, to save when the answer or the question no longer can be. Leaves out what
+    /// `unsentAnswer` and `unsentQuestion` report, and nothing else.
+    public func withoutUnsent(for item: BacklogItem, in kind: SectionKind, locked: Bool, name: String) -> ItemEdit {
         var rest = self
-        rest.answer = ""
+        if unsentAnswer(for: item, in: kind, locked: locked, name: name) != nil { rest.answer = "" }
+        if unsentQuestion(for: item, in: kind, locked: locked) != nil { rest.clearQuestion() }
         return rest
     }
 }
 
-public enum UnsentAnswer: Equatable, Sendable {
+/// Why a typed answer or question can no longer be saved.
+public enum UnsentReason: Equatable, Sendable {
     case leftBlocked, notForYou, closed, inSprint
 
     /// A closed item or one in a sprint takes no other changes either.

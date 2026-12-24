@@ -93,13 +93,25 @@ struct ItemDetailView: View {
                             TextField("One plain question", text: $edit.waitingOn, axis: .vertical).disabled(closed)
                         }
                     }
+                    let unsentQuestion = edit.unsentQuestion(for: item, in: kind, locked: locked)
+                    let unsentAnswer = edit.unsentAnswer(for: item, in: kind, locked: locked, name: model.waitingName)
+                    // Made here, so that the button leaves out what the sections above it name.
+                    let rest = edit.withoutUnsent(for: item, in: kind, locked: locked, name: model.waitingName)
+                    if let unsentQuestion {
+                        UnsentSection(typed: .question, text: edit.waitingOn, reason: unsentQuestion, both: unsentAnswer != nil, sending: sending) {
+                            edit.clearQuestion()
+                        } saveRest: {
+                            if apply(rest) { dismiss() }
+                        }
+                    }
                     if kind == .blocked, !closed, WaitingOnMe.question(in: item.field("Waiting on") ?? "", for: model.waitingName) != nil {
                         AnswerSection(text: $edit.answer, sending: sending, send: sendAnswer)
-                    } else if let reason = edit.unsentAnswer(for: item, in: kind, locked: locked, name: model.waitingName) {
-                        UnsentAnswerSection(text: edit.answer, reason: reason, waitingOn: item.field("Waiting on"), sending: sending) {
+                    } else if let unsentAnswer {
+                        UnsentSection(typed: .answer, text: edit.answer, reason: unsentAnswer, waitingOn: item.field("Waiting on"),
+                                      both: unsentQuestion != nil, sending: sending) {
                             edit.answer = ""
                         } saveRest: {
-                            if apply(edit.withoutAnswer) { dismiss() }
+                            if apply(rest) { dismiss() }
                         }
                     }
                     if let doc {
@@ -151,6 +163,9 @@ struct ItemDetailView: View {
                     }
                 } else {
                     Text("This item is no longer in the backlog.")
+                    if edit.typedQuestion(on: nil) != nil {
+                        Section("Your question") { Text(edit.waitingOn).textSelection(.enabled) }
+                    }
                     if !edit.answer.isEmpty {
                         Section("Answer") { Text(edit.answer).textSelection(.enabled) }
                     }

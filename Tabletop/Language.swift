@@ -75,6 +75,7 @@ struct AppText {
                 case .needsAnswer(let id): l.text("Write an answer for \(id) first.")
                 case .notBlocked(let id): l.text("\(id) is not waiting on an answer.")
                 case .notWaitingOnYou(let id): l.text("\(id) is no longer waiting on you for an answer.")
+                case .questionNotBlocked(let id): l.text("\(id) is no longer Blocked, so your question can no longer be saved.")
                 case .useDoneOrDrop(let id): l.text("Use Done or Drop to close \(id).")
                 case .itemClosed(let id): l.text("\(id) is closed and can no longer change.")
                 case .inSprint(let id): l.text("\(id) is in a sprint: the sprint lead closes it.")

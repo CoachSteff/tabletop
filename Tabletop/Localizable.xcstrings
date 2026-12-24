@@ -65,6 +65,22 @@
         }
       }
     },
+    "%@ is no longer Blocked, so your question can no longer be saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n’est plus dans Blocked, votre question ne peut donc plus être enregistrée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ staat niet meer in Blocked, dus je vraag kan niet meer bewaard worden."
+          }
+        }
+      }
+    },
     "%@ is no longer waiting on you for an answer." : {
       "localizations" : {
         "fr" : {
@@ -2219,6 +2235,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Antwoord wissen"
+          }
+        }
+      }
+    },
+    "Clear question" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effacer la question"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vraag wissen"
           }
         }
       }
@@ -5939,6 +5971,38 @@
         }
       }
     },
+    "Save the rest without the question" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le reste sans la question"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De rest bewaren zonder de vraag"
+          }
+        }
+      }
+    },
+    "Save the rest without the question and the answer" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enregistrer le reste sans la question ni la réponse"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De rest bewaren zonder de vraag en het antwoord"
+          }
+        }
+      }
+    },
     "Save token" : {
       "localizations" : {
         "fr" : {
@@ -7345,6 +7409,22 @@
         }
       }
     },
+    "This item is closed, so your question can no longer be saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément est clôturé, votre question ne peut donc plus être enregistrée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item is afgesloten, dus je vraag kan niet meer bewaard worden."
+          }
+        }
+      }
+    },
     "This item is in a sprint now, so your answer can no longer be sent." : {
       "localizations" : {
         "fr" : {
@@ -7357,6 +7437,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit item zit nu in een sprint, dus je antwoord kan niet meer verstuurd worden."
+          }
+        }
+      }
+    },
+    "This item is in a sprint now, so your question can no longer be saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément fait maintenant partie d’un sprint, votre question ne peut donc plus être enregistrée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item zit nu in een sprint, dus je vraag kan niet meer bewaard worden."
           }
         }
       }
@@ -7389,6 +7485,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dit item staat niet meer in Blocked, dus je antwoord kan niet meer verstuurd worden."
+          }
+        }
+      }
+    },
+    "This item is no longer Blocked, so your question can no longer be saved." : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet élément n’est plus dans Blocked, votre question ne peut donc plus être enregistrée."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dit item staat niet meer in Blocked, dus je vraag kan niet meer bewaard worden."
           }
         }
       }
@@ -8391,6 +8503,22 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "votre compte GitHub"
+          }
+        }
+      }
+    },
+    "Your question" : {
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre question"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jouw vraag"
           }
         }
       }
