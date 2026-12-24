@@ -118,24 +118,42 @@ public struct DependencyFlow: Equatable, Sendable {
             columns[column[id]!].append(.node(id))
         }
 
-        var segments: [Segment] = [], seen: Set<Segment> = [], passes = columns.map { _ in [Slot]() }
+        // Numbers instead of slots, which are slow to hash by the thousand: nodes first, then passes as they turn up.
+        var slots = columns.flatMap { $0 }
+        var number = [Int](repeating: 0, count: all.count)
+        for (n, slot) in slots.enumerated() { if case .node(let id) = slot { number[rank[id]!] = n } }
+        var segments: [Segment] = [], lines: [(from: Int, to: Int)] = [], passes = columns.map { _ in [Int]() }
+        /// The number of each pass, by the item its connectors start at, the way they run and the column.
+        var made: [Int: Int] = [:]
         for connector in connectors {
             let from = column[connector.from]!, to = column[connector.to]!
             let way: Slot.Way = to <= from ? .back : connector.inCycle ? .cycle : .ahead
-            var last = Slot.node(connector.from)
+            let item = rank[connector.from]!
+            var last = number[item]
             // A line back passes below its own item and below the one it ends at as well, to turn around there.
-            for c in way == .back ? Array((to...from).reversed()) : Array(from + 1..<to) {
-                let pass = Slot.pass(from: connector.from, way, column: c)
-                if seen.insert(Segment(from: last, to: pass, inCycle: connector.inCycle)).inserted {
-                    segments.append(Segment(from: last, to: pass, inCycle: connector.inCycle))
-                    passes[c].append(pass)
+            for c in stride(from: way == .back ? from : from + 1, to: way == .back ? to - 1 : to, by: way == .back ? -1 : 1) {
+                let key = (item * columns.count + c) * 3 + (way == .ahead ? 0 : way == .cycle ? 1 : 2)
+                if let pass = made[key] {
+                    last = pass
+                    continue
                 }
-                last = pass
+                // A new pass has one piece leading into it: the same one for every connector that shares it.
+                let pass = Slot.pass(from: connector.from, way, column: c)
+                made[key] = slots.count
+                passes[c].append(slots.count)
+                segments.append(Segment(from: slots[last], to: pass, inCycle: connector.inCycle))
+                lines.append((last, slots.count))
+                last = slots.count
+                slots.append(pass)
             }
-            segments.append(Segment(from: last, to: .node(connector.to), inCycle: connector.inCycle))
+            let end = number[rank[connector.to]!]
+            segments.append(Segment(from: slots[last], to: slots[end], inCycle: connector.inCycle))
+            lines.append((last, end))
         }
         self.segments = segments
-        self.columns = Self.ordered(columns, passes: passes, segments: segments, loose: Set(order).subtracting(connected))
+        let loose = Set(order).subtracting(connected)
+        let numbered = columns.map { $0.map { if case .node(let id) = $0 { number[rank[id]!] } else { 0 } } }
+        self.columns = Self.ordered(numbered, passes: passes, lines: lines, slots: slots, loose: loose).map { $0.map { slots[$0] } }
     }
 
     /// The nodes whose ID or title has the text, a missing ID by its ID. Every node without a text.
@@ -193,20 +211,20 @@ extension DependencyFlow {
 
 extension DependencyFlow {
     /// Puts the lines that run through a column between its nodes, then changes the order only where that makes
-    /// fewer lines cross.
-    private static func ordered(_ nodes: [[Slot]], passes: [[Slot]], segments: [Segment], loose: Set<String>) -> [[Slot]] {
-        // Numbers instead of slots, which are slow to look up by the thousand.
-        let slots = nodes.flatMap { $0 } + passes.flatMap { $0 }
-        let number = Dictionary(uniqueKeysWithValues: slots.enumerated().map { ($1, $0) })
+    /// fewer lines cross. Slots are their places in `slots`. The loops are plain ones, which are far quicker than
+    /// closures in a debug build.
+    private static func ordered(_ nodes: [[Int]], passes: [[Int]], lines: [(from: Int, to: Int)], slots: [Slot], loose: Set<String>) -> [[Int]] {
         var column = [Int](repeating: 0, count: slots.count)
-        for c in nodes.indices { for s in nodes[c] + passes[c] { column[number[s]!] = c } }
+        for c in nodes.indices {
+            for s in nodes[c] { column[s] = c }
+            for s in passes[c] { column[s] = c }
+        }
         let isLoose = slots.map { if case .node(let id) = $0 { loose.contains(id) } else { false } }
 
         var left = [[Int]](repeating: [], count: slots.count), right = left
         /// The nodes a line back starts or ends at, in the column where it turns around.
         var turns = left
-        for s in segments {
-            let from = number[s.from]!, to = number[s.to]!
+        for (from, to) in lines {
             switch column[to] - column[from] {
             case 1: right[from].append(to); left[to].append(from)
             case -1: left[from].append(to); right[to].append(from)
@@ -214,24 +232,29 @@ extension DependencyFlow {
             }
         }
 
-        var columns = nodes.map { $0.map { number[$0]! } }
+        var columns = nodes
         /// Where each slot stands in its column.
         var place = [Int](repeating: 0, count: slots.count)
-        func settle(_ c: Int) { for (i, s) in columns[c].enumerated() { place[s] = i } }
+        func settle(_ c: Int) {
+            var i = 0
+            for s in columns[c] { place[s] = i; i += 1 }
+        }
         func mean(_ neighbours: [Int]) -> Double? {
-            neighbours.isEmpty ? nil : Double(neighbours.reduce(0) { $0 + place[$1] }) / Double(neighbours.count)
+            if neighbours.isEmpty { return nil }
+            var sum = 0
+            for n in neighbours { sum += place[n] }
+            return Double(sum) / Double(neighbours.count)
         }
 
         for c in columns.indices {
             var heights = columns[c].map { mean(left[$0]) ?? -1 }
-            for slot in passes[c] {
-                let pass = number[slot]!, turn = turns[pass].first
+            for pass in passes[c] {
                 var height = mean(left[pass]) ?? -1
                 let at: Int?
-                if let turn {
+                if let turn = turns[pass].first {
                     at = columns[c].firstIndex(of: turn).map { $0 + 1 }
                     height = -1
-                } else if case .pass(_, .back, _) = slot {
+                } else if case .pass(_, .back, _) = slots[pass] {
                     at = nil
                 } else {
                     at = heights.firstIndex { $0 > height }
@@ -242,16 +265,36 @@ extension DependencyFlow {
             settle(c)
         }
 
+        /// By where the neighbours stand, one without any staying where it is. Each slot goes in from the end: most
+        /// columns are in order already, and it takes far less time in a debug build than `sorted`.
         func sort(_ c: Int, by neighbours: [[Int]]) {
-            columns[c] = columns[c].enumerated()
-                .map { i, s in (isLoose[s] ? .infinity : mean(neighbours[s]) ?? Double(i), i, s) }
-                .sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map(\.2)
+            var keys: [Double] = [], sorted: [Int] = []
+            for s in columns[c] {
+                let key = isLoose[s] ? .infinity : mean(neighbours[s]) ?? Double(keys.count)
+                var i = keys.count
+                while i > 0, keys[i - 1] > key { i -= 1 }
+                keys.insert(key, at: i)
+                sorted.insert(s, at: i)
+            }
+            columns[c] = sorted
             settle(c)
         }
         func crossings() -> Int {
-            columns.indices.dropLast().reduce(0) { sum, c in
-                sum + inversions(columns[c].flatMap { right[$0].map { place[$0] }.sorted() }, below: columns[c + 1].count)
+            var sum = 0
+            for c in columns.indices.dropLast() {
+                var ends: [Int] = []
+                for s in columns[c] {
+                    let first = ends.count
+                    for n in right[s] {
+                        let end = place[n]
+                        var i = ends.count
+                        while i > first, ends[i - 1] > end { i -= 1 }
+                        ends.insert(end, at: i)
+                    }
+                }
+                sum += inversions(ends, below: columns[c + 1].count)
             }
+            return sum
         }
         var best = columns, fewest = crossings()
         for _ in 0..<4 where fewest > 0 {
@@ -261,18 +304,21 @@ extension DependencyFlow {
                 if now < fewest { (best, fewest) = (columns, now) }
             }
         }
-        return best.map { $0.map { slots[$0] } }
+        return best
     }
 
     /// How many pairs stand in the wrong order, counted with a Fenwick tree: a full board has thousands of lines.
     private static func inversions(_ values: [Int], below limit: Int) -> Int {
         var tree = [Int](repeating: 0, count: limit + 1), count = 0
-        for (seen, value) in values.enumerated() {
+        var seen = 0
+        while seen < values.count {
+            let value = values[seen]
             var i = value + 1, notAbove = 0
             while i > 0 { notAbove += tree[i]; i -= i & -i }
             count += seen - notAbove
             i = value + 1
             while i <= limit { tree[i] += 1; i += i & -i }
+            seen += 1
         }
         return count
     }
