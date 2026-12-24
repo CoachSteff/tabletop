@@ -43,7 +43,8 @@ following the format and rules of the global `backlog` skill
 - BACKLOG.md gone from a repo whose board is open (B-136), found by a refresh, a reload or a save: the
   board stays as the copy from before, in every view, with a note above it that says so and counts the
   unsaved edits. Nothing saves while the file is known to be gone, so no save recreates it; edits stay
-  possible and last until the app closes. "Check again" reads the repo once more; once the file is back,
+  possible and last until the app closes. GitHub itself would create the file again, whatever revision
+  the save names, so before each write of an existing file the app looks whether it is still there. "Check again" reads the repo once more; once the file is back,
   its text shows or the edits merge as in any save. "Put it back" asks first, then writes the board as
   shown, edits included, as a new file: a create, so a file that came back meanwhile is merged with and
   never written over. "Close this copy" gives the copy up, and asks first when edits would be lost.

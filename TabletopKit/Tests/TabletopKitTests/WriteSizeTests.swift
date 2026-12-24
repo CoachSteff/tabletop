@@ -62,7 +62,7 @@ struct WriteSizeTests {
         let (client, token) = gitHub(written)
         let text = String(repeating: "a", count: GitHubClient.maxFileSize)
         #expect(try await client.writeFile(repo, path: "BACKLOG.md", text: text, revision: "old", message: "m") == "new")
-        #expect(StubWrite.methods(token) == ["PUT"])
+        #expect(StubWrite.methods(token) == ["GET", "PUT"])
     }
 
     @Test(arguments: ["old", nil] as [String?])
@@ -81,7 +81,7 @@ struct WriteSizeTests {
         let text = String(repeating: "a", count: GitHubClient.maxFileSize + 1)
         let repo = RepoRef(connection: server, namespace: ["steff"], name: "tabletop")
         #expect(try await client.writeFile(repo, path: "BACKLOG.md", text: text, revision: "old", message: "m") == "new")
-        #expect(StubWrite.methods(token) == ["PUT"])
+        #expect(StubWrite.methods(token) == ["GET", "PUT"])
     }
 
     @Test(arguments: refusals + [unprocessable])
