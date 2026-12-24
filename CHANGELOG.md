@@ -4,6 +4,10 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ## [Unreleased]
 
+### Changed
+
+- A repo that could not be loaded keeps its warning while a refresh tries it again, instead of flickering through Loading (B-169).
+
 ### Fixed
 
 - When your token can no longer see a repo, the board now says it has no access instead of claiming BACKLOG.md was removed, on GitHub, GitLab and Forgejo (B-181).

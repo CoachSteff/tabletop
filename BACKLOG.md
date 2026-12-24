@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 187
+next_id: 188
 last_groomed: 2026-12-21
 ---
 
@@ -65,14 +65,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-mild-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-177
 
-### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
-- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
-- Done when (sharpened 2026-12-24): (1) a failed repo refreshed by pull and by coming to the front: the state log shows no loading between the old warning and the new answer, for success, the same failure and another failure (the new reason then shows); (2) the same for the open board of a failed repo, Could not load stays until the answer is in, Waiting on me keeps the repo among its failures meanwhile; (3) a cancelled retry keeps the old warning; (4) unchanged: a first load shows Loading and Try again by hand still shows Loading; (5) a late answer never overwrites a newer state; (6) captures of the sidebar before, during and after a delayed refresh, iPhone 17 Pro and Mac, light and dark; kit tests and both builds pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-focal-coral · attempt: 1 · model: claude-opus-5-6 · branch s4-b-169
-
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
 - Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
@@ -84,6 +76,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-187 Make the warning triangle readable on a selected repo on the Mac  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-169 review, session 261224-focal-coral data/shots/mac/base-light-1-before.png)
+- Done when: the failed and unreadable marks have at least 3:1 contrast on a selected sidebar row, focused and unfocused, light and dark, on the Mac; both builds pass.
+- Notes: in light mode the orange triangle nearly disappears on the purple selected row; same before B-169.
+- Checked: 2026-12-24.
 
 ### B-186 Do not offer to create a backlog in a Forgejo repo the token cannot see  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-181 review)
@@ -138,6 +136,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
+- Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a failed repo refreshed by pull and by coming to the front: the state log shows no loading between the old warning and the new answer, for success, the same failure and another failure (the new reason then shows); (2) the same for the open board of a failed repo, Could not load stays until the answer is in, Waiting on me keeps the repo among its failures meanwhile; (3) a cancelled retry keeps the old warning; (4) unchanged: a first load shows Loading and Try again by hand still shows Loading; (5) a late answer never overwrites a newer state; (6) captures of the sidebar before, during and after a delayed refresh, iPhone 17 Pro and Mac, light and dark; kit tests and both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: lead saw the Mac captures light and dark (session 261224-focal-coral data/mac-new.png): during a delayed refresh the failed repo keeps its warning and Could not load stays, for the same failure, another failure and success; state logs show failed straight to the answer on iPhone and Mac (base goes through loading); cancelled retry, first load and Try again (Loading kept), and seven race cases pass in UI tests (test5, test6, test7Races); merge conflict with B-181 resolved by the lead (B-169 guard first); swift test 552/552 and both Debug builds on merged main · commit 8a73dc8
+
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
 - Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
