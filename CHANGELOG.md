@@ -6,6 +6,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Changed
 
+- An answered question and its answer now read as normal paragraphs under their labels in the item sheet, on the iPhone and the Mac (B-175).
 - A repo that could not be loaded keeps its warning while a refresh tries it again, instead of flickering through Loading (B-169).
 
 ### Fixed

@@ -49,14 +49,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-noble-tulip · attempt: 1 · model: claude-opus-5-6 · branch s4-b-172
 
-### B-175 Show an answered question as a normal paragraph too  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
-- Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
-- Done when (sharpened 2026-12-24): (1) an answered two-line question and its answer read left-aligned under their labels, full width, on iPhone 17 Pro and Mac, light and dark, plus a one-line pair and NL and FR in light; (2) VoiceOver unchanged: accessibility dumps before and after give the same spoken text, order and traits on both platforms; (3) text stays selectable, the unanswered section and Record unchanged; swift test and both builds pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-dynamic-inlet · attempt: 1 · model: claude-opus-5-6 · branch s4-b-175
-
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
 - Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
@@ -136,6 +128,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-175 Show an answered question as a normal paragraph too  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
+- Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
+- Done when (sharpened 2026-12-24): (1) an answered two-line question and its answer read left-aligned under their labels, full width, on iPhone 17 Pro and Mac, light and dark, plus a one-line pair and NL and FR in light; (2) VoiceOver unchanged: accessibility dumps before and after give the same spoken text, order and traits on both platforms; (3) text stays selectable, the unanswered section and Record unchanged; swift test and both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: lead saw the iPhone 17 Pro before/after captures for a two-line and a one-line pair and the Mac sheet light and dark (session 261224-dynamic-inlet data/ios-end.png, mac-1.png): question and answer read left-aligned under their labels, full width, nothing cut off; lane compared the accessibility dumps before and after (same spoken text, order and traits on iPhone in EN, NL and FR; same texts, order and role on the Mac); text selection kept; unanswered section and Record unchanged; swift test 552/552 and both Debug builds on merged main · commit 1e52357
+
 ### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
 - Done when: a failed repo keeps its warning in the sidebar until the new answer is in, with no flicker through Loading on a refresh; both builds pass.
