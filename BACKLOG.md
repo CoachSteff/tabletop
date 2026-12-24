@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 188
+next_id: 191
 last_groomed: 2026-12-21
 ---
 
@@ -41,14 +41,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-onyx-orchid · attempt: 1 · model: claude-opus-5-6 · branch s4-b-178
 
-### B-172 Do not drop an edited question without a word  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
-- Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
-- Done when (sharpened 2026-12-24): (1) kit test: an edited question on an item that left Blocked (Ready, Doing, Open), was closed or went into a sprint is reported by the kit with its reason and text, and ItemEdit.ops refuses aloud instead of leaving it out; unedited or typed the same as stored: no report; (2) kit test: the user can clear the question or save the other changes without it; a stranded typed answer and edited question are both named; (3) the sheet shows the typed question, why it can no longer be saved and the way out, on Mac and iPhone, also when the item is gone; (4) captures Mac and iPhone 17 Pro, light and dark in EN, NL and FR in light; SPEC.md updated; swift test and both builds pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-noble-tulip · attempt: 1 · model: claude-opus-5-6 · branch s4-b-172
-
 ### B-177 Let Return close a message on the Mac  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
 - Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
@@ -68,6 +60,23 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-188 Let the whole Actions row in the item sheet open its menu on iPhone  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane C (B-172 review; the UI test only opened it by tapping the word, not confirmed by hand)
+- Done when: a tap at the right end of the Actions row opens its menu on iPhone; both builds pass.
+- Checked: 2026-12-24.
+
+### B-189 Show Notes as a normal paragraph on the Mac  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane C (B-172 review, session 261224-active-peak data/b172/mac-press.png)
+- Done when: the Notes field and the Blocked question field use the full width, left-aligned, without a repeated label inside the field, on the Mac in light and dark; both builds pass.
+- Notes: the Mac shows "Notes" repeated inside the field with the text right-aligned; Done when already hides its label there.
+- Checked: 2026-12-24.
+
+### B-190 Show long Record values left-aligned  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane C (B-172 review, session 261224-active-peak data/b172/ios-light.png, third screen)
+- Done when: a Record value of more than one line reads left-aligned on iPhone and Mac, VoiceOver unchanged; both builds pass.
+- Notes: the same right-aligned wrap that B-175 removed for questions and answers.
+- Checked: 2026-12-24.
 
 ### B-187 Make the warning triangle readable on a selected repo on the Mac  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-169 review, session 261224-focal-coral data/shots/mac/base-light-1-before.png)
@@ -128,6 +137,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-172 Do not drop an edited question without a word  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
+- Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
+- Done when (sharpened 2026-12-24): (1) kit test: an edited question on an item that left Blocked (Ready, Doing, Open), was closed or went into a sprint is reported by the kit with its reason and text, and ItemEdit.ops refuses aloud instead of leaving it out; unedited or typed the same as stored: no report; (2) kit test: the user can clear the question or save the other changes without it; a stranded typed answer and edited question are both named; (3) the sheet shows the typed question, why it can no longer be saved and the way out, on Mac and iPhone, also when the item is gone; (4) captures Mac and iPhone 17 Pro, light and dark in EN, NL and FR in light; SPEC.md updated; swift test and both builds pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: UnsentQuestionTests pass on merged main: an edited question on an item that left Blocked, was closed or went into a sprint is reported with its reason and ops refuses (ItemEdit.swift:73, :98, :104; tests :64), unedited or equal: no report (:83, :94), clear or save the rest (:117, :130, :148); lead saw the iPhone 17 Pro and Mac captures (session 261224-active-peak data/b172/ios-light.png, mac-light.png): the typed question stays with why it cannot be saved and Clear question / Save the rest; lane saw dark, NL and FR; SPEC.md:222; swift test 560/560 and both Debug builds · commit abe0543
+
 ### B-175 Show an answered question as a normal paragraph too  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-128 attempt 2, session 261223-warm-zinc data/ios-2/b128-en-light-answered.png, mac-2/b128-en-light-answered-sheet.png)
 - Done when: an answered two-line question and its answer read left-aligned under their labels on iPhone and Mac, light and dark, with VoiceOver reading unchanged; both builds pass.
