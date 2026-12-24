@@ -11,7 +11,10 @@ private actor BusySettings: RepositoryProvider {
     private(set) var readCount = 0
 
     /// The last of `reads` keeps answering.
-    init(conflicts: Int, reads: [Result<RemoteFile?, RepoError>]) {
+    private let failure: RepoError?
+
+    init(conflicts: Int, reads: [Result<RemoteFile?, RepoError>], failure: RepoError? = nil) {
+        self.failure = failure
         self.conflicts = conflicts
         self.reads = reads
     }
@@ -25,6 +28,7 @@ private actor BusySettings: RepositoryProvider {
     func listDirectory(_ repo: RepoRef, path: String) async throws -> [DirectoryEntry]? { nil }
     func writeFile(_ repo: RepoRef, path: String, text: String, revision: String?, message: String) async throws -> String {
         writes.append((text, revision))
+        if let failure { throw failure }
         if conflicts > 0 { conflicts -= 1; throw RepoError.conflict }
         return "saved"
     }
@@ -84,13 +88,9 @@ private actor BusySettings: RepositoryProvider {
     }
 
     @Test func anyOtherFailureOfAWriteIsPassedOn() async throws {
-        let token = "tok-settings-write"
-        var github = GitHubClient(connection: .gitHub, token: token)
-        github.session = StubForge.session
-        // The stub answers 404 to a write with a revision when it has no such file.
-        await #expect(throws: RepoError.notFound) {
-            try await SharedSettings().write(to: Self.repo, with: github, revision: "gone", message: "m") { $0 ?? SharedSettings() }
-        }
+        let hub = BusySettings(conflicts: 0, reads: [.success(nil)], failure: .rateLimited)
+        await #expect(throws: RepoError.rateLimited) { try await save(to: hub) }
+        #expect(await hub.readCount == 0)
     }
 
     // MARK: Unsaved follows and unfollows (B-102)

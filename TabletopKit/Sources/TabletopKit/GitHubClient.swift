@@ -106,6 +106,11 @@ public struct GitHubClient: RepositoryProvider {
         ]
         if let revision { body["sha"] = revision }
         let payload = try JSONSerialization.data(withJSONObject: body)
+        // GitHub does not check the revision of a file that is not there: it answers 201 and creates it
+        // (B-180). So look first. A file deleted between these two calls still comes back.
+        if revision != nil {
+            do { _ = try await request("GET", endpoint) } catch RepoError.notFound { throw RepoError.conflict }
+        }
         do {
             let data = try await request("PUT", endpoint, body: payload)
             struct Result: Decodable { let content: Content; struct Content: Decodable { let sha: String } }

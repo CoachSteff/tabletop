@@ -73,13 +73,13 @@ final class StubForge: URLProtocol, @unchecked Sendable {
             let body = (try? JSONSerialization.jsonObject(with: Self.body(of: request))) as? [String: String] ?? [:]
             let current = Self.file(token: token, path: path)
             if let current, body["sha"] != current.revision {
-                return answer(409, #"{"message":"is at \#(current.revision) but expected \#(body["sha"] ?? "nothing")"}"#)
+                return answer(409, #"{"message":"\#(path) does not match \#(body["sha"] ?? "")"}"#)
             }
-            if current == nil, body["sha"] != nil { return answer(404, #"{"message":"Not Found"}"#) }
+            // Without the file GitHub ignores the sha and creates it, whatever the sha says (B-180).
             guard let content = body["content"], let bytes = Data(base64Encoded: content) else { return answer(422, "{}") }
             let revision = Self.lock.withLock { Self.counter += 1; return "rev-\(Self.counter)" }
             Self.seed(token: token, path: path, text: String(decoding: bytes, as: UTF8.self), revision: revision)
-            answer(200, #"{"content":{"sha":"\#(revision)"}}"#)
+            answer(current == nil ? 201 : 200, #"{"content":{"sha":"\#(revision)"}}"#)
         default:
             answer(405, "{}")
         }
@@ -258,7 +258,7 @@ final class FakeSecrets: SecretStore, @unchecked Sendable {
         #expect(back.text == "# Backlog\nB-001\n" && back.revision == saved)
         // Every request went to the GitHub API, with this token.
         let seen = StubForge.requests { $0.authorization == "Bearer \(token)" }
-        #expect(seen.count == 4 && seen.allSatisfy { $0.host == "api.github.com" })
+        #expect(seen.count == 5 && seen.allSatisfy { $0.host == "api.github.com" })
     }
 
     @Test func credentialsAreNeverSentToADifferentHost() async throws {

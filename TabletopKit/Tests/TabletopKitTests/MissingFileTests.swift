@@ -156,10 +156,25 @@ import Testing
         #expect(file.text == session.current.text && file.revision == revision)
     }
 
-    @Test func gitHubSaysNotFound() async throws {
+    /// GitHub itself would create the file (201), so the adapter looks first and sends no write.
+    @Test func gitHubNeverWritesToADeletedFile() async throws {
         var client = GitHubClient(token: "tok-gone")
         client.session = StubForge.session
-        try await walk(client, RepoRef(owner: "steff", name: "gone"), answers: .notFound)
+        let gone = RepoRef(owner: "steff", name: "gone")
+        try await walk(client, gone, answers: .conflict)
+        // The two writes of the walk that go out are both "Put it back".
+        #expect(StubForge.requests { $0.method == "PUT" && $0.path == "/repos/steff/gone/contents/BACKLOG.md" }.count == 2)
+    }
+
+    @Test func aDeletedSettingsFileIsStillWrittenAgain() async throws {
+        var client = GitHubClient(token: "tok-gone-settings")
+        client.session = StubForge.session
+        let repo = RepoRef(owner: "steff", name: "tabletop-settings")
+        let settings = SharedSettings(repos: ["steff/demo"])
+        _ = try await settings.write(to: repo, with: client, revision: "r1", message: "m") {
+            SharedSettings.following(settings.repos, since: [], on: $0)
+        }
+        #expect(StubForge.file(token: "tok-gone-settings", path: SharedSettings.path)?.text == settings.json)
     }
 
     @Test func gitLabSaysTheFileDoesNotExist() async throws {
