@@ -39,7 +39,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) the focus ring complete on all four sides of the first and last card of a Kanban column, on Mac and iPad, light and dark, also at both ends of a column long enough to scroll; (2) cards keep their place and size at rest (before/after captures); (3) both builds and kit tests pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-178
+- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-onyx-orchid · attempt: 1 · model: claude-opus-5-6 · branch s4-b-178
 
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
@@ -71,7 +71,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) Create in a repo where a BACKLOG.md appeared meanwhile shows the found backlog, marked Saved, with exactly the one sentence This repo already has a backlog. in EN, NL and FR, no Merged with text; (2) nothing is written, the found file's bytes unchanged; (3) items added while the create was on its way are kept on top of the found backlog and saved, other edits that no longer fit reported as today without the create among them; (4) a found file that cannot be read or is made for a newer version, with no other edits, shows that file's own screen; (5) unchanged: Create in a repo with no file still writes one, an ordinary merge with left-out edits keeps its message; (6) kit tests cover 1 to 3; captures EN, NL, FR on iPhone 17 Pro and Mac, light and dark; both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-170
+- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-fine-moor · attempt: 1 · model: claude-opus-5-6 · branch s4-b-170
 
 ## Ready
 
