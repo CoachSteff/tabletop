@@ -425,7 +425,11 @@ struct BacklogList: View {
             }
             saveStatus
         }
-        ToolbarItem(placement: .primaryAction) { BoardLayoutPicker(layout: layout, compact: sizeClass == .compact) }
+        ToolbarItem(placement: .primaryAction) {
+            // With two views the words of the save state can stand beside them; a fixed width would then push the
+            // control into iPadOS's "..." menu. With three they are icons, and the search field gives way.
+            BoardLayoutPicker(layout: layout, compact: sizeClass == .compact, crowded: narrow && threeViews)
+        }
     }
 
     /// On iPhone the words of the save state do not fit beside +, More and the view button in every language,
