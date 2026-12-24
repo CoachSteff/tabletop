@@ -100,7 +100,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) kit test: a two-line Waiting on in Blocked gives ItemEdit.waitingOn the whole question, lines joined by one space; (2) kit test: a two-line Answer comes back whole from answered(in:), and a two-line older answer whole from record(in:); (3) kit test: editing the question through ItemEdit.ops replaces all its lines with one Waiting on line, no old line stays, every other line byte-identical, also when blocking again with a new question; (4) kit test: an untouched form gives no edits and byte-identical text; one-line questions and answers, Notes and indented lines under other fields as before; (5) the rule in SPEC.md; swift test and both builds pass. Rows, cards, Waiting on me and the notification then show a multi-line question whole, within their existing line limits.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: pending · branch s4-b-173
+- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-polished-rapids · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-173
 
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
@@ -124,7 +124,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) Mac, a message with only OK (the app alert in ContentView.swift and the refusal alert on the item sheets in ItemViews.swift): Return closes it and Escape closes it, alert present before and gone after, read from AX; (2) with Open Settings and OK: Return picks Open Settings, Escape picks OK; (3) the same checks recorded on the unchanged base; (4) the key does nothing to the board or sheet behind it; (5) iPhone messages keep their buttons, order and actions; (6) kit tests and both builds pass, no change to Localizable.xcstrings.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-177
+- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-mild-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-177
 
 ### B-169 Keep a failed repo's warning while a refresh tries it again  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, state log in session 261223-clear-ripple data/)
@@ -132,7 +132,7 @@ last_groomed: 2026-12-21
 - Done when (sharpened 2026-12-24): (1) a failed repo refreshed by pull and by coming to the front: the state log shows no loading between the old warning and the new answer, for success, the same failure and another failure (the new reason then shows); (2) the same for the open board of a failed repo, Could not load stays until the answer is in, Waiting on me keeps the repo among its failures meanwhile; (3) a cancelled retry keeps the old warning; (4) unchanged: a first load shows Loading and Try again by hand still shows Loading; (5) a late answer never overwrites a newer state; (6) captures of the sidebar before, during and after a delayed refresh, iPhone 17 Pro and Mac, light and dark; kit tests and both builds pass.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: pending · branch s4-b-169
+- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-focal-coral · attempt: 1 · model: claude-opus-5-6 · branch s4-b-169
 
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
