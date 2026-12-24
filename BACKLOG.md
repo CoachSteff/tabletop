@@ -1,20 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 186
+next_id: 187
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-181 Tell a lost repo from a lost file  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
-- Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
-- Done when (sharpened 2026-12-24): (1) one kit test each for GitHub, GitLab and Forgejo: a repo no longer visible gives an access outcome, not file gone; (2) a file gone in a visible repo still gives gone; (3) EN, NL and FR; both builds pass.
-- Notes: GitHub answers 404 for both cases.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: 261224-active-iron · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-181
-
 ### B-183 Lay out a large Flow quickly and keep its timing test steady  `P2`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison (lead gate on main 5e64441: DependencyFlowTests.manyItemsAreQuick failed 3 of 12 runs)
 - Done when: DependencyFlow lays out the 300-item mixed, chain and ring boards of manyItemsAreQuick well under the limit, so `swift test` passes 10 runs in a row on this Mac under normal load; the layout stays the same (the other DependencyFlow tests unchanged and passing); both builds pass. Before B-179 switches Flow on.
@@ -103,6 +94,12 @@ last_groomed: 2026-12-21
 
 ## Open
 
+### B-186 Do not offer to create a backlog in a Forgejo repo the token cannot see  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-181 review)
+- Done when: a kit test where a hidden Forgejo repo gives a load failure about access, while an empty visible Forgejo repo still offers Create; GitHub and GitLab unchanged; both builds pass.
+- Notes: on Forgejo a lost repo and an empty one both answer 404 for the root, so a hidden repo shows No backlog yet with a Create offer; the create fails with not found and nothing is written. GitHub and GitLab already show a load failure.
+- Checked: 2026-12-24.
+
 ### B-185 Keep edits right when a save arrived but its answer was lost  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane A (B-167 review, code reading, not reproduced)
 - Done when: a kit test where the write lands on the service but the call throws (a timeout) shows no doubled edit on the retry and no undone edit left in the file; both builds pass.
@@ -150,6 +147,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-181 Tell a lost repo from a lost file  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
+- Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
+- Done when (sharpened 2026-12-24): (1) one kit test each for GitHub, GitLab and Forgejo: a repo no longer visible gives an access outcome, not file gone; (2) a file gone in a visible repo still gives gone; (3) EN, NL and FR; both builds pass.
+- Notes: GitHub answers 404 for both cases.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: MissingFileTests gitHub/gitLab/forgejoTellsALostRepoFromALostFile: save, reread, repo check and Put it back give hidden (access) for a repo the token cannot see and gone for a visible repo without the file; aSaveThatWorksAsksNothingAboutTheRepo asserts the requests; BacklogLoader.reread/repoIsHidden; the five new sentences in EN, NL and FR in Localizable.xcstrings and the compiled strings; swift test 552/552 and both Debug builds on merged main; the new note not seen on screen · commit 95b9d1c
+
 ### B-168 Count and name only the user's own edits when the format is upgraded  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review)
 - Done when: a kit test shows one edit that needs the format upgrade counting as one unsaved edit (BacklogView.swift:413), and no "format version" in the commit message when the file already has the key after a merge; both builds pass; needed before BacklogFormat.writesNewFormat goes on.
