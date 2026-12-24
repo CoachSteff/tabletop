@@ -203,22 +203,24 @@ following the format and rules of the global `backlog` skill
   swipe. On iOS the item menu lives in the item detail, since a long press starts the drag.
 - A message with OK only closes with Return or Escape on the Mac. With Open Settings beside it, Return opens
   Settings and Escape closes the message.
-- The backlog view has a list and a Kanban view of the same items, chosen in its toolbar (⌘1, ⌘2):
+- The backlog view has a list, a Kanban and a Flow view of the same items, chosen in its toolbar (⌘1, ⌘2, ⌘3):
   a segmented control, or on iPhone and at other compact widths one button that shows the current view
   and opens a menu with the same choices;
-  search, sheets, questions and rules are the same in both. Kanban has a column for Doing, Ready, Open,
+  search, sheets, questions and rules are the same in each. Kanban has a column for Doing, Ready, Open,
   Blocked and Done; a card dropped on another column goes to its end, and at iPhone width one column shows
   at a time and cards move through their menu. Each board keeps its own choice on the device, by repo id;
   a value this version does not know reads as the list.
-- A third view, Flow (⌘3), is built but hidden (B-164). It exists only with its switch on,
-  `BoardLayout.showsFlow`: a Debug build launched with `-demo`. In every other build nothing offers it, and a
-  stored choice for it reads as the list and stays stored.
 - Flow draws the items in Doing, Ready, Open and Blocked from left to right: an item stands right of
   everything it depends on, with a line and an arrow from each. Its card has the ID, title, priority and
   section; tapping it opens the item. An ID in none of the six sections is a dimmed, dashed place that says
   "archived or missing". A dependency that is Done or Dropped has no place of its own: the card names it in a
   quiet line. Items without a dependency stand in the first column, below the ones something depends on.
   Otherwise a column keeps the order of the file, unless another order makes fewer lines cross.
+- A flow wider than its board never rests with a card cut off at the left or right edge. As many whole columns
+  as stay readable fill the board, two on an iPhone and one at the largest text sizes, and the next column starts
+  beyond the edge; only lines run off it, which shows that there is more. Scrolling sideways stops at a column,
+  also after a search, an arrow key or another window size, and scrolling up and down stays free. `FlowFit` in
+  TabletopKit has the numbers. A flow that fits keeps the normal card width.
 - Items that depend on each other in a circle, and an item that names itself, still all show: their lines are
   red and dashed, and a sentence above the flow names them. A backlog where no item still to do depends on
   anything gets one sentence instead of a flow. A search dims what does not match, scrolls to the first match
