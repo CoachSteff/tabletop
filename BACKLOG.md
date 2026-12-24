@@ -1,7 +1,7 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 191
+next_id: 192
 last_groomed: 2026-12-21
 ---
 
@@ -41,14 +41,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-onyx-orchid · attempt: 1 · model: claude-opus-5-6 · branch s4-b-178
 
-### B-177 Let Return close a message on the Mac  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
-- Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
-- Done when (sharpened 2026-12-24): (1) Mac, a message with only OK (the app alert in ContentView.swift and the refusal alert on the item sheets in ItemViews.swift): Return closes it and Escape closes it, alert present before and gone after, read from AX; (2) with Open Settings and OK: Return picks Open Settings, Escape picks OK; (3) the same checks recorded on the unchanged base; (4) the key does nothing to the board or sheet behind it; (5) iPhone messages keep their buttons, order and actions; (6) kit tests and both builds pass, no change to Localizable.xcstrings.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-apt-flint (Lane D) · worker: 261224-mild-cosmos · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-177
-
 ### B-170 Say one plain thing when Create meets a backlog that already exists  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-135 review, session 261223-clear-ripple data/shots/after-iphone-create-2-merged.png; same on main)
 - Done when: creating a backlog in a repo where one already appeared shows the found backlog with one plain sentence or none (not "Merged with the newer version on GitHub. Some edits no longer fit..."), in EN, NL and FR; both builds pass.
@@ -60,6 +52,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-191 Show a message that arrives while a sheet is open on the Mac  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane D (B-177 review; seen in a small SwiftUI sample, not yet in Tabletop)
+- Done when: checked in Tabletop on the current code first; with an item sheet open on the Mac, a message set by a save is visible at once or right after the sheet closes, and Return and Escape then act on the alert that is visible; both builds pass.
+- Notes: in the sample an alert asked for by the main window did not appear while a sheet was open, so a message from an automatic save could go unseen while an item is open. Related, from code reading: with an app message waiting behind a sheet that shows its own alert, Return may clear the waiting message instead of the visible alert.
+- Checked: 2026-12-24.
 
 ### B-188 Let the whole Actions row in the item sheet open its menu on iPhone  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane C (B-172 review; the UI test only opened it by tapping the word, not confirmed by hand)
@@ -137,6 +135,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-177 Let Return close a message on the Mac  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test; the "Tabletop" alert in Tabletop/ContentView.swift gives its only button the cancel role)
+- Done when: on the Mac, Return and Escape both close a message that has only OK, and Return picks Open Settings or OK deliberately when both are there; both builds pass.
+- Done when (sharpened 2026-12-24): (1) Mac, a message with only OK (the app alert in ContentView.swift and the refusal alert on the item sheets in ItemViews.swift): Return closes it and Escape closes it, alert present before and gone after, read from AX; (2) with Open Settings and OK: Return picks Open Settings, Escape picks OK; (3) the same checks recorded on the unchanged base; (4) the key does nothing to the board or sheet behind it; (5) iPhone messages keep their buttons, order and actions; (6) kit tests and both builds pass, no change to Localizable.xcstrings.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: posted-key checks read from AX on the Mac (session 261224-mild-cosmos data/log/mac-new.log): a message with only OK, in the main window and on the item sheet, closes with Return and with Escape; with Open Settings and OK, Return opens Settings and Escape closes it; base recorded (mac-base.log: Return did nothing on a lone OK); the item sheet and its draft stay; iPhone messages unchanged (session 261224-apt-flint data/b177/iphone.png); lead read the Mac-only key listener (ContentView.swift, ReturnCloses: Return and keypad Enter, alert panels only, removed when the message goes); swift test 560/560 and both Debug builds on merged main; no xcstrings change · commit 0acc4ce
+
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
 - Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.

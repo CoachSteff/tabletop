@@ -11,6 +11,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- On the Mac, Return now closes a message that has only OK, and Escape still does too (B-177).
 - A question you were editing is no longer dropped without a word when its item leaves Blocked: the sheet keeps it, says why it cannot be saved, and lets you clear it or save the rest (B-172).
 - When your token can no longer see a repo, the board now says it has no access instead of claiming BACKLOG.md was removed, on GitHub, GitLab and Forgejo (B-181).
 - A question or answer that runs over more than one line in BACKLOG.md now shows in full, and editing the question replaces all of its lines; a heading or divider line under it is never taken along (B-173).
