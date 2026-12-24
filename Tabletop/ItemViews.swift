@@ -269,6 +269,7 @@ private struct RefusalAlert: ViewModifier {
         } message: {
             Text(refusal?(locale) ?? "")
         }
+        .returnCloses(refusal != nil) { refusal = nil }
     }
 }
 

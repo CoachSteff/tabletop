@@ -200,6 +200,8 @@ following the format and rules of the global `backlog` skill
   another section; a drop that a rule needs more for first asks for it (Waiting on, evidence,
   reason) or is refused with the rule's message. Moving also goes through the item's menu or a
   swipe. On iOS the item menu lives in the item detail, since a long press starts the drag.
+- A message with OK only closes with Return or Escape on the Mac. With Open Settings beside it, Return opens
+  Settings and Escape closes the message.
 - The backlog view has a list and a Kanban view of the same items, chosen in its toolbar (⌘1, ⌘2):
   a segmented control, or on iPhone and at other compact widths one button that shows the current view
   and opens a menu with the same choices;
