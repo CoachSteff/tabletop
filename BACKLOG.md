@@ -14,7 +14,7 @@ last_groomed: 2026-12-21
 - Notes: Steff decided 2026-12-24 (via orchestrator): the Flow symbol stays as it is, pointing down; a search keeps fading non-matching cards; items without links stay at the bottom of the first column; B-164 screenshots approved. Fix first: on the iPhone the right-hand card runs off the screen edge.
 - Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
 - Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-179
+- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-cool-fountain · attempt: 1 · model: claude-opus-5-6 · branch s4-b-179
 
 ## Ready
 
