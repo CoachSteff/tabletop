@@ -6,15 +6,6 @@ last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
-- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
-- Done when (sharpened 2026-12-24): (1) a kit test maps timeout, unknown host, cannot connect and lost connection to service unreachable, leaving the three offline codes and every other error as before; (2) the sentence names the service, does not blame the device, and has EN, NL and FR in the catalogue and in the built app's strings; (3) both builds pass.
-- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-early-spray (Lane A) · worker: pending · branch s4-b-165
-
 ### B-181 Tell a lost repo from a lost file  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review)
 - Done when: a repo the token can no longer see gives a message about access instead of "BACKLOG.md is no longer in this repo", for GitHub, GitLab and Forgejo, with a kit test each; both builds pass.
@@ -175,6 +166,14 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
+- Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
+- Done when (sharpened 2026-12-24): (1) a kit test maps timeout, unknown host, cannot connect and lost connection to service unreachable, leaving the three offline codes and every other error as before; (2) the sentence names the service, does not blame the device, and has EN, NL and FR in the catalogue and in the built app's strings; (3) both builds pass.
+- Notes: today those read "The operation couldn’t be completed. (NSURLErrorDomain error -1001.)", in English even with the app in NL or FR (stub run, session 261223-bold-elm data/logs/after.log).
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: isServiceUnreachable (Offline.swift:13) covers timeout, unknown host, DNS failure, cannot connect and lost connection, OfflineTests pass, the three offline codes and other errors unchanged; AppText (Language.swift:134) gives "<service> could not be reached. It may be down or slow to answer. Try again in a moment." with EN, NL and FR in Localizable.xcstrings and in the compiled strings of both builds (session 261224-safe-star data/compiled-strings.txt); swift test 532/532 and both Debug builds on merged main; not seen on screen · commit 1d00631
+
 ### B-167 Keep edits right when Steff undoes during a save  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-125 review), code reading of AppModel.swift:926-928, not reproduced in the app
 - Done when: a kit test that undoes an edit while a save is on its way and then makes a new edit keeps the new edit unsaved and takes the undone one out of the file with the next save; both builds pass.
