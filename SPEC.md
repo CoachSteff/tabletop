@@ -32,7 +32,8 @@ following the format and rules of the global `backlog` skill
 - Read `BACKLOG.md` from the repo root via the GitHub Contents API, keeping its blob `sha`.
 - No backlog in a repo: show that plainly with a "Create backlog" button, which writes an empty
   file in the skill's format (frontmatter `title`, `project`, `next_id: 1`, `last_groomed`, and
-  the six sections).
+  the six sections). When someone added a BACKLOG.md meanwhile (B-170), Create writes nothing: that file
+  shows, with "This repo already has a backlog.", and items added in the meantime go on top of it.
 - Applied edits save by themselves, 10 seconds after the last one, so a run of quick edits
   becomes one commit; leaving the app (iOS to the background, Mac app losing focus) saves at
   once. A save writes one commit with a message that cites the IDs touched, e.g.

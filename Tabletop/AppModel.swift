@@ -1148,7 +1148,7 @@ final class AppModel {
         let remote: BacklogDocument
         switch NativeBacklog(file) {
         case .readable(let document): remote = document
-        case .unreadable(let backlog) where !s.hasChanges:
+        case .unreadable(let backlog) where !s.hasEditsToKeep:
             backlogs[repo] = .unreadable(backlog)
             rechecks.succeeded(repo)
             return
@@ -1178,12 +1178,16 @@ final class AppModel {
 
     private func resolve(repo: RepoRef, remote: BacklogDocument, sha: String, keepTheirs: Set<String>) {
         guard var s = session(repo) else { return }
-        let skipped = s.rebaseReportingErrors(onto: remote, sha: sha, keepTheirs: keepTheirs).map { AppText.error($0.error) }
+        let skipped = s.rebaseReportingErrors(onto: remote, sha: sha, keepTheirs: keepTheirs)
         backlogs[repo] = .loaded(s)
         rechecks.succeeded(repo)
-        if !skipped.isEmpty {
+        switch EditSession.RebaseNotice(skipped: skipped) {
+        case nil: break
+        case .fileExists: message = .error(BacklogRuleError.fileExists)
+        case .leftOut(let errors):
+            let reasons = errors.map { AppText.error($0) }
             message = AppText { l in
-                ([l.text("Merged with the newer version on GitHub. Some edits no longer fit and were left out:")] + skipped.map { $0(l) })
+                ([l.text("Merged with the newer version on GitHub. Some edits no longer fit and were left out:")] + reasons.map { $0(l) })
                     .joined(separator: "\n")
             }
         }
