@@ -6,6 +6,7 @@ All notable changes to Tabletop are listed here. Format: [Keep a Changelog 1.1.0
 
 ### Fixed
 
+- A question or answer that runs over more than one line in BACKLOG.md now shows in full, and editing the question replaces all of its lines; a heading or divider line under it is never taken along (B-173).
 - A save that cannot reach GitHub, GitLab or Forgejo now says so in one plain sentence in the app's language, naming the service instead of showing a raw network error (B-165).
 - Undoing an edit while its save is on its way now takes it out of the file with the next save, and the edit made after it is no longer lost; Discard all changes during a save works the same way (B-167).
 - A save no longer brings back a BACKLOG.md that was deleted on GitHub meanwhile; the board says the file is gone instead (B-180).

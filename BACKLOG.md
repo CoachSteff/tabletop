@@ -67,14 +67,6 @@ last_groomed: 2026-12-21
 - Started: 2026-12-24
 - Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: pending · branch s4-b-178
 
-### B-173 Show and edit questions and answers of more than one line in full  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
-- Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
-- Done when (sharpened 2026-12-24): (1) kit test: a two-line Waiting on in Blocked gives ItemEdit.waitingOn the whole question, lines joined by one space; (2) kit test: a two-line Answer comes back whole from answered(in:), and a two-line older answer whole from record(in:); (3) kit test: editing the question through ItemEdit.ops replaces all its lines with one Waiting on line, no old line stays, every other line byte-identical, also when blocking again with a new question; (4) kit test: an untouched form gives no edits and byte-identical text; one-line questions and answers, Notes and indented lines under other fields as before; (5) the rule in SPEC.md; swift test and both builds pass. Rows, cards, Waiting on me and the notification then show a multi-line question whole, within their existing line limits.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-active-peak (Lane C) · worker: 261224-polished-rapids · attempt: 1 · model: claude-sonnet-5-6 · branch s4-b-173
-
 ### B-172 Do not drop an edited question without a word  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127 review, code reading of ItemEdit.ops, not reproduced)
 - Done when: a kit test with an edited Waiting on on an item that left Blocked either refuses aloud or keeps the text for the user to see; the sheet shows it on Mac and iPhone; both builds pass.
@@ -166,6 +158,13 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-173 Show and edit questions and answers of more than one line in full  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane B (B-127/B-129 review, code reading)
+- Done when: kit tests with a two-line question and a two-line answer show both in full in the sheet's data, and editing the question replaces all of its lines in the file; both builds pass.
+- Done when (sharpened 2026-12-24): (1) kit test: a two-line Waiting on in Blocked gives ItemEdit.waitingOn the whole question, lines joined by one space; (2) kit test: a two-line Answer comes back whole from answered(in:), and a two-line older answer whole from record(in:); (3) kit test: editing the question through ItemEdit.ops replaces all its lines with one Waiting on line, no old line stays, every other line byte-identical, also when blocking again with a new question; (4) kit test: an untouched form gives no edits and byte-identical text; one-line questions and answers, Notes and indented lines under other fields as before; (5) the rule in SPEC.md; swift test and both builds pass. Rows, cards, Waiting on me and the notification then show a multi-line question whole, within their existing line limits.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: WrappedFieldTests pass on merged main: a two-line question reaches the form whole (:14), two-line answer and older answer whole (:19, :32), an edit replaces every question line with exact file text and blocking again too (:37, :46), an untouched form leaves the text identical (:55), Waiting on me gives the whole question (:73), a heading or rule under a question or answer never joins and is never replaced (:84, :105, :115) while a wrapped line like #12 still joins (:130); SPEC.md:218; lead saw the iPhone sheet capture with both lines (session 261224-active-peak data/b173/phone-sheet.png); swift test 543/543 and both Debug builds · commit e5e1e63
+
 ### B-165 Say plainly when a save fails because the service cannot be reached  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane C (B-123 review)
 - Done when: a save that fails on a timeout, an unknown host or a lost connection shows a plain sentence in EN, NL and FR that names the service and does not blame the device; other errors unchanged; kit or stub test; both builds pass.
