@@ -1,20 +1,11 @@
 ---
 title: Backlog — tabletop
 project: tabletop
-next_id: 197
+next_id: 198
 last_groomed: 2026-12-21
 ---
 
 ## Doing
-### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
-- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
-- Depends on: B-164
-- Done when: with Flow on, the three view segments keep their normal width in List, Kanban and Flow on an upright iPad mini while Not saved and Retry show, light and dark; both builds pass. Before B-179 switches Flow on.
-- Done when (sharpened 2026-12-24): (1) upright iPad mini, Flow on, Not saved and Retry showing: the three segments as wide as in the Saved state (measured frames, within 1 pt) in List, Kanban and Flow, light and dark, EN, NL and FR, repo list hidden and showing; (2) warning, Retry, search and view control all on the bar, nothing overlapping; (3) the Mac bar from B-176 and the iPhone unchanged; (4) both builds and kit tests pass.
-- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
-- Started: 2026-12-24
-- Sprint: lead 261224-deep-bison · sprint session 261224-brave-frost (Lane B) · worker: 261224-windy-pond · attempt: 1 · model: claude-opus-5-6 · branch s4-b-182
-
 ### B-179 Show Flow in released builds  `P2`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-164 review)
 - Depends on: B-164
@@ -28,6 +19,12 @@ last_groomed: 2026-12-21
 ## Ready
 
 ## Open
+
+### B-197 Let Cmd-F open the search on an iPad  `P3`
+- Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-182 worker; also on main)
+- Done when: on an iPad with a hardware keyboard Cmd-F opens and focuses the board's search, both when it shows as a field and as a button; both builds pass.
+- Notes: on an upright iPad mini a real Cmd-F left the search unfocused while Cmd-3 worked.
+- Checked: 2026-12-24.
 
 ### B-195 Keep the focus on a Kanban card moved with Cmd-Right  `P3`
 - Added: 2026-12-24 · source: sprint 261224-deep-bison, lane B (B-178 worker measurement)
@@ -140,6 +137,15 @@ last_groomed: 2026-12-21
 - Checked: 2026-12-21, waits on B-042.
 
 ## Done
+### B-182 Keep the view control readable on an iPad mini when a save failed  `P3`
+- Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-136 review, session 261223-witty-gecko data/shots/a2cmp-ipad-light-base.png)
+- Depends on: B-164
+- Done when: with Flow on, the three view segments keep their normal width in List, Kanban and Flow on an upright iPad mini while Not saved and Retry show, light and dark; both builds pass. Before B-179 switches Flow on.
+- Done when (sharpened 2026-12-24): (1) upright iPad mini, Flow on, Not saved and Retry showing: the three segments as wide as in the Saved state (measured frames, within 1 pt) in List, Kanban and Flow, light and dark, EN, NL and FR, repo list hidden and showing; (2) warning, Retry, search and view control all on the bar, nothing overlapping; (3) the Mac bar from B-176 and the iPhone unchanged; (4) both builds and kit tests pass.
+- Promoted: 2026-12-24 · by: sprint 261224-deep-bison · confirmed: 2026-12-24 (Steff, via orchestrator 261224-nimble-thistle)
+- Done: 2026-12-24 · evidence: lead saw the upright iPad mini before/after pairs (light FR, dark EN, repo list hidden and showing, Flow and List, save failed) and the iPad Air pairs (session 261224-windy-pond data/before-after-mini.png, pair-air.png): the three view segments keep their full width with Not saved and Retry, the search becomes a magnifier button; worker measured 180 situations (3 views, 5 save states, EN/NL/FR, list hidden and showing, light and dark): segments 42 pt or more against 22 pt on main; iPhone unchanged, Mac untouched (iOS-only code); swift test 567/567 and both Debug builds on merged main · commit 24f6f2e
+- Changelog: none, internal
+
 ### B-178 Show the whole focus ring on the top card of a Kanban column  `P3`
 - Added: 2026-12-23 · source: sprint 261223-calm-crystal, lane A (B-163 Mac drag test, session 261223-apt-shore data/mac/d9-done-cancelled.png)
 - Done when: the keyboard focus ring is complete on the first and last card of a Kanban column, on Mac and iPad; both builds pass.
