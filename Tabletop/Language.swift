@@ -131,6 +131,7 @@ struct AppText {
                 case .noGlobalSettings: l.text("The shared settings have no autopilot settings, so autopilot is off everywhere.")
                 }
             case let e where isDeviceOffline(e): l.text("This device has no internet connection. Connect it, then try again.")
+            case let e where isServiceUnreachable(e): l.text("\(connection.service) could not be reached. It may be down or slow to answer. Try again in a moment.")
             default:
                 error.localizedDescription
             }

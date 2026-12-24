@@ -359,6 +359,28 @@
         }
       }
     },
+    "%@ could not be reached. It may be down or slow to answer. Try again in a moment." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ could not be reached. It may be down or slow to answer. Try again in a moment."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ est injoignable. Le service est peut-être en panne ou lent à répondre. Réessayez dans un instant."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is niet bereikbaar. Misschien ligt de dienst eruit of antwoordt die traag. Probeer het zo meteen opnieuw."
+          }
+        }
+      }
+    },
     "%@ days" : {
       "localizations" : {
         "fr" : {

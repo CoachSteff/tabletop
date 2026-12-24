@@ -8,3 +8,12 @@ public func isDeviceOffline(_ error: any Error) -> Bool {
     default: false
     }
 }
+
+/// Whether this error means the service could not be reached (B-165): no answer in time, no such host,
+/// no connection or one that dropped. The device itself being offline is `isDeviceOffline`.
+public func isServiceUnreachable(_ error: any Error) -> Bool {
+    switch (error as? URLError)?.code {
+    case .timedOut, .cannotFindHost, .dnsLookupFailed, .cannotConnectToHost, .networkConnectionLost: true
+    default: false
+    }
+}
