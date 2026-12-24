@@ -2,14 +2,8 @@ import SwiftUI
 import TabletopKit
 
 extension BoardLayout {
-    /// The one switch for Flow (B-164): a Debug build launched with -demo has it, no other build does.
-    static let showsFlow: Bool = {
-        #if DEBUG
-        ProcessInfo.processInfo.arguments.contains("-demo")
-        #else
-        false
-        #endif
-    }()
+    /// The one switch for Flow: false takes it off every board, and a stored choice for it then reads as List.
+    static let showsFlow = true
 
     /// The views a board can be shown in here.
     static let offered = offered(flow: showsFlow)
@@ -27,6 +21,8 @@ struct FlowBoard: View {
     private let matches: Set<String>
 
     @FocusState private var focused: String?
+    /// The focus came to the board less than a second ago and has not moved since.
+    @State private var arrived = false
     @ScaledMetric private var cardWidth = 210.0
     private let margin = 16.0
     private var gap: Double { sizeClass == .compact ? 40 : 52 }
@@ -44,13 +40,14 @@ struct FlowBoard: View {
     var body: some View {
         GeometryReader { geo in
             let width = geo.size.width - 2 * margin
+            // A card stays readable down to 130 pt, more with larger text.
+            let fit = FlowFit(board: geo.size.width, columns: flow.columns.count, card: cardWidth, narrowest: cardWidth * 130 / 210, gap: gap, inset: inset)
             ScrollViewReader { scroll in
                 ScrollView([.horizontal, .vertical]) {
                     VStack(alignment: .leading, spacing: 16) {
-                        notes.frame(width: max(0, width), alignment: .leading)
+                        notes.frame(width: max(0, width), alignment: .leading).padding(.horizontal, -turnRoom)
                         if flow.hasDependencies {
-                            // At the largest text sizes a card is as wide as the screen, never wider.
-                            chart(cardWidth: max(0, min(cardWidth, width - 2 * turnRoom)))
+                            chart(cardWidth: fit.cardWidth)
                                 // The message that nothing matches stands in its place.
                                 .opacity(matches.isEmpty ? 0 : 1)
                         } else {
@@ -59,17 +56,30 @@ struct FlowBoard: View {
                                 .frame(width: max(0, width))
                         }
                     }
-                    .padding(margin)
-                    .frame(minWidth: geo.size.width, minHeight: geo.size.height, alignment: .topLeading)
+                    .frame(minWidth: max(0, geo.size.width - 2 * inset), minHeight: max(0, geo.size.height - 2 * margin), alignment: .topLeading)
                 }
+                // Margins, not padding: a card that is scrolled to then stops there too, with room for its focus ring.
+                .contentMargins(.horizontal, inset, for: .scrollContent)
+                .contentMargins(.vertical, margin, for: .scrollContent)
+                .modifier(RestOnColumn(fit: fit))
+                .modifier(HoldOnArrival(arrived: $arrived) { if let focused { scroll.scrollTo(DependencyFlow.Slot.node(focused)) } })
+                #if os(iOS)
+                // Beside the camera of an iPhone on its side there is room for half a card.
+                .clipShape(BoardSides())
+                #endif
                 .defaultScrollAnchor(.topLeading)
-                .onChange(of: focused) { _, id in
-                    if let id { withAnimation { scroll.scrollTo(DependencyFlow.Slot.node(id)) } }
+                .onChange(of: focused) { old, id in
+                    if let id { withAnimation(old == nil ? nil : .default) { scroll.scrollTo(DependencyFlow.Slot.node(id)) } }
+                    #if os(iOS)
+                    arrived = old == nil
+                    if arrived { Task { try? await Task.sleep(for: .seconds(1)); arrived = false } }
+                    #endif
                 }
                 .onChange(of: query) {
-                    guard searching, let first = cards.joined().first(where: matches.contains) else { return }
+                    guard searching, let column = cards.firstIndex(where: { !matches.isDisjoint(with: $0) }),
+                          let first = cards[column].first(where: matches.contains) else { return }
                     // Without animation: one that is still running for the letter before swallowed this one on an iPad.
-                    scroll.scrollTo(DependencyFlow.Slot.node(first), anchor: .center)
+                    scroll.scrollTo(DependencyFlow.Slot.node(first), anchor: UnitPoint(x: fit.anchor(column), y: 0.5))
                 }
             }
         }
@@ -109,6 +119,7 @@ struct FlowBoard: View {
 
     /// Room beside the first and last column for the lines that turn back.
     private var turnRoom: Double { flow.cycles.isEmpty ? 0 : gap / 2 }
+    private var inset: Double { margin + turnRoom }
 
     private func chart(cardWidth: Double) -> some View {
         let slots = flow.columns.flatMap { $0 }
@@ -136,7 +147,6 @@ struct FlowBoard: View {
             .opacity(searching ? 0.35 : 1)
             .accessibilityHidden(true)
         }
-        .padding(.horizontal, turnRoom)
     }
 
     @ViewBuilder
@@ -266,6 +276,78 @@ private struct FlowCard: View {
         }
     }
 }
+
+// MARK: Scrolling
+
+/// Sideways scrolling comes to rest with whole columns on the board, however it was scrolled. Up and down stays free.
+private struct RestOnColumn: ViewModifier {
+    let fit: FlowFit
+
+    @State private var position = ScrollPosition()
+    @State private var spot = CGPoint.zero
+    @State private var phase = ScrollPhase.idle
+    /// The column at the left edge at rest, how far down, and the widths that was with: the column stays there when the
+    /// board is resized.
+    @State private var rest: Rest?
+
+    private struct Rest: Equatable { var column: Int; var y: Double; var fit: FlowFit }
+    private struct Moment: Equatable { var spot: CGPoint; var phase: ScrollPhase; var fit: FlowFit }
+
+    func body(content: Content) -> some View {
+        content
+            .scrollTargetBehavior(Columns(fit: fit, rest: rest))
+            .scrollPosition($position)
+            .onScrollGeometryChange(for: CGPoint.self) {
+                CGPoint(x: $0.contentOffset.x + $0.contentInsets.leading, y: $0.contentOffset.y + $0.contentInsets.top)
+            } action: { spot = $1 }
+            .onScrollPhaseChange { phase = $1 }
+            // What does not go through the scroll target: a scroll bar, the focus, another board size.
+            .task(id: Moment(spot: spot, phase: phase, fit: fit)) {
+                guard phase == .idle else { return }
+                repeat { do { try await Task.sleep(for: .milliseconds(150)) } catch { return } } while holdsScroller
+                let resized = rest.map { $0.fit != fit } ?? false
+                let column = rest.map { resized ? $0.column : fit.column(from: $0.column, to: spot.x) } ?? fit.column(at: spot.x)
+                rest = Rest(column: column, y: spot.y, fit: fit)
+                let x = fit.stop(column)
+                guard abs(x - spot.x) > 0.5 else { return }
+                withAnimation(resized ? nil : .default) { position.scrollTo(x: x, y: spot.y) }
+            }
+    }
+
+    /// Dragging a scroll bar has no phase of its own.
+    private var holdsScroller: Bool {
+        #if os(macOS)
+        NSEvent.pressedMouseButtons != 0
+        #else
+        false
+        #endif
+    }
+
+    private struct Columns: ScrollTargetBehavior {
+        let fit: FlowFit
+        let rest: Rest?
+        func updateTarget(_ target: inout ScrollTarget, context: TargetContext) {
+            // The target of `scrollTo` is a single card, which comes with its place on the board.
+            guard target.rect.width >= context.containerSize.width else { return }
+            let x = target.rect.minX
+            var column = fit.column(at: x)
+            #if os(macOS)
+            // A mouse wheel comes in here a few turns at a time. Scrolling up or down does not change the column.
+            if let rest, rest.fit == fit, abs(x - fit.stop(rest.column)) > abs(target.rect.minY - rest.y) {
+                column = fit.column(from: rest.column, to: x)
+            }
+            #endif
+            target.rect.origin.x = fit.stop(column)
+        }
+    }
+}
+
+#if os(iOS)
+/// Cuts off at the sides only: under the bars the cards scroll on.
+private struct BoardSides: Shape {
+    func path(in rect: CGRect) -> Path { Path(rect.insetBy(dx: 0, dy: -1000)) }
+}
+#endif
 
 // MARK: Drawing
 

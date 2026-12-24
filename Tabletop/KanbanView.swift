@@ -322,14 +322,14 @@ struct KanbanBoard: View {
 
 /// On the iPad the arrow that brings the focus to the board also scrolls, past the edge of the first card: scroll back.
 /// That scroll has no phase; one by touch does, and goes through.
-private struct HoldOnArrival: ViewModifier {
+struct HoldOnArrival: ViewModifier {
     @Binding var arrived: Bool
     let scrollBack: () -> Void
 
     func body(content: Content) -> some View {
         content
             .onScrollPhaseChange { _, phase in if phase != .idle { arrived = false } }
-            .onScrollGeometryChange(for: Double.self) { $0.contentOffset.y } action: { _, _ in if arrived { scrollBack() } }
+            .onScrollGeometryChange(for: CGPoint.self) { $0.contentOffset } action: { _, _ in if arrived { scrollBack() } }
     }
 }
 
