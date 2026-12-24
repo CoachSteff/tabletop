@@ -85,7 +85,13 @@ public struct BacklogItem: Equatable, Sendable, Identifiable {
         let rest = body[(index + 1)...]
         if key == Self.notesKey { return rest.firstIndex { !$0.hasPrefix("  ") } ?? body.count }
         guard Self.wrappedKeys.contains(key) else { return index + 1 }
-        return rest.firstIndex { $0.hasPrefix("- ") || BacklogDocument.isBlank($0) } ?? body.count
+        return rest.firstIndex { $0.hasPrefix("- ") || BacklogDocument.isBlank($0) || Self.isHeadingOrRule($0) } ?? body.count
+    }
+
+    /// A Markdown heading or rule, indented or not. It is never part of the text above it, so no edit takes it along.
+    private static func isHeadingOrRule(_ line: String) -> Bool {
+        let line = line.trimmingCharacters(in: .whitespaces)
+        return line.prefixMatch(of: /#{1,6}(\s|$)/) != nil || line.wholeMatch(of: /([-*_])(\s*\1){2,}/) != nil
     }
 
     /// The field that starts on this line, or nil when none does. Of Notes this is the first line only.

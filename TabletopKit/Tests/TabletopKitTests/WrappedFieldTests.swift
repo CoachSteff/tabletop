@@ -75,4 +75,65 @@ import Testing
         let repo = RepoRef(owner: "demo", name: "demo")
         #expect(WaitingOnMe.gather([(repo, doc)], name: "Steff").map(\.question) == ["which name? Tabletop or Board."])
     }
+
+    // A heading or a rule ends the text, so that an edit never takes it along.
+
+    private static let breaks = ["### Sub-heading", "---", "***", "  ## Indented heading", "_ _ _", "######"]
+
+    @Test(arguments: breaks)
+    func aHeadingOrRuleAndWhatFollowsAreNotPartOfTheQuestionOrAnswer(_ line: String) {
+        let asked = item("- Waiting on: Steff, which name?\n  Tabletop or Board.\n\(line)\nLoose text.")
+        #expect(ItemEdit(asked).waitingOn == "Steff, which name? Tabletop or Board.")
+        #expect(asked.unanswered(in: .ready) == "Steff, which name? Tabletop or Board.")
+        #expect(asked.record(in: .ready).isEmpty)
+        let answered = item("""
+        - Waiting on: Steff, which name?
+        - Answer: 2026-12-22 Tabletop,
+          it is short.
+        \(line)
+        Loose text.
+        - Answer: 2026-12-20 Board,
+          at first.
+        \(line)
+        Loose text.
+        """)
+        #expect(answered.answered(in: .ready) == AnsweredQuestion(question: "Steff, which name?", answer: "2026-12-22 Tabletop, it is short."))
+        #expect(answered.record(in: .ready).map(\.value) == ["2026-12-20 Board, at first."])
+    }
+
+    @Test(arguments: breaks)
+    func editingTheQuestionLeavesAHeadingOrRuleAndWhatFollows(_ line: String) throws {
+        let doc = BacklogDocument(parsing: file("Blocked", "- Done when: x\n- Waiting on: Steff, which name?\n  Tabletop or Board.\n\(line)\nLoose text."))
+        let it = try #require(doc.item("B-002"))
+        var edit = ItemEdit(it)
+        edit.waitingOn = "Steff, which colour?"
+        let done = try edit.ops(for: it, in: .blocked, date: "2026-12-22").reduce(doc) { try $0.applying($1) }
+        #expect(done.text == file("Blocked", "- Done when: x\n- Waiting on: Steff, which colour?\n\(line)\nLoose text."))
+    }
+
+    @Test(arguments: breaks)
+    func answeringOrLeavingBlockedUnansweredLosesNoLine(_ line: String) throws {
+        let doc = BacklogDocument(parsing: file("Blocked", "- Done when: x\n- Waiting on: Steff, which name?\n  Tabletop or Board.\n\(line)\nLoose text.\n- Answer: 2026-12-20 Board,\n  at first.\n\(line)\nMore text."))
+        for op in [BacklogOp.answer(id: "B-002", text: "Tabletop", date: "2026-12-22"),
+                   .move(id: "B-002", to: .ready, index: nil, date: "2026-12-22")] {
+            let after = try doc.applying(op).text.components(separatedBy: "\n")
+            var left = after
+            for old in doc.text.components(separatedBy: "\n") where !old.isEmpty {
+                let at = left.firstIndex(of: old)
+                #expect(at != nil, "lost: \(old)")
+                if let at { left.remove(at: at) }
+            }
+        }
+    }
+
+    @Test(arguments: ["  #12 or #13?", "  -- or neither", "  **bold**", "  ####### seven"])
+    func aWrappedLineThatOnlyLooksLikeOneStillBelongsToTheQuestion(_ line: String) throws {
+        let doc = BacklogDocument(parsing: file("Blocked", "- Done when: x\n- Waiting on: Steff, which one:\n\(line)"))
+        let it = try #require(doc.item("B-002"))
+        var edit = ItemEdit(it)
+        #expect(edit.waitingOn == "Steff, which one: \(line.dropFirst(2))")
+        edit.waitingOn = "Steff, which colour?"
+        let done = try edit.ops(for: it, in: .blocked, date: "2026-12-22").reduce(doc) { try $0.applying($1) }
+        #expect(done.text == file("Blocked", "- Done when: x\n- Waiting on: Steff, which colour?"))
+    }
 }
